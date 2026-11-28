@@ -102,8 +102,14 @@
                  window.innerWidth >= 320;
     de.classList.toggle('wc-browser-zoom', zoomOut || zoomIn);
     de.classList.toggle('wc-browser-zoom-out', zoomOut);
-    if (zoomOut) de.style.setProperty('--wc-browser-width', windowWidth + 'px');
-    else de.style.removeProperty('--wc-browser-width');
+    if (zoomOut) {
+      de.style.setProperty('--wc-browser-width', windowWidth + 'px');
+      var bleed = Math.max(0, (de.clientWidth - windowWidth) / 2);
+      de.style.setProperty('--wc-background-bleed', bleed + 'px');
+    } else {
+      de.style.removeProperty('--wc-browser-width');
+      de.style.removeProperty('--wc-background-bleed');
+    }
     if (zoomOut || zoomIn) { clearFit(); return; }
     if (de.classList.contains('zoom-09')) return;
 

@@ -112,6 +112,55 @@ html.wc-browser-zoom-out:root .site-footer {
   --u: min(1cqw, calc(var(--wc-browser-width) / 100), 25.6px);
 }
 
+/* Let page bands bleed to the window edges without changing content geometry.
+   The inline inset excludes the vertical scrollbar, so it cannot cause overflow. */
+html.wc-browser-zoom-out :is(.site-footer, .coloring, .benefits, .page-head,
+  .buy-hero, .buy-features, .p-hero, .p-details, .legal-hero, .legal-body,
+  main.about-page, main.error-page, main.cart-page, main.checkout-page,
+  main.shades-page, main.palettes-page, main.guide-page, main.viz-page,
+  main.selector-page, main.sampler-page, main.color-page, main.success-page,
+  main.payment-page) {
+  position: relative;
+  isolation: isolate;
+}
+html.wc-browser-zoom-out :is(.site-header, .site-footer, .coloring, .benefits,
+  .page-head, .buy-hero, .buy-features, .p-hero, .p-details, .legal-hero, .legal-body,
+  main.about-page, main.error-page, main.cart-page, main.checkout-page,
+  main.shades-page, main.palettes-page, main.guide-page, main.viz-page,
+  main.selector-page, main.sampler-page, main.color-page, main.success-page,
+  main.payment-page)::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--wc-background-bleed, 0px));
+  background: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+html.wc-browser-zoom-out :is(.hero, .coloring) {
+  overflow: visible;
+  clip-path: inset(0 calc(-1 * var(--wc-background-bleed, 0px)));
+}
+html.wc-browser-zoom-out .hero {
+  box-shadow: 0 0 0 var(--wc-background-bleed, 0px) var(--color-surface);
+}
+html.wc-browser-zoom-out .hero__bg {
+  inset-inline: calc(-1 * var(--wc-background-bleed, 0px));
+  width: calc(100% + 2 * var(--wc-background-bleed, 0px));
+  max-width: none;
+}
+html.wc-browser-zoom-out .contacts-page { isolation: isolate; }
+html.wc-browser-zoom-out :is(.contacts-page, .legal-hero)::before {
+  inset-inline: calc(-1 * var(--wc-background-bleed, 0px));
+  background-size: 100% auto;
+}
+html.wc-browser-zoom-out :is(.contacts-page, .legal-hero)::before,
+html.wc-browser-zoom-out :is(.p-hero, main.about-page)::after {
+  background-position-x: center;
+}
+html.wc-browser-zoom-out :is(.buy-hero, main.about-page)::after {
+  background-size: 100% auto;
+}
+
 body {
   font-family: var(--font-main);
   font-weight: var(--fw-regular);
