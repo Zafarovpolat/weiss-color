@@ -1063,12 +1063,17 @@ body.catalog-page main {
   }
 }
 
-/* 400 и ниже: подпись «Цена» у ползунка убираем — на узком экране она
-   съедает ~45px, которых не хватает самому ползунку. Доступное имя
-   ползунка при этом сохраняется: aria-labelledby ссылается на скрытый
-   элемент, а скрытые узлы всё равно участвуют в вычислении имени. */
-@media (max-width: 400px) {
-  .filter__subtitle {
-    display: none;
-  }
+@media (max-width: 768px) {
+  .filter {row-gap:20px}
+  .filter__price {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  .filter__price .filter__subtitle {display:block}
+  .filter__price .range {min-width:0;width:100%;height:44px}
+  .filter__prices {flex-wrap:wrap;column-gap:12px}
+  .filter .check,.filter__apply,.filter__reset {min-height:44px}
+}
+
+@media (max-width: 560px) {
+  .filter {padding-block:20px}
+  .filter__list {gap:4px}
+  .filter .check__label {line-height:1.4}
 }

@@ -238,7 +238,7 @@
     var tariff = regionTariff();
     var quote = false;
     var needRegion = false;
-    var cost = 0;
+    var cost = pickup && deliveryValue ? Math.max(0, Number(deliveryValue.dataset.pickupCost) || 0) : 0;
 
     if (!pickup) {
       if (!tariff) needRegion = true;
@@ -251,7 +251,7 @@
     }
 
     if (courierNote) {
-      courierNote.textContent = pickup ? 'Бесплатно'
+      courierNote.textContent = pickup ? 'Выберите регион'
         : needRegion ? 'Выберите регион'
         : quote ? 'Рассчитает менеджер'
         : cost > 0 ? money(cost) : 'Бесплатно';
@@ -267,8 +267,7 @@
     }
 
     if (deliveryValue) {
-      deliveryValue.textContent = pickup ? 'Бесплатно'
-        : needRegion ? '—'
+      deliveryValue.textContent = needRegion ? '—'
         : quote ? 'Рассчитает менеджер'
         : cost > 0 ? money(cost) : 'Бесплатно';
     }

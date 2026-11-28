@@ -233,6 +233,10 @@ main {
   .legal-section__title { font-size: 17px; }
 
   .legal-section__text { font-size: 14px; }
+
+  .legal-hero__title,
+  .legal-section__text,
+  .legal-section__title { overflow-wrap: anywhere; }
 }
 
 /* --- Крошки (ТЗ 3.1) ---

@@ -775,4 +775,6 @@
   .viz-cart {
     width: 100%;
   }
+
+  .viz-thumb { min-height: 44px; }
 }
