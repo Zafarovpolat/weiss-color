@@ -81,7 +81,30 @@
     syncFill();
   }
 
+  function clearFit() {
+    de.style.removeProperty('zoom');
+    de.style.removeProperty('--wc-zoom');
+    de.style.removeProperty('--fit-zoom');
+    de.style.removeProperty('--vs');
+    de.classList.remove('fit-fill');
+    applied = 0;
+  }
+
   function fit(first) {
+    // Desktop page zoom changes innerWidth, but not the browser window width.
+    // Avoid using devicePixelRatio: it also changes with OS display scaling.
+    // A small tolerance covers the browser frame and scrollbar rounding.
+    var desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var windowWidth = window.outerWidth;
+    var ratio = windowWidth > 0 ? window.innerWidth / windowWidth : 1;
+    var zoomOut = desktopPointer && ratio > 1.05;
+    var zoomIn = desktopPointer && ratio < 0.95 &&
+                 window.innerWidth >= 320;
+    de.classList.toggle('wc-browser-zoom', zoomOut || zoomIn);
+    de.classList.toggle('wc-browser-zoom-out', zoomOut);
+    if (zoomOut) de.style.setProperty('--wc-browser-width', windowWidth + 'px');
+    else de.style.removeProperty('--wc-browser-width');
+    if (zoomOut || zoomIn) { clearFit(); return; }
     if (de.classList.contains('zoom-09')) return;
 
     /* Ширину берём по clientWidth — это ширина, реально доступная полотну
@@ -93,14 +116,7 @@
     var avail = de.clientWidth;
 
     if (window.innerWidth < BASE) {
-      if (applied) {
-        de.style.zoom = '';
-        de.style.removeProperty('--wc-zoom');
-        de.style.removeProperty('--fit-zoom');
-        de.classList.remove('fit-fill');
-        applied = 0;
-      }
-      de.style.removeProperty('--vs');
+      clearFit();
       return;
     }
 

@@ -98,6 +98,20 @@ html.fit-fill {
   html.zoom-09 { zoom: 0.9; }
 }
 
+/* During manual desktop zoom, do not scale the canvas a second time.
+   On zoom-out, cap the fluid canvas at the browser window's unzoomed width. */
+html.wc-browser-zoom { zoom: 1; scrollbar-width: auto; }
+html.wc-browser-zoom-out body {
+  max-width: var(--wc-browser-width);
+  margin-inline: auto;
+}
+html.wc-browser-zoom-out:root main,
+html.wc-browser-zoom-out:root .guide-page,
+html.wc-browser-zoom-out:root .site-header,
+html.wc-browser-zoom-out:root .site-footer {
+  --u: min(1cqw, calc(var(--wc-browser-width) / 100), 25.6px);
+}
+
 body {
   font-family: var(--font-main);
   font-weight: var(--fw-regular);
