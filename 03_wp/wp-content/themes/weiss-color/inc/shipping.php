@@ -179,6 +179,10 @@ function weiss_checkout_region() {
 	return '';
 }
 
+function weiss_uses_region_tariff( $method ) {
+	return 'flat_rate' === explode(':', (string) $method, 2)[0];
+}
+
 /**
  * Заявка на расчёт: выбран курьер, а тарифа для региона нет. При
  * самовывозе расчёт не нужен — адрес и стоимость не меняются.
@@ -189,7 +193,7 @@ function weiss_is_quote_checkout() {
 
 	/* проверяем только отправку оформления: на просмотре заказа в сессии
 	   мог остаться регион из прошлой заявки */
-	if ( ! $methods || 0 === strpos( $chosen, 'local_pickup' ) ) {
+	if ( ! $methods || ! weiss_uses_region_tariff( $chosen ) ) {
 		return false;
 	}
 
@@ -215,7 +219,7 @@ add_filter( 'woocommerce_package_rates', function ( $rates, $package ) {
 	}
 
 	foreach ( $rates as $rate ) {
-		if ( 0 === strpos( $rate->get_method_id(), 'local_pickup' ) ) {
+		if ( ! weiss_uses_region_tariff( $rate->get_method_id() ) ) {
 			continue;
 		}
 
@@ -252,7 +256,7 @@ add_action( 'woocommerce_checkout_create_order', function ( $order, $data ) {
 	$methods = isset( $data['shipping_method'] ) ? (array) $data['shipping_method'] : array();
 	$chosen  = $methods ? (string) reset( $methods ) : '';
 
-	if ( 0 === strpos( $chosen, 'local_pickup' ) ) {
+	if ( ! weiss_uses_region_tariff( $chosen ) ) {
 		$order->update_meta_data( '_weiss_shipping_quote', '0' );
 		return;
 	}

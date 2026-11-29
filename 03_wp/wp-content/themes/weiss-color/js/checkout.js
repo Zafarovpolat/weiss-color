@@ -354,7 +354,10 @@
     }).join(' ');
   }
 
+  var checkoutPending = false;
+
   function restoreSubmit() {
+    checkoutPending = false;
     if (!submitBtn) return;
     submitBtn.disabled = false;
     submitBtn.textContent = window.weissCheckout ? weissCheckout.submitLabel : 'Подтвердить заказ';
@@ -362,6 +365,7 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (checkoutPending) return;
     hideNotice();
 
     /* validation.js уже проверил поля и согласие; здесь — выбор оплаты
@@ -378,6 +382,7 @@
       submitBtn.textContent = 'Оформляем заказ…';
     }
 
+    checkoutPending = true;
     var endpoint = window.weissCheckout ? weissCheckout.endpoint : '/?wc-ajax=checkout';
 
     fetch(endpoint, {
