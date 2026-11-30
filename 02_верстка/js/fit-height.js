@@ -30,7 +30,7 @@
    Проверено на 2843×1448 (окно клиента при масштабе браузера 90 %):
    на главной, каталоге, товаре, «Выборе цвета», контактах и корзине
    масштаб одинаковый — 0,987, каждая страница укладывается в окно без
-   прокрутки. На 2560×1440, 2600×1400, 2843×1599, 3000×1300 и 3840×2160
+   прокрутки. На 2560×1440, 2600×1400 и 3000×1300
    прокрутки тоже нет.
 
    Скрипт стоит в конце <body>, но браузер успевает отрисовать первый экран
@@ -110,7 +110,11 @@
       de.style.removeProperty('--wc-browser-width');
       de.style.removeProperty('--wc-background-bleed');
     }
-    if (zoomOut || zoomIn) { clearFit(); return; }
+    // Tall windows keep the capped canvas and its natural content height.
+    if (zoomOut || zoomIn || window.matchMedia('(height > 1440px)').matches) {
+      clearFit();
+      return;
+    }
     if (de.classList.contains('zoom-09')) return;
 
     /* Ширину берём по clientWidth — это ширина, реально доступная полотну

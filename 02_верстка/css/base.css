@@ -201,6 +201,20 @@ main { flex: 1 0 auto; }
   }
 }
 
+/* На высоких окнах держим полотно в пределах макета, а подвал — сразу
+   после контента. Высота окна в CSS px учитывает масштаб браузера. */
+@media (height > 1440px) {
+  html:root { --canvas-extra: 0px; }
+  html:root body {
+    max-width: min(2560px, var(--wc-browser-width, 2560px));
+    margin-inline: auto;
+    min-height: 0;
+    --wc-background-bleed: 0px;
+  }
+  body main,
+  body.page-grow main > :last-child { flex-grow: 0; }
+}
+
 /* Открытая модалка или полноэкранное бургер-меню блокируют прокрутку
    страницы; содержимое меню прокручивается внутри панели. */
 html.is-modal-open,
