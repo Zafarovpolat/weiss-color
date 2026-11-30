@@ -102,19 +102,23 @@
                  window.innerWidth >= 320;
     de.classList.toggle('wc-browser-zoom', zoomOut || zoomIn);
     de.classList.toggle('wc-browser-zoom-out', zoomOut);
-    if (zoomOut) {
-      de.style.setProperty('--wc-browser-width', windowWidth + 'px');
-      var bleed = Math.max(0, (de.clientWidth - windowWidth) / 2);
+    var tallWindow = window.matchMedia('(height > 1440px)').matches;
+    de.classList.toggle('wc-tall-window', tallWindow);
+    if (zoomOut) de.style.setProperty('--wc-browser-width', windowWidth + 'px');
+    else de.style.removeProperty('--wc-browser-width');
+
+    // Tall windows keep the capped canvas and its natural content height.
+    if (tallWindow) clearFit();
+    if (zoomOut || tallWindow) {
+      var canvasWidth = zoomOut ? windowWidth : BASE;
+      if (tallWindow) canvasWidth = Math.min(BASE, canvasWidth);
+      var bleed = Math.max(0, (de.clientWidth - canvasWidth) / 2);
       de.style.setProperty('--wc-background-bleed', bleed + 'px');
     } else {
-      de.style.removeProperty('--wc-browser-width');
       de.style.removeProperty('--wc-background-bleed');
     }
-    // Tall windows keep the capped canvas and its natural content height.
-    if (zoomOut || zoomIn || window.matchMedia('(height > 1440px)').matches) {
-      clearFit();
-      return;
-    }
+    if (tallWindow) return;
+    if (zoomOut || zoomIn) { clearFit(); return; }
     if (de.classList.contains('zoom-09')) return;
 
     /* Ширину берём по clientWidth — это ширина, реально доступная полотну
