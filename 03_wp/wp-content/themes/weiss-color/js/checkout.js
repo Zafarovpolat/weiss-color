@@ -305,8 +305,10 @@
   shippingRadios.forEach(function (radio) {
     radio.addEventListener('change', syncShipping);
   });
-  if (regionInput) regionInput.addEventListener('input', syncShipping);
-  syncShipping();
+  if (!document.getElementById('weiss-cdek-rates')) {
+    if (regionInput) regionInput.addEventListener('input', syncShipping);
+    syncShipping();
+  }
 
   /* --- Проверка перед отправкой --- */
 
@@ -365,7 +367,7 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (checkoutPending) return;
+    if (checkoutPending || (window.weissCdekReady && !window.weissCdekReady())) return;
     hideNotice();
 
     /* validation.js уже проверил поля и согласие; здесь — выбор оплаты

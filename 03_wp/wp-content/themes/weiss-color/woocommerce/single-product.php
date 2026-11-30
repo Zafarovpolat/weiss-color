@@ -98,7 +98,7 @@ $weiss_lead = wp_kses_post( nl2br( $weiss_product->get_short_description() ) );
 $weiss_slug_parts = preg_split( '/\s+/u', trim( $weiss_product->get_name() ), 2 );
 $weiss_brand      = '';
 $weiss_name_rest  = $weiss_product->get_name();
-if ( isset( $weiss_slug_parts[1] ) && 0 === strcasecmp( $weiss_slug_parts[0], 'Acrilux' ) ) {
+if ( isset( $weiss_slug_parts[1] ) && in_array( strtolower( $weiss_slug_parts[0] ), array( 'acrilux', 'stainer' ), true ) ) {
 	$weiss_brand     = $weiss_slug_parts[0];
 	$weiss_name_rest = $weiss_slug_parts[1];
 	/* В крошке макета — «Краска для стен и потолков» с заглавной. */
@@ -151,7 +151,7 @@ get_header();
 				<?php endif; ?>
 
 				<?php if ( $weiss_variations ) : ?>
-					<div class="p-volumes" role="group" aria-label="Объём упаковки" data-weiss-volumes>
+					<div class="p-volumes" role="group" aria-label="Фасовка и вариант" data-weiss-volumes>
 						<?php foreach ( $weiss_variations as $weiss_index => $weiss_item ) : ?>
 							<button class="p-volumes__item" type="button"
 								aria-pressed="<?php echo 0 === $weiss_index ? 'true' : 'false'; ?>"

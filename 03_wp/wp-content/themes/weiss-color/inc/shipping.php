@@ -321,8 +321,32 @@ class Weiss_Gateway_Quote extends WC_Payment_Gateway {
 	}
 }
 
+/** An explicit order for clarification, even when the shipping price is known. */
+class Weiss_Gateway_Inquiry extends WC_Payment_Gateway {
+	public function __construct() {
+		$this->id = 'weiss_inquiry';
+		$this->method_title = 'Заявка без оплаты';
+		$this->method_description = 'Покупатель оставляет заказ для уточнения деталей менеджером.';
+		$this->has_fields = false;
+		$this->supports = array( 'products' );
+		$this->form_fields = array( 'enabled' => array( 'title' => 'Включить', 'type' => 'checkbox', 'label' => 'Предлагать заявку без оплаты', 'default' => 'no' ) );
+		$this->init_settings();
+		$this->title = $this->method_title;
+		$this->enabled = $this->get_option( 'enabled', 'no' );
+		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+	}
+
+	public function process_payment( $order_id ) {
+		$order = wc_get_order( $order_id );
+		$order->update_meta_data( '_weiss_order_inquiry', '1' );
+		$order->update_status( 'on-hold', 'Заявка на уточнение: оплата не списана.' );
+		return array( 'result' => 'success', 'redirect' => $order->get_checkout_order_received_url() );
+	}
+}
+
 add_filter( 'woocommerce_payment_gateways', function ( $gateways ) {
 	$gateways[] = 'Weiss_Gateway_Quote';
+	$gateways[] = 'Weiss_Gateway_Inquiry';
 	return $gateways;
 } );
 
@@ -337,6 +361,9 @@ add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
 	}
 
 	unset( $gateways['weiss_quote'] );
+	if ( is_wc_endpoint_url( 'order-pay' ) ) {
+		unset( $gateways['weiss_inquiry'] );
+	}
 	return $gateways;
 } );
 

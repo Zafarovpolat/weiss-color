@@ -114,7 +114,8 @@ foreach ( $order->get_shipping_methods() as $weiss_shipping ) {
 	<?php
 	/* ТЗ 8.7: экран показывает действительный статус оплаты. Заявка на
 	   расчёт доставки (ТЗ 7.5) оплатой ещё не является. */
-	$weiss_quote = '1' === $order->get_meta( '_weiss_shipping_quote' );
+	$weiss_quote   = '1' === $order->get_meta( '_weiss_shipping_quote' );
+	$weiss_inquiry = '1' === $order->get_meta( '_weiss_order_inquiry' ) && $order->has_status( 'on-hold' );
 
 	if ( $weiss_cancelled ) {
 		$weiss_pay_status = 'Заказ отменён';
@@ -124,6 +125,8 @@ foreach ( $order->get_shipping_methods() as $weiss_shipping ) {
 		$weiss_pay_status = 'Оплата подтверждена банком';
 	} elseif ( $order->has_status( 'failed' ) ) {
 		$weiss_pay_status = 'Оплата не прошла';
+	} elseif ( $weiss_inquiry ) {
+		$weiss_pay_status = 'Заявка принята, оплата не списана';
 	} elseif ( $weiss_quote ) {
 		$weiss_pay_status = 'Ожидает расчёта доставки';
 	} elseif ( $order->has_status( 'on-hold' ) ) {
