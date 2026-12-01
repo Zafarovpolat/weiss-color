@@ -26,9 +26,33 @@ if ( $weiss_product->is_type( 'variable' ) ) {
 	$weiss_parent_image = wp_get_attachment_image_url( $weiss_product->get_image_id(), 'large' );
 	foreach ( $weiss_product->get_available_variations( 'objects' ) as $weiss_variation ) {
 		$weiss_tinting = get_post_meta( $weiss_variation->get_id(), '_weiss_tinting', true );
+
+		/* get_variation_attributes() отдаёт слаги терминов («0-5-l») и ключи
+		   с префиксом attribute_ («attribute_pa_obem»). Для таксономийных
+		   атрибутов подставляем название термина, иначе кнопка объёма
+		   показывает технический код. */
+		$weiss_labels = array();
+		foreach ( $weiss_variation->get_variation_attributes() as $weiss_attr_key => $weiss_attr_val ) {
+			if ( '' === $weiss_attr_val ) {
+				continue;
+			}
+
+			$weiss_tax = $weiss_attr_key;
+			if ( 0 === strpos( $weiss_tax, 'attribute_' ) ) {
+				$weiss_tax = substr( $weiss_tax, 10 );
+			}
+
+			if ( taxonomy_exists( $weiss_tax ) ) {
+				$weiss_term     = get_term_by( 'slug', $weiss_attr_val, $weiss_tax );
+				$weiss_labels[] = $weiss_term ? $weiss_term->name : $weiss_attr_val;
+			} else {
+				$weiss_labels[] = $weiss_attr_val;
+			}
+		}
+
 		$weiss_variations[] = array(
 			'id'         => $weiss_variation->get_id(),
-			'label'      => implode( ' / ', $weiss_variation->get_variation_attributes() ),
+			'label'      => implode( ' / ', $weiss_labels ),
 			'price'      => (float) $weiss_variation->get_price(),
 			'surcharge'  => weiss_tint_surcharge( $weiss_product->get_id(), $weiss_variation->get_id() ),
 			'sku'        => (string) $weiss_variation->get_sku(),
@@ -98,7 +122,7 @@ $weiss_lead = wp_kses_post( nl2br( $weiss_product->get_short_description() ) );
 $weiss_slug_parts = preg_split( '/\s+/u', trim( $weiss_product->get_name() ), 2 );
 $weiss_brand      = '';
 $weiss_name_rest  = $weiss_product->get_name();
-if ( isset( $weiss_slug_parts[1] ) && 0 === strcasecmp( $weiss_slug_parts[0], 'Acrilux' ) ) {
+if ( isset( $weiss_slug_parts[1] ) && in_array( strtolower( $weiss_slug_parts[0] ), array( 'acrilux', 'stainer' ), true ) ) {
 	$weiss_brand     = $weiss_slug_parts[0];
 	$weiss_name_rest = $weiss_slug_parts[1];
 	/* В крошке макета — «Краска для стен и потолков» с заглавной. */
@@ -151,7 +175,7 @@ get_header();
 				<?php endif; ?>
 
 				<?php if ( $weiss_variations ) : ?>
-					<div class="p-volumes" role="group" aria-label="Объём упаковки" data-weiss-volumes>
+					<div class="p-volumes" role="group" aria-label="Фасовка и вариант" data-weiss-volumes>
 						<?php foreach ( $weiss_variations as $weiss_index => $weiss_item ) : ?>
 							<button class="p-volumes__item" type="button"
 								aria-pressed="<?php echo 0 === $weiss_index ? 'true' : 'false'; ?>"
@@ -201,7 +225,7 @@ get_header();
 						<p class="p-price__note" data-weiss-price-note>Цена указана за выбранный объём с доплатой за колеровку.</p>
 					<?php else : ?>
 						<p class="p-price__note" data-weiss-price-note>
-							Цена указана за базовую краску, итоговая<br>
+							Цена указана за базовый вариант, итоговая<br>
 							стоимость рассчитывается при выбранном<br>
 							объёме
 						</p>
