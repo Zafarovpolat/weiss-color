@@ -30,7 +30,7 @@
    Проверено на 2843×1448 (окно клиента при масштабе браузера 90 %):
    на главной, каталоге, товаре, «Выборе цвета», контактах и корзине
    масштаб одинаковый — 0,987, каждая страница укладывается в окно без
-   прокрутки. На 2560×1440, 2600×1400 и 3000×1300
+   прокрутки. На 2560×1440, 2600×1400, 2843×1599, 3000×1300 и 3840×2160
    прокрутки тоже нет.
 
    Скрипт стоит в конце <body>, но браузер успевает отрисовать первый экран
@@ -81,56 +81,7 @@
     syncFill();
   }
 
-  function clearFit() {
-    de.style.removeProperty('zoom');
-    de.style.removeProperty('--wc-zoom');
-    de.style.removeProperty('--fit-zoom');
-    de.style.removeProperty('--vs');
-    de.classList.remove('fit-fill');
-    applied = 0;
-  }
-
   function fit(first) {
-    // Desktop page zoom changes innerWidth, but not the browser window width.
-    // Avoid using devicePixelRatio: it also changes with OS display scaling.
-    // A small tolerance covers the browser frame and scrollbar rounding.
-    var desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var windowWidth = window.outerWidth;
-    var ratio = windowWidth > 0 ? window.innerWidth / windowWidth : 1;
-    var zoomOut = desktopPointer && ratio > 1.05;
-    var zoomIn = desktopPointer && ratio < 0.95 &&
-                 window.innerWidth >= 320;
-    de.classList.toggle('wc-browser-zoom', zoomOut || zoomIn);
-    de.classList.toggle('wc-browser-zoom-out', zoomOut);
-    var tallWindow = window.matchMedia('(height > 1440px)').matches;
-    de.classList.toggle('wc-tall-window', tallWindow);
-    if (!zoomOut) de.style.removeProperty('--wc-browser-width');
-
-    // Keep desktop elements close to their 100% size on manual zoom-out.
-    // Match the original desktop CSS scale; leave zoom-in and touch alone.
-    if (zoomOut) {
-      clearFit();
-      var normalZoom = windowWidth >= 1420 && windowWidth < BASE ? 0.9 : 1;
-      var compensation = ratio * normalZoom;
-      de.style.zoom = String(compensation);
-      de.style.setProperty('--wc-zoom', String(compensation));
-      de.style.setProperty('--wc-browser-width', Math.min(BASE, window.innerWidth / compensation) + 'px');
-      var bodyWidth = document.body.getBoundingClientRect().width;
-      var compensatedBleed = Math.max(0, (de.clientWidth - bodyWidth) / (2 * compensation));
-      de.style.setProperty('--wc-background-bleed', compensatedBleed + 'px');
-      return;
-    }
-
-    // Tall windows keep the capped canvas and its natural content height.
-    if (tallWindow) clearFit();
-    if (tallWindow) {
-      var bleed = Math.max(0, (de.clientWidth - BASE) / 2);
-      de.style.setProperty('--wc-background-bleed', bleed + 'px');
-    } else {
-      de.style.removeProperty('--wc-background-bleed');
-    }
-    if (tallWindow) return;
-    if (zoomIn) { clearFit(); return; }
     if (de.classList.contains('zoom-09')) return;
 
     /* Ширину берём по clientWidth — это ширина, реально доступная полотну
@@ -142,7 +93,14 @@
     var avail = de.clientWidth;
 
     if (window.innerWidth < BASE) {
-      clearFit();
+      if (applied) {
+        de.style.zoom = '';
+        de.style.removeProperty('--wc-zoom');
+        de.style.removeProperty('--fit-zoom');
+        de.classList.remove('fit-fill');
+        applied = 0;
+      }
+      de.style.removeProperty('--vs');
       return;
     }
 

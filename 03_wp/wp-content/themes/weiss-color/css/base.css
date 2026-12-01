@@ -98,69 +98,6 @@ html.fit-fill {
   html.zoom-09 { zoom: 0.9; }
 }
 
-/* The fit script offsets desktop zoom-out and caps the content canvas.
-   Zoom-in is left to the browser. */
-html.wc-browser-zoom { zoom: 1; scrollbar-width: auto; }
-html.wc-browser-zoom-out body {
-  max-width: var(--wc-browser-width);
-  margin-inline: auto;
-}
-html.wc-browser-zoom-out:root main,
-html.wc-browser-zoom-out:root .guide-page,
-html.wc-browser-zoom-out:root .site-header,
-html.wc-browser-zoom-out:root .site-footer {
-  --u: min(1cqw, calc(var(--wc-browser-width) / 100), 25.6px);
-}
-
-/* Let page bands bleed to the window edges without changing content geometry.
-   The inline inset excludes the vertical scrollbar, so it cannot cause overflow. */
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.site-footer, .coloring, .benefits, .page-head,
-  .buy-hero, .buy-features, .p-hero, .p-details, .legal-hero, .legal-body,
-  main.about-page, main.error-page, main.cart-page, main.checkout-page,
-  main.shades-page, main.palettes-page, main.guide-page, main.viz-page,
-  main.selector-page, main.sampler-page, main.color-page, main.success-page,
-  main.payment-page) {
-  position: relative;
-  isolation: isolate;
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.site-header, .site-footer, .coloring, .benefits,
-  .page-head, .buy-hero, .buy-features, .p-hero, .p-details, .legal-hero, .legal-body,
-  main.about-page, main.error-page, main.cart-page, main.checkout-page,
-  main.shades-page, main.palettes-page, main.guide-page, main.viz-page,
-  main.selector-page, main.sampler-page, main.color-page, main.success-page,
-  main.payment-page)::after {
-  content: "";
-  position: absolute;
-  inset: 0 calc(-1 * var(--wc-background-bleed, 0px));
-  background: inherit;
-  z-index: -1;
-  pointer-events: none;
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.hero, .coloring) {
-  overflow: visible;
-  clip-path: inset(0 calc(-1 * var(--wc-background-bleed, 0px)));
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) .hero {
-  box-shadow: 0 0 0 var(--wc-background-bleed, 0px) var(--color-surface);
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) .hero__bg {
-  inset-inline: calc(-1 * var(--wc-background-bleed, 0px));
-  width: calc(100% + 2 * var(--wc-background-bleed, 0px));
-  max-width: none;
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) .contacts-page { isolation: isolate; }
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.contacts-page, .legal-hero)::before {
-  inset-inline: calc(-1 * var(--wc-background-bleed, 0px));
-  background-size: 100% auto;
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.contacts-page, .legal-hero)::before,
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.p-hero, main.about-page)::after {
-  background-position-x: center;
-}
-html:is(.wc-browser-zoom-out, .wc-tall-window) :is(.buy-hero, main.about-page)::after {
-  background-size: 100% auto;
-}
-
 body {
   font-family: var(--font-main);
   font-weight: var(--fw-regular);
@@ -199,19 +136,6 @@ main { flex: 1 0 auto; }
     flex-direction: column;
     justify-content: center;
   }
-}
-
-/* На высоких окнах держим полотно в пределах макета, а подвал — сразу
-   после контента. Высота окна в CSS px учитывает масштаб браузера. */
-@media (height > 1440px) {
-  html:root { --canvas-extra: 0px; }
-  html:root body {
-    max-width: min(2560px, var(--wc-browser-width, 2560px));
-    margin-inline: auto;
-    min-height: 0;
-  }
-  body main,
-  body.page-grow main > :last-child { flex-grow: 0; }
 }
 
 /* Открытая модалка или полноэкранное бургер-меню блокируют прокрутку
