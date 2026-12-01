@@ -1,1 +1,249 @@
-Lyog0J/QvtC00LPQvtC90LrQsCDQv9C+0LvQvtGC0L3QsCDQv9C+0LQg0L7QutC90L4uCgogICDQnNCw0YHRiNGC0LDQsSDQt9Cw0LLQuNGB0LjRgiDRgtC+0LvRjNC60L4g0L7RgiDQvtC60L3QsCDQuCDQvtC00LjQvdCw0LrQvtCyINC90LAg0LLRgdC10YUg0YHRgtGA0LDQvdC40YbQsNGFLiDQoNCw0L3RjNGI0LUg0L7QvQogICDRgdGH0LjRgtCw0LvRgdGPINC+0YIg0LLRi9GB0L7RgtGLINC60L7QvdC60YDQtdGC0L3QvtC5INGB0YLRgNCw0L3QuNGG0Ys6INC90LAg0L7QutC90LUgMjg0M8OXMTQ0OCDQs9C70LDQstC90LDRjwogICDQv9C+0LvRg9GH0LDQu9CwIDAsOTg3LCDQutCw0YLQsNC70L7QsyDigJQgMSwwMTUsIMKr0JLRi9Cx0L7RgCDRhtCy0LXRgtCwwrsg4oCUIDEsMDAyLCDQutC+0L3RgtCw0LrRgtGLIOKAlCAxLDEwNC4KICAg0J/RgNC4INC/0LXRgNC10YXQvtC00LUg0LzQtdC20LTRgyDRgdGC0YDQsNC90LjRhtCw0LzQuCDQv9C+0LvQvtGC0L3QviDQutCw0LbQtNGL0Lkg0YDQsNC3INC80LXQvdGP0LvQviDRgNCw0LfQvNC10YAg4oCUINGN0YLQviDQuAogICDRh9C40YLQsNC70L7RgdGMINC60LDQuiDCq9GB0YLRgNCw0L3QuNGG0LAg0YHRgNCw0LfRgyDQvNCw0YHRiNGC0LDQsdC40YDRg9C10YLRgdGPwrsuINCi0LXQv9C10YDRjCDQvNCw0YHRiNGC0LDQsSDQvtC00LjQvToKICAg0L/RgNC4INC/0LXRgNC10YXQvtC00LUg0LzQtdC90Y/QtdGC0YHRjyDRgtC+0LvRjNC60L4g0YHQvtC00LXRgNC20LjQvNC+0LUsINGA0LDQt9C80LXRgCDQv9C+0LvQvtGC0L3QsCDQvtGB0YLQsNGR0YLRgdGPINC/0YDQtdC20L3QuNC8LgoKICAg0JrQsNC6INGB0YfQuNGC0LDQtdGC0YHRjzoKICAgLSDQv9C+0LvQvtGC0L3QviAyNTYwIENTUy3Qv9C40LrRgdC10LvQtdC5INC00L7Qu9C20L3QviDQstC70LXQt9GC0Ywg0L/QviDRiNC40YDQuNC90LU6IHpvb20gPSDRiNC40YDQuNC90LAgLyAyNTYwLgogICAgINCo0LjRgNC40L3RgyDQsdC10YDRkdC8INC90LAgNHB4INC80LXQvdGM0YjQtTog0YLQvtCz0LTQsCDQv9C+0LvQvtGC0L3QviDQsiDRgNCw0YHQutC70LDQtNC60LUg0LLRi9GF0L7QtNC40YIg0YfRg9GC0Ywg0YjQuNGA0LUKICAgICAyNTYwLCDQuCDQt9Cw0LzQvtGA0L7Qt9C60LAg0LzQsNC60LXRgtCwICjQvNC10LTQuNCw0LfQsNC/0YDQvtGB0Ysg0Lgg0LrQvtC90YLQtdC50L3QtdGA0L3Ri9C1INC30LDQv9GA0L7RgdGLCiAgICAgbWluLXdpZHRoOiAyNTYwKSDQvtGB0YLQsNGR0YLRgdGPINCy0LrQu9GO0YfRkdC90L3QvtC5INC00LDQttC1INC/0YDQuCDQtNGA0L7QsdC90L7QvCDQvNCw0YHRiNGC0LDQsdC1OwogICAtINC/0L4g0LLRi9GB0L7RgtC1INGB0YLRgNCw0L3QuNGG0LAgPSDQutC+0L3RgtC10L3RgiArINGI0LDQv9C60LAg0Lgg0L/QvtC00LLQsNC7LiDQqNCw0L/QutCwINC4INC/0L7QtNCy0LDQuyDQvdCwINGN0LrRgNCw0L3QtQogICAgINC90LUg0LzQsNGB0YjRgtCw0LHQuNGA0YPRjtGC0YHRjyDQstC80LXRgdGC0LUg0YEg0L/QvtC70L7RgtC90L7QvCAoMWNxdywg0YHQvC4gcmVzcG9uc2l2ZS5jc3MpLCDQv9GA0LgKICAgICDRiNC40YDQuNC90LUg0L7QutC90LAgVyDQvtC90Lgg0LfQsNC90LjQvNCw0Y7RgiAwLDA4MDXCt1cuINCh0LDQvNCw0Y8g0LLRi9GB0L7QutCw0Y8g0YHRgtGA0LDQvdC40YbQsCDQv9GA0LgKICAgICDQvNCw0YHRiNGC0LDQsdC1IDEg4oCUIDEyMzRweCDQutC+0L3RgtC10L3RgtCwLCDQuNGC0L7Qs9C+IDEyMzQgKyAwLDA4MDXCt1cuINCe0YLRgdGO0LTQsAogICAgIHpvb20gPSDQstGL0YHQvtGC0LAg0L7QutC90LAgLyAoMTIzNCArIDAsMDgwNcK3Vyk7CiAgIC0g0LHQtdGA0ZHQvCDQvNC10L3RjNGI0LjQuSDQuNC3INC00LLRg9GFLCDQvdC40LbQtSAwLDc1INC90LUg0L7Qv9GD0YHQutCw0LXQvDog0YLQtdC60YHRgiDQv9C10YDQtdGB0YLQsNGR0YIg0YfQuNGC0LDRgtGM0YHRjywKICAgICDQtNC70LjQvdC90LDRjyDRgdGC0YDQsNC90LjRhtCwINC/0YDQvtGB0YLQviDQv9GA0L7QutGA0YPRh9C40LLQsNC10YLRgdGPOwogICAtINC40Lcg0YDQtdC30YPQu9GM0YLQsNGC0LAg0LLRi9GH0LjRgtCw0LXQvCAwLDAwMDUuINCt0YLQviDQvdC1INC60L7RgdC80LXRgtC40LrQsDog0L/RgNC4INC80LDRgdGI0YLQsNCx0LUg0YDQvtCy0L3QvgogICAgIMKr0L7QutC90L4gLyAyNTYwwrsg0L/QvtC70L7RgtC90L4g0LLRgdGC0LDRkdGCINCyIDI1NjAg0LHQtdC3INC30LDQv9Cw0YHQsCwg0L3QsCDQs9C70LDQstC90L7QuSDQutCw0YDRgtC+0YfQutCwCiAgICAgwqvQn9C+0YfQtdC80YMg0YHRgtC+0LjRgiDQvtCx0YDQsNGC0LjRgtGM0YHRj8K7INC/0LXRgNC10L3QvtGB0LjRgtGB0Y8g0L3QsCDRgdGC0YDQvtC60YMg0LHQvtC70YzRiNC1LCDRgdGC0YDQsNC90LjRhtCwCiAgICAg0LLRi9GA0LDRgdGC0LDQtdGCINC90LAgMjBweCDQuCDQv9C+0Y/QstC70Y/QtdGC0YHRjyDQv9C+0LvQvtGB0LAg0L/RgNC+0LrRgNGD0YLQutC4IOKAlCDQsCDRgSDQvdC10Lkg0YjQuNGA0LjQvdCwINC+0LrQvdCwCiAgICAg0L/QsNC00LDQtdGCINC90LAgMTVweCwg0Lgg0YLQtdC60YHRgiDQv9C10YDQtdC90L7RgdC40YLRgdGPINC10YnRkSDRgNCw0L3RjNGI0LU6INGB0YLRgNCw0L3QuNGG0LAg0LfQsNGB0YLRgNC10LLQsNC10YIKICAgICDQsiDQv9GA0L7QutGA0YPRgtC60LUuINCf0L7Qu9C/0LjQutGB0LXQu9GPINC30LDQv9Cw0YHQsCDQstC60LvRjtGH0LDRjtGCINGA0LXQttC40LwgZml0LWZpbGwgKNC/0L7Qu9C+0YLQvdC+INGI0LjRgNC1CiAgICAgMjU2MCksINC/0LXRgNC10L3QvtGB0Ysg0L7RgdGC0LDRjtGC0YHRjyDQvNCw0LrQtdGC0L3Ri9C80LguCgogICDQn9GA0L7QstC10YDQtdC90L4g0L3QsCAyODQzw5cxNDQ4ICjQvtC60L3QviDQutC70LjQtdC90YLQsCDQv9GA0Lgg0LzQsNGB0YjRgtCw0LHQtSDQsdGA0LDRg9C30LXRgNCwIDkwICUpOgogICDQvdCwINCz0LvQsNCy0L3QvtC5LCDQutCw0YLQsNC70L7Qs9C1LCDRgtC+0LLQsNGA0LUsIMKr0JLRi9Cx0L7RgNC1INGG0LLQtdGC0LDCuywg0LrQvtC90YLQsNC60YLQsNGFINC4INC60L7RgNC30LjQvdC1CiAgINC80LDRgdGI0YLQsNCxINC+0LTQuNC90LDQutC+0LLRi9C5IOKAlCAwLDk4Nywg0LrQsNC20LTQsNGPINGB0YLRgNCw0L3QuNGG0LAg0YPQutC70LDQtNGL0LLQsNC10YLRgdGPINCyINC+0LrQvdC+INCx0LXQtwogICDQv9GA0L7QutGA0YPRgtC60LguINCd0LAgMjU2MMOXMTQ0MCwgMjYwMMOXMTQwMCDQuCAzMDAww5cxMzAwCiAgINC/0YDQvtC60YDRg9GC0LrQuCDRgtC+0LbQtSDQvdC10YIuCgogICDQodC60YDQuNC/0YIg0YHRgtC+0LjRgiDQsiDQutC+0L3RhtC1IDxib2R5Piwg0L3QviDQsdGA0LDRg9C30LXRgCDRg9GB0L/QtdCy0LDQtdGCINC+0YLRgNC40YHQvtCy0LDRgtGMINC/0LXRgNCy0YvQuSDRjdC60YDQsNC9CiAgINGA0LDQvdGM0YjQtSwg0YfQtdC8INC/0LDRgNGB0LXRgCDQtNC+0LnQtNGR0YIg0LTQviDQvdC10LPQviDigJQg0L/QvtGN0YLQvtC80YMg0LIgPGhlYWQ+INC/0LXRh9Cw0YLQsNC10YLRgdGPINC/0YDQsNCy0LjQu9C+CiAgIGh0bWx7dmlzaWJpbGl0eTpoaWRkZW59ICjRgtC+0LvRjNC60L4g0L7RgiAyNTUwcHgpLCDQsCDQt9C00LXRgdGMINGB0YLRgNCw0L3QuNGG0LAg0L/QvtC60LDQt9GL0LLQsNC10YLRgdGPCiAgINGD0LbQtSDRgSDQvdGD0LbQvdGL0Lwg0LzQsNGB0YjRgtCw0LHQvtC8LiDQltC00ZHQvCBmb250cy5yZWFkeTog0LTQviDRiNGA0LjRhNGC0L7QsiDQt9Cw0L/QsNGB0L3QvtC5INGI0YDQuNGE0YIg0LTQsNGR0YIKICAg0LTRgNGD0LPRg9GOINCy0YvRgdC+0YLRgyDQuCDQtNGA0YPQs9C40LUg0L/QtdGA0LXQvdC+0YHRiy4g0JzQsNGB0YjRgtCw0LEg0L7RgiDRiNGA0LjRhNGC0L7QsiDQsdC+0LvRjNGI0LUg0L3QtSDQt9Cw0LLQuNGB0LjRgiwKICAg0L/QvtGN0YLQvtC80YMg0LTQsNC20LUg0YHRgtGA0LDRhdC+0LLQvtGH0L3Ri9C5INC/0L7QutCw0Lcg0YfQtdGA0LXQtyAyINGBINC90LUg0LLRi9C30L7QstC10YIg0YHQutCw0YfQutCwINGA0LDQt9C80LXRgNCwLgogICDQldGB0LvQuCDRjdGC0L7RgiDRhNCw0LnQuyDQvdC1INC30LDQs9GA0YPQt9C40YLRgdGPLCDRgdGC0YDQsNC90LjRhtGDINC+0YLQutGA0YvQstCw0LXRgiDQstGB0YLRgNC+0LXQvdC90YvQuSDQsiA8aGVhZD4KICAg0YLQsNC50LzQtdGAICh3aW5kb3cuX193Y0ZpdCkuICovCihmdW5jdGlvbiAoKSB7CiAgdmFyIEJBU0UgPSAyNTYwOwogIC8qINCS0YvRgdC+0YLQsCDRgdCw0LzQvtC5INCy0YvRgdC+0LrQvtC5INGB0YLRgNCw0L3QuNGG0YsgKNC60L7QvdGC0LXQvdGCKSDQv9GA0Lgg0LzQsNGB0YjRgtCw0LHQtSAxINC4INC/0L7Qu9C+0YLQvdC1IDI1NjA6CiAgICAgbWFpbiA9IDEyMzRweC4g0KjQsNC/0LrQsCDQuCDQv9C+0LTQstCw0Lsg0L3QsCDRjdC60YDQsNC90LUg0YHRh9C40YLQsNGO0YLRgdGPINCyINC/0YDQvtGG0LXQvdGC0LDRhSDRiNC40YDQuNC90YsKICAgICDQv9C+0LvQvtGC0L3QsDogMTEwICsgOTYgPSAyMDZweCDQv9GA0LggMjU2MCwg0YLQviDQtdGB0YLRjCAwLDA4MDXCt1cuICovCiAgdmFyIE1BSU5fTUFYID0gMTIzNDsKICB2YXIgQ0hST01FX1JBVElPID0gMjA2IC8gQkFTRTsKICB2YXIgTUlOX1pPT00gPSAwLjc1OwogIHZhciBkZSA9IGRvY3VtZW50LmRvY3VtZW50RWxlbWVudDsKICB2YXIgYXBwbGllZCA9IDA7CiAgdmFyIHRpbWVyID0gMDsKCiAgZnVuY3Rpb24gcmV2ZWFsKCkgewogICAgd2luZG93Ll9fd2NGaXQgPSAxOwogICAgZGUuc3R5bGUudmlzaWJpbGl0eSA9ICd2aXNpYmxlJzsKICB9CgogIC8qINCV0YHQu9C4INC80LDRgdGI0YLQsNCxINC80LXQvdGM0YjQtSDCq9C+0LrQvdC+IC8gMjU2MMK7LCDQv9C+0LvQvtGC0L3QviDRg9C20LUg0L7QutC90LAg0Lgg0L/QviDQsdC+0LrQsNC8INC+0YHRgtCw0LvQuNGB0YwKICAgICDQsdGLINC/0L7Qu9C+0YHRiy4g0KLQvtCz0LTQsCBodG1sINC/0L7Qu9GD0YfQsNC10YIgZml0LWZpbGw6INC/0L7RgtC+0LvQvtC6IDI1NjAg0YHQvdC40LzQsNC10YLRgdGPLCDQv9C+0LvRjwogICAgINGB0YfQuNGC0LDRjtGC0YHRjyDQutCw0LogOCw3NSAlINGA0LDRgdC60LvQsNC00LrQuCwg0YLQviDQtdGB0YLRjCDRgNC+0LLQvdC+INC80LDQutC10YLQvdGL0LUgOCw3NSAlINC90LAg0Y3QutGA0LDQvdC1IOKAlAogICAgINCy0YvRgdC+0YLQsCDRgdC20LDRgtCwLCDRiNC40YDQuNC90LAg0LrQsNC6INCyINC80LDQutC10YLQtS4gKi8KICBmdW5jdGlvbiBzeW5jRmlsbCgpIHsKICAgIGlmICghYXBwbGllZCkgeyBkZS5jbGFzc0xpc3QucmVtb3ZlKCdmaXQtZmlsbCcpOyByZXR1cm47IH0KICAgIGRlLmNsYXNzTGlzdC50b2dnbGUoJ2ZpdC1maWxsJywgYXBwbGllZCA8IGRlLmNsaWVudFdpZHRoIC8gQkFTRSAtIDAuMDAwMik7CiAgfQoKICBmdW5jdGlvbiBzZXRab29tKHpvb20pIHsKICAgIGRlLnN0eWxlLnpvb20gPSBTdHJpbmcoem9vbSk7CiAgICAvKiB2aCDRgdGH0LjRgtCw0LXRgtGB0Y8g0L7RgiDQvtC60L3QsCDQsdC10Lcg0LzQsNGB0YjRgtCw0LHQsDog0LLRi9GI0LUgMSDQutC+0LzQv9C10L3RgdC40YDRg9C10LwsINC40L3QsNGH0LUgMTAwdmgKICAgICAgINC/0YDQtdCy0YDQsNGJ0LDQtdGC0YHRjyDQsiDCq9C+0LrQvdC+IMOXIHpvb23CuyDQuCDQv9C+0Y/QstC70Y/QtdGC0YHRjyDQv9GD0YHRgtC+0Lkg0L3QuNC3ICjRgdC8LiBiYXNlLmNzcykuICovCiAgICBpZiAoem9vbSA+IDEpIGRlLnN0eWxlLnNldFByb3BlcnR5KCctLXdjLXpvb20nLCBTdHJpbmcoem9vbSkpOwogICAgZWxzZSBkZS5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnLS13Yy16b29tJyk7CiAgICAvKiDQn9C+0LvRjyDQv9C+0LvQvtGC0L3QsCDigJQgOCw3NSAlINC+0LrQvdCwINC90LAg0Y3QutGA0LDQvdC1OyA4Ljc1dncg0YHRh9C40YLQsNC10YLRgdGPINC00L4g0LzQsNGB0YjRgtCw0LHQsCwKICAgICAgINC/0L7RjdGC0L7QvNGDINCyIGZpdC1maWxsINC00LXQu9C40Lwg0L3QsCDRhNCw0LrRgtC40YfQtdGB0LrQuNC5IHpvb20uICovCiAgICBpZiAoem9vbSAhPT0gMSkgZGUuc3R5bGUuc2V0UHJvcGVydHkoJy0tZml0LXpvb20nLCBTdHJpbmcoem9vbSkpOwogICAgZWxzZSBkZS5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnLS1maXQtem9vbScpOwogICAgYXBwbGllZCA9IHpvb207CiAgICBzeW5jRmlsbCgpOwogIH0KCiAgZnVuY3Rpb24gY2xlYXJGaXQoKSB7CiAgICBkZS5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnem9vbScpOwogICAgZGUuc3R5bGUucmVtb3ZlUHJvcGVydHkoJy0td2Mtem9vbScpOwogICAgZGUuc3R5bGUucmVtb3ZlUHJvcGVydHkoJy0tZml0LXpvb20nKTsKICAgIGRlLnN0eWxlLnJlbW92ZVByb3BlcnR5KCctLXZzJyk7CiAgICBkZS5jbGFzc0xpc3QucmVtb3ZlKCdmaXQtZmlsbCcpOwogICAgYXBwbGllZCA9IDA7CiAgfQoKICBmdW5jdGlvbiBmaXQoZmlyc3QpIHsKICAgIC8vIERlc2t0b3AgcGFnZSB6b29tIGNoYW5nZXMgaW5uZXJXaWR0aCwgYnV0IG5vdCB0aGUgYnJvd3NlciB3aW5kb3cgd2lkdGguCiAgICAvLyBBdm9pZCB1c2luZyBkZXZpY2VQaXhlbFJhdGlvOiBpdCBhbHNvIGNoYW5nZXMgd2l0aCBPUyBkaXNwbGF5IHNjYWxpbmcuCiAgICAvLyBBIHNtYWxsIHRvbGVyYW5jZSBjb3ZlcnMgdGhlIGJyb3dzZXIgZnJhbWUgYW5kIHNjcm9sbGJhciByb3VuZGluZy4KICAgIHZhciBkZXNrdG9wUG9pbnRlciA9IHdpbmRvdy5tYXRjaE1lZGlhKCcoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpJykubWF0Y2hlczsKICAgIHZhciB3aW5kb3dXaWR0aCA9IHdpbmRvdy5vdXRlcldpZHRoOwogICAgdmFyIHJhdGlvID0gd2luZG93V2lkdGggPiAwID8gd2luZG93LmlubmVyV2lkdGggLyB3aW5kb3dXaWR0aCA6IDE7CiAgICB2YXIgem9vbU91dCA9IGRlc2t0b3BQb2ludGVyICYmIHJhdGlvID4gMS4wNTsKICAgIHZhciB6b29tSW4gPSBkZXNrdG9wUG9pbnRlciAmJiByYXRpbyA8IDAuOTUgJiYKICAgICAgICAgICAgICAgICB3aW5kb3cuaW5uZXJXaWR0aCA+PSAzMjA7CiAgICBkZS5jbGFzc0xpc3QudG9nZ2xlKCd3Yy1icm93c2VyLXpvb20nLCB6b29tT3V0IHx8IHpvb21Jbik7CiAgICBkZS5jbGFzc0xpc3QudG9nZ2xlKCd3Yy1icm93c2VyLXpvb20tb3V0Jywgem9vbU91dCk7CiAgICB2YXIgdGFsbFdpbmRvdyA9IHdpbmRvdy5tYXRjaE1lZGlhKCcoaGVpZ2h0ID4gMTQ0MHB4KScpLm1hdGNoZXM7CiAgICBkZS5jbGFzc0xpc3QudG9nZ2xlKCd3Yy10YWxsLXdpbmRvdycsIHRhbGxXaW5kb3cpOwogICAgaWYgKCF6b29tT3V0KSBkZS5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnLS13Yy1icm93c2VyLXdpZHRoJyk7CgogICAgLy8gS2VlcCBkZXNrdG9wIGVsZW1lbnRzIGNsb3NlIHRvIHRoZWlyIDEwMCUgc2l6ZSBvbiBtYW51YWwgem9vbS1vdXQuCiAgICAvLyBNYXRjaCB0aGUgb3JpZ2luYWwgZGVza3RvcCBDU1Mgc2NhbGU7IGxlYXZlIHpvb20taW4gYW5kIHRvdWNoIGFsb25lLgogICAgaWYgKHpvb21PdXQpIHsKICAgICAgY2xlYXJGaXQoKTsKICAgICAgdmFyIG5vcm1hbFpvb20gPSB3aW5kb3dXaWR0aCA+PSAxNDIwICYmIHdpbmRvd1dpZHRoIDwgQkFTRSA/IDAuOSA6IDE7CiAgICAgIHZhciBjb21wZW5zYXRpb24gPSByYXRpbyAqIG5vcm1hbFpvb207CiAgICAgIGRlLnN0eWxlLnpvb20gPSBTdHJpbmcoY29tcGVuc2F0aW9uKTsKICAgICAgZGUuc3R5bGUuc2V0UHJvcGVydHkoJy0td2Mtem9vbScsIFN0cmluZyhjb21wZW5zYXRpb24pKTsKICAgICAgZGUuc3R5bGUuc2V0UHJvcGVydHkoJy0td2MtYnJvd3Nlci13aWR0aCcsIE1hdGgubWluKEJBU0UsIHdpbmRvdy5pbm5lcldpZHRoIC8gY29tcGVuc2F0aW9uKSArICdweCcpOwogICAgICB2YXIgYm9keVdpZHRoID0gZG9jdW1lbnQuYm9keS5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS53aWR0aDsKICAgICAgdmFyIGNvbXBlbnNhdGVkQmxlZWQgPSBNYXRoLm1heCgwLCAoZGUuY2xpZW50V2lkdGggLSBib2R5V2lkdGgpIC8gKDIgKiBjb21wZW5zYXRpb24pKTsKICAgICAgZGUuc3R5bGUuc2V0UHJvcGVydHkoJy0td2MtYmFja2dyb3VuZC1ibGVlZCcsIGNvbXBlbnNhdGVkQmxlZWQgKyAncHgnKTsKICAgICAgcmV0dXJuOwogICAgfQoKICAgIC8vIFRhbGwgd2luZG93cyBrZWVwIHRoZSBjYXBwZWQgY2FudmFzIGFuZCBpdHMgbmF0dXJhbCBjb250ZW50IGhlaWdodC4KICAgIGlmICh0YWxsV2luZG93KSBjbGVhckZpdCgpOwogICAgaWYgKHRhbGxXaW5kb3cpIHsKICAgICAgdmFyIGJsZWVkID0gTWF0aC5tYXgoMCwgKGRlLmNsaWVudFdpZHRoIC0gQkFTRSkgLyAyKTsKICAgICAgZGUuc3R5bGUuc2V0UHJvcGVydHkoJy0td2MtYmFja2dyb3VuZC1ibGVlZCcsIGJsZWVkICsgJ3B4Jyk7CiAgICB9IGVsc2UgewogICAgICBkZS5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnLS13Yy1iYWNrZ3JvdW5kLWJsZWVkJyk7CiAgICB9CiAgICBpZiAodGFsbFdpbmRvdykgcmV0dXJuOwogICAgaWYgKHpvb21JbikgeyBjbGVhckZpdCgpOyByZXR1cm47IH0KICAgIGlmIChkZS5jbGFzc0xpc3QuY29udGFpbnMoJ3pvb20tMDknKSkgcmV0dXJuOwoKICAgIC8qINCo0LjRgNC40L3RgyDQsdC10YDRkdC8INC/0L4gY2xpZW50V2lkdGgg4oCUINGN0YLQviDRiNC40YDQuNC90LAsINGA0LXQsNC70YzQvdC+INC00L7RgdGC0YPQv9C90LDRjyDQv9C+0LvQvtGC0L3RgwogICAgICAgKNCx0LXQtyDQv9C+0LvQvtGB0Ysg0L/RgNC+0LrRgNGD0YLQutC4KS4g0JzQsNGB0YjRgtCw0LEg0LfQsNCy0LjRgdC40YIg0YLQvtC70YzQutC+INC+0YIg0L3QtdGRINC4INC+0YIg0LLRi9GB0L7RgtGLCiAgICAgICDQvtC60L3QsCwg0L3QviDQvdC1INC+0YIg0LLRi9GB0L7RgtGLINGB0YLRgNCw0L3QuNGG0YssINC/0L7RjdGC0L7QvNGDINC/0L7Qu9C+0YHQsCDQv9GA0L7QutGA0YPRgtC60Lgg0LHQvtC70YzRiNC1INC90LUKICAgICAgIMKr0L/QtdGA0LXRgdGH0LjRgtGL0LLQsNC10YLCuyDQv9C+0LvQvtGC0L3Qvi4g0J/RgNC4INC/0L7Qu9C+0YHQtSAoMTVweCkg0LzQsNGB0YjRgtCw0LEg0LLRi9GF0L7QtNC40YIg0YfRg9GC0YwKICAgICAgINC80LXQvdGM0YjQtSwg0L/QvtC70L7RgtC90L4g0LLRgdGC0LDRkdGCINGA0L7QstC90L4g0LIgMjU2MCDQuCDQvtGB0YLQsNGR0YLRgdGPINC80LDQutC10YLQvdGL0Lw6INC30LDQvNC+0YDQvtC30LrQsAogICAgICAg0YDQsNGB0LrQu9Cw0LTQutC4INC4INC60L7QvdGC0LXQudC90LXRgNC90YvQtSDQt9Cw0L/RgNC+0YHRiyDRgdGH0LjRgtCw0Y7RgiDRiNC40YDQuNC90YMg0L/QvtC70L7RgtC90LAsINCwINC90LUg0L7QutC90LAuICovCiAgICB2YXIgYXZhaWwgPSBkZS5jbGllbnRXaWR0aDsKCiAgICBpZiAod2luZG93LmlubmVyV2lkdGggPCBCQVNFKSB7CiAgICAgIGNsZWFyRml0KCk7CiAgICAgIHJldHVybjsKICAgIH0KCiAgICB2YXIgd2lkZSA9IChhdmFpbCAtIDQpIC8gQkFTRTsKICAgIC8qINCS0YvRgdC+0YLQsCDRgdGC0YDQsNC90LjRhtGLID0g0LrQvtC90YLQtdC90YLCt3pvb20gKyDRiNCw0L/QutCwINC4INC/0L7QtNCy0LDQuyAo0L7QvdC4INC90LUg0LzQsNGB0YjRgtCw0LHQuNGA0YPRjtGC0YHRjyksCiAgICAgICDQv9C+0Y3RgtC+0LzRgyDQvNCw0YHRiNGC0LDQsSDQv9C+INCy0YvRgdC+0YLQtTogKNC+0LrQvdC+IOKIkiDRiNCw0L/QutCwL9C/0L7QtNCy0LDQuykgLyDQutC+0L3RgtC10L3Rgi4gKi8KICAgIHZhciBoZWlnaHRab29tID0gKHdpbmRvdy5pbm5lckhlaWdodCAtIGF2YWlsICogQ0hST01FX1JBVElPKSAvIE1BSU5fTUFYOwogICAgdmFyIHpvb20gPSBNYXRoLm1heChNSU5fWk9PTSwgTWF0aC5taW4od2lkZSwgaGVpZ2h0Wm9vbSkgLSAwLjAwMDUpOwoKICAgIGlmICghZmlyc3QgJiYgTWF0aC5hYnMoem9vbSAtIGFwcGxpZWQpIDwgMC4wMDA1KSB7IHNxdWVlemUoKTsgcmV0dXJuOyB9CiAgICBzZXRab29tKHpvb20pOwogICAgc3F1ZWV6ZSgpOwogIH0KCiAgLyog0JLQtdGA0YLQuNC60LDQu9GM0L3QsNGPINGD0YHQsNC00LrQsCDQutC+0YDQvtGC0LrQuNGFINGB0YLRgNCw0L3QuNGGINCyIGZpdC1maWxsLgogICAgINCo0LjRgNC40L3QsCDQv9C+0LvQvtGC0L3QsCDQsiDRjdGC0L7QvCDRgNC10LbQuNC80LUg0YDQsNCy0L3QsCDQvtC60L3Rgywg0L/QvtGN0YLQvtC80YMgwqvQk9C00LUg0LrRg9C/0LjRgtGMwrssCiAgICAgwqvQniDQutC+0LzQv9Cw0L3QuNC4wrssIMKr0JjQvdGB0YLRgNGD0LrRhtC40Y8g0LrQvtC70LXRgNC+0LLQutC4wrsg0LggwqvQmtC+0L3RgtCw0LrRgtGLwrsg0LLRi9GI0LUg0L7QutC90LAuINCo0LjRgNC40L3RgyDQvdC1CiAgICAg0YLRgNC+0LPQsNC10LwsINCwINGB0LbQuNC80LDQtdC8INC40YUg0LLQtdGA0YLQuNC60LDQu9GM0L3Ri9C5IMKr0LLQvtC30LTRg9GFwrsg4oCUINC+0YLRgdGC0YPQv9GLINCx0LvQvtC60L7QsiDQuCDQstGL0YHQvtGC0YsKICAgICDQs9C10YDQvtC10LIg4oCUINC+0LHRidC40Lwg0LzQvdC+0LbQuNGC0LXQu9C10LwgLS12cywg0L/QvtC60LAgbWFpbiDQvdC1INCy0YHRgtCw0L3QtdGCINCyINC+0LrQvdC+LiDQodGC0YDQsNC90LjRhtGLLAogICAgINC60L7RgtC+0YDRi9C8INGD0YHQsNC00LrQsCDQvdC1INC90YPQttC90LAg0LjQu9C4INC60L7RgtC+0YDRi9C1INC30LDQutC+0L3QvdC+INC/0YDQvtC60YDRg9GH0LjQstCw0Y7RgtGB0Y8sINC80L3QvtC20LjRgtC10LvRjAogICAgINC90LUg0LjRgdC/0L7Qu9GM0LfRg9GO0YIgKHZhcigtLXZzLCAxKSDRgdGC0L7QuNGCINGC0L7Qu9GM0LrQviDQsiDQuNGFIGNzcyksINC/0L7RjdGC0L7QvNGDINC/0YDQvtGH0LjQvAogICAgINGB0YLRgNCw0L3QuNGG0LDQvCDQv9C10YDQtdC80LXQvdC90LDRjyDQvdC1INC80LXRiNCw0LXRgi4KCiAgICAg0KbQtdC70Ywg4oCUINC90LjQtyDQv9C+0LTQstCw0LvQsCDRgNC+0LLQvdC+INC/0L4g0L3QuNC20L3QtdC5INC60YDQvtC80LrQtSDQvtC60L3QsCAo0LrQsNC6INGDINC60L7RgNC30LjQvdGLINC4CiAgICAg0LrQsNGC0LDQu9C+0LPQsCkuINCS0YvRgdC+0YLQsCDRgdGC0YDQsNC90LjRhtGLINC+0YIgLS12cyDQv9C+0YfRgtC4INC70LjQvdC10LnQvdCwLCDQvdC+INCyINC/0YDQsNCy0LjQu9Cw0YUg0LXRgdGC0YwKICAgICBtYXgoKS9taW4oKSDRgSDQv9C+0LvQsNC80LgsINC/0L7RjdGC0L7QvNGDINC/0L7RgdC70LUg0L/QtdGA0LLQvtC5INC+0YbQtdC90LrQuCDRg9GC0L7Rh9C90Y/QtdC8INC/0L4g0YTQsNC60YLRgy4KICAgICDQnNC10YDRj9C10Lwg0YfQtdGB0YLQvdGD0Y4g0LLRi9GB0L7RgtGDINGB0L7QtNC10YDQttC40LzQvtCz0L46IG1haW4g0YDQsNGB0YLRj9Cz0LjQstCw0LXRgtGB0Y8g0YTQu9C10LrRgdC+0Lwg0LTQviDQvdC40LfQsAogICAgINC+0LrQvdCwLCDQv9C+0Y3RgtC+0LzRgyDQvdCwINCy0YDQtdC80Y8g0LfQsNC80LXRgNCwINGB0L3QuNC80LDQtdC8INGA0LDRgdGC0Y/QttC60YMgKGZsZXg6IDAgMCBhdXRvKSDigJQg0LjQvdCw0YfQtQogICAgINCy0YvRgdC+0YLRiyDQvdC40LbQtSDQvtC60L3QsCDQvdC1INC+0YLQu9C40YfQuNGC0Ywg0LTRgNGD0LMg0L7RgiDQtNGA0YPQs9CwLiAqLwogIGZ1bmN0aW9uIHNxdWVlemUoKSB7CiAgICB2YXIgbWFpbiA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJ21haW4nKTsKICAgIGlmICghbWFpbiB8fCAhZGUuY2xhc3NMaXN0LmNvbnRhaW5zKCdmaXQtZmlsbCcpKSB7CiAgICAgIGRlLnN0eWxlLnJlbW92ZVByb3BlcnR5KCctLXZzJyk7CiAgICAgIHJldHVybjsKICAgIH0KICAgIHZhciBoZWFkID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcignLnNpdGUtaGVhZGVyJyk7CiAgICB2YXIgZm9vdCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJy5zaXRlLWZvb3RlcicpOwogICAgdmFyIGNocm9tZSA9IChoZWFkID8gaGVhZC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS5oZWlnaHQgOiAwKSArCiAgICAgICAgICAgICAgICAgKGZvb3QgPyBmb290LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLmhlaWdodCA6IDApOwogICAgdmFyIGF2YWlsID0gZGUuY2xpZW50SGVpZ2h0IC0gY2hyb21lOwogICAgdmFyIHByZXZGbGV4ID0gbWFpbi5zdHlsZS5mbGV4OwoKICAgIG1haW4uc3R5bGUuZmxleCA9ICcwIDAgYXV0byc7CiAgICBmdW5jdGlvbiBoZWlnaHQodnMpIHsKICAgICAgaWYgKHZzID09IG51bGwpIGRlLnN0eWxlLnJlbW92ZVByb3BlcnR5KCctLXZzJyk7CiAgICAgIGVsc2UgZGUuc3R5bGUuc2V0UHJvcGVydHkoJy0tdnMnLCBTdHJpbmcodnMpKTsKICAgICAgcmV0dXJuIG1haW4uZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCkuaGVpZ2h0OwogICAgfQogICAgdmFyIHJlc3VsdCA9IG51bGw7CiAgICB0cnkgewogICAgICB2YXIgaDEgPSBoZWlnaHQobnVsbCk7CiAgICAgIGlmIChoMSA+IGF2YWlsIC0gMSkgewogICAgICAgIC8qINCh0YLRgNCw0L3QuNGG0LAsINC90LUg0LjRgdC/0L7Qu9GM0LfRg9GO0YnQsNGPIC0tdnMsINC+0YIg0L3QtdGRINC90LUg0LzQtdC90Y/QtdGC0YHRjyDigJQg0LLRi9GF0L7QtNC40Lwg0YHRgNCw0LfRgzoKICAgICAgICAgICDQtNC70LjQvdC90YvQtSDRgdGC0YDQsNC90LjRhtGLICjRjtGA0LjQtNC40YfQtdGB0LrQuNC1INC4INGCLtC/Likg0L/RgNC+0LrRgNGD0YfQuNCy0LDRjtGC0YHRjyDQutCw0Log0YDQsNC90YzRiNC1LiAqLwogICAgICAgIGlmIChoZWlnaHQoMCkgPCBoMSAtIDEpIHsKICAgICAgICAgIC8qINCR0LjRgdC10LrRhtC40Y8sINCwINC90LUg0L7RhtC10L3QutCwINC/0L4g0L3QsNC60LvQvtC90YM6INCyINC/0YDQsNCy0LjQu9Cw0YUg0LXRgdGC0YwgbWF4KCkg0YEg0L/QvtC70LDQvNC4CiAgICAgICAgICAgICAo0LzQuNC90LLRi9GB0L7RgtGLINC60LDRgNGC0L7Rh9C10Log0Lgg0LPQtdGA0L7RjyksINC4INCy0YvRgdC+0YLQsCDQvtGCIC0tdnMg0LzQtdC90Y/QtdGC0YHRjyDQutGD0YHQutCw0LzQuC4gKi8KICAgICAgICAgIHZhciBsbyA9IDAuMzsKICAgICAgICAgIHZhciBoaSA9IDE7CiAgICAgICAgICBpZiAoaGVpZ2h0KGxvKSA8PSBhdmFpbCAtIDEpIHsKICAgICAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCA3OyBpKyspIHsKICAgICAgICAgICAgICB2YXIgbWlkID0gKGxvICsgaGkpIC8gMjsKICAgICAgICAgICAgICBpZiAoaGVpZ2h0KG1pZCkgPD0gYXZhaWwgLSAxKSBsbyA9IG1pZDsKICAgICAgICAgICAgICBlbHNlIGhpID0gbWlkOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlc3VsdCA9IE1hdGguZmxvb3IobG8gKiAxMDAwMCkgLyAxMDAwMDsKICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIHJlc3VsdCA9IGxvOwogICAgICAgICAgfQogICAgICAgIH0KICAgICAgfQogICAgfSBmaW5hbGx5IHsKICAgICAgbWFpbi5zdHlsZS5mbGV4ID0gcHJldkZsZXg7CiAgICAgIGhlaWdodChyZXN1bHQpOwogICAgfQogIH0KCiAgZnVuY3Rpb24gc2NoZWR1bGUoKSB7CiAgICBjbGVhclRpbWVvdXQodGltZXIpOwogICAgdGltZXIgPSBzZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsgZml0KGZhbHNlKTsgfSwgMTAwKTsKICB9CgogIC8qINCf0L7QutCw0LfRi9Cy0LDQtdC8INGB0YLRgNCw0L3QuNGG0YMg0YLQvtC70YzQutC+INC/0L7RgdC70LUg0LfQsNCz0YDRg9C30LrQuCDRiNGA0LjRhNGC0L7Qsjog0LTQviDQvdC40YUg0LTRgNGD0LPQuNC1CiAgICAg0L/QtdGA0LXQvdC+0YHRiywg0Lgg0L/QtdGA0LLRi9C5INC60LDQtNGAINCy0YvQs9C70Y/QtNC10Lsg0LHRiyDQuNC90LDRh9C1LiDQnNCw0YHRiNGC0LDQsSDRg9C20LUg0L7QutC+0L3Rh9Cw0YLQtdC70YzQvdGL0Lkg4oCUCiAgICAg0L7QvSDRgdGH0LjRgtCw0LXRgtGB0Y8g0L7RgiDQvtC60L3QsCwg0LAg0L3QtSDQvtGCINCy0YvRgdC+0YLRiyDRgdGC0YDQsNC90LjRhtGLLiDQotCw0LnQvNC10YAgMiDRgSDRgdGC0YDQsNGF0YPQtdGCLAogICAgINC10YHQu9C4INGI0YDQuNGE0YLRiyDQvdC1INC/0YDQuNC00YPRgi4gKi8KICBmdW5jdGlvbiBzZXR0bGUoKSB7CiAgICBmaXQoZmFsc2UpOwogICAgcmV2ZWFsKCk7CiAgfQoKICB3aW5kb3cuX193Y0ZpdEluaXQgPSAxOwogIHRyeSB7CiAgICBpZiAod2luZG93LkNTUyAmJiBDU1Muc3VwcG9ydHMgJiYgIUNTUy5zdXBwb3J0cygnem9vbScsICcwLjknKSkgeyByZXZlYWwoKTsgcmV0dXJuOyB9CiAgICBmaXQodHJ1ZSk7CiAgICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignbG9hZCcsIHNjaGVkdWxlKTsKICAgIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLCBzY2hlZHVsZSk7CiAgICBpZiAoZG9jdW1lbnQuZm9udHMgJiYgZG9jdW1lbnQuZm9udHMucmVhZHkpIGRvY3VtZW50LmZvbnRzLnJlYWR5LnRoZW4oc2V0dGxlLCBzZXR0bGUpOwogICAgZWxzZSBzZXR0bGUoKTsKICAgIHNldFRpbWVvdXQoc2V0dGxlLCAyMDAwKTsKICB9IGNhdGNoIChlKSB7CiAgICByZXZlYWwoKTsKICB9Cn0pKCk7Cg==
+/* Подгонка полотна под окно.
+
+   Масштаб зависит только от окна и одинаков на всех страницах. Раньше он
+   считался от высоты конкретной страницы: на окне 2843×1448 главная
+   получала 0,987, каталог — 1,015, «Выбор цвета» — 1,002, контакты — 1,104.
+   При переходе между страницами полотно каждый раз меняло размер — это и
+   читалось как «страница сразу масштабируется». Теперь масштаб один:
+   при переходе меняется только содержимое, размер полотна остаётся прежним.
+
+   Как считается:
+   - полотно 2560 CSS-пикселей должно влезть по ширине: zoom = ширина / 2560.
+     Ширину берём на 4px меньше: тогда полотно в раскладке выходит чуть шире
+     2560, и заморозка макета (медиазапросы и контейнерные запросы
+     min-width: 2560) остаётся включённой даже при дробном масштабе;
+   - по высоте страница = контент + шапка и подвал. Шапка и подвал на экране
+     не масштабируются вместе с полотном (1cqw, см. responsive.css), при
+     ширине окна W они занимают 0,0805·W. Самая высокая страница при
+     масштабе 1 — 1234px контента, итого 1234 + 0,0805·W. Отсюда
+     zoom = высота окна / (1234 + 0,0805·W);
+   - берём меньший из двух, ниже 0,75 не опускаем: текст перестаёт читаться,
+     длинная страница просто прокручивается;
+   - из результата вычитаем 0,0005. Это не косметика: при масштабе ровно
+     «окно / 2560» полотно встаёт в 2560 без запаса, на главной карточка
+     «Почему стоит обратиться» переносится на строку больше, страница
+     вырастает на 20px и появляется полоса прокрутки — а с ней ширина окна
+     падает на 15px, и текст переносится ещё раньше: страница застревает
+     в прокрутке. Полпикселя запаса включают режим fit-fill (полотно шире
+     2560), переносы остаются макетными.
+
+   Проверено на 2843×1448 (окно клиента при масштабе браузера 90 %):
+   на главной, каталоге, товаре, «Выборе цвета», контактах и корзине
+   масштаб одинаковый — 0,987, каждая страница укладывается в окно без
+   прокрутки. На 2560×1440, 2600×1400 и 3000×1300
+   прокрутки тоже нет.
+
+   Скрипт стоит в конце <body>, но браузер успевает отрисовать первый экран
+   раньше, чем парсер дойдёт до него — поэтому в <head> печатается правило
+   html{visibility:hidden} (только от 2550px), а здесь страница показывается
+   уже с нужным масштабом. Ждём fonts.ready: до шрифтов запасной шрифт даёт
+   другую высоту и другие переносы. Масштаб от шрифтов больше не зависит,
+   поэтому даже страховочный показ через 2 с не вызовет скачка размера.
+   Если этот файл не загрузится, страницу открывает встроенный в <head>
+   таймер (window.__wcFit). */
+(function () {
+  var BASE = 2560;
+  /* Высота самой высокой страницы (контент) при масштабе 1 и полотне 2560:
+     main = 1234px. Шапка и подвал на экране считаются в процентах ширины
+     полотна: 110 + 96 = 206px при 2560, то есть 0,0805·W. */
+  var MAIN_MAX = 1234;
+  var CHROME_RATIO = 206 / BASE;
+  var MIN_ZOOM = 0.75;
+  var de = document.documentElement;
+  var applied = 0;
+  var timer = 0;
+
+  function reveal() {
+    window.__wcFit = 1;
+    de.style.visibility = 'visible';
+  }
+
+  /* Если масштаб меньше «окно / 2560», полотно уже окна и по бокам остались
+     бы полосы. Тогда html получает fit-fill: потолок 2560 снимается, поля
+     считаются как 8,75 % раскладки, то есть ровно макетные 8,75 % на экране —
+     высота сжата, ширина как в макете. */
+  function syncFill() {
+    if (!applied) { de.classList.remove('fit-fill'); return; }
+    de.classList.toggle('fit-fill', applied < de.clientWidth / BASE - 0.0002);
+  }
+
+  function setZoom(zoom) {
+    de.style.zoom = String(zoom);
+    /* vh считается от окна без масштаба: выше 1 компенсируем, иначе 100vh
+       превращается в «окно × zoom» и появляется пустой низ (см. base.css). */
+    if (zoom > 1) de.style.setProperty('--wc-zoom', String(zoom));
+    else de.style.removeProperty('--wc-zoom');
+    /* Поля полотна — 8,75 % окна на экране; 8.75vw считается до масштаба,
+       поэтому в fit-fill делим на фактический zoom. */
+    if (zoom !== 1) de.style.setProperty('--fit-zoom', String(zoom));
+    else de.style.removeProperty('--fit-zoom');
+    applied = zoom;
+    syncFill();
+  }
+
+  function clearFit() {
+    de.style.removeProperty('zoom');
+    de.style.removeProperty('--wc-zoom');
+    de.style.removeProperty('--fit-zoom');
+    de.style.removeProperty('--vs');
+    de.classList.remove('fit-fill');
+    applied = 0;
+  }
+
+  function fit(first) {
+    // Desktop page zoom changes innerWidth, but not the browser window width.
+    // Avoid using devicePixelRatio: it also changes with OS display scaling.
+    // A small tolerance covers the browser frame and scrollbar rounding.
+    var desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var windowWidth = window.outerWidth;
+    var ratio = windowWidth > 0 ? window.innerWidth / windowWidth : 1;
+    var zoomOut = desktopPointer && ratio > 1.05;
+    var zoomIn = desktopPointer && ratio < 0.95 &&
+                 window.innerWidth >= 320;
+    de.classList.toggle('wc-browser-zoom', zoomOut || zoomIn);
+    de.classList.toggle('wc-browser-zoom-out', zoomOut);
+    var tallWindow = window.matchMedia('(height > 1440px)').matches;
+    de.classList.toggle('wc-tall-window', tallWindow);
+    if (!zoomOut) de.style.removeProperty('--wc-browser-width');
+
+    // Keep desktop elements close to their 100% size on manual zoom-out.
+    // Match the original desktop CSS scale; leave zoom-in and touch alone.
+    if (zoomOut) {
+      clearFit();
+      var normalZoom = windowWidth >= 1420 && windowWidth < BASE ? 0.9 : 1;
+      var compensation = ratio * normalZoom;
+      de.style.zoom = String(compensation);
+      de.style.setProperty('--wc-zoom', String(compensation));
+      de.style.setProperty('--wc-browser-width', Math.min(BASE, window.innerWidth / compensation) + 'px');
+      var bodyWidth = document.body.getBoundingClientRect().width;
+      var compensatedBleed = Math.max(0, (de.clientWidth - bodyWidth) / (2 * compensation));
+      de.style.setProperty('--wc-background-bleed', compensatedBleed + 'px');
+      return;
+    }
+
+    // Tall windows keep the capped canvas and its natural content height.
+    if (tallWindow) clearFit();
+    if (tallWindow) {
+      var bleed = Math.max(0, (de.clientWidth - BASE) / 2);
+      de.style.setProperty('--wc-background-bleed', bleed + 'px');
+    } else {
+      de.style.removeProperty('--wc-background-bleed');
+    }
+    if (tallWindow) return;
+    if (zoomIn) { clearFit(); return; }
+    if (de.classList.contains('zoom-09')) return;
+
+    /* Ширину берём по clientWidth — это ширина, реально доступная полотну
+       (без полосы прокрутки). Масштаб зависит только от неё и от высоты
+       окна, но не от высоты страницы, поэтому полоса прокрутки больше не
+       «пересчитывает» полотно. При полосе (15px) масштаб выходит чуть
+       меньше, полотно встаёт ровно в 2560 и остаётся макетным: заморозка
+       раскладки и контейнерные запросы считают ширину полотна, а не окна. */
+    var avail = de.clientWidth;
+
+    if (window.innerWidth < BASE) {
+      clearFit();
+      return;
+    }
+
+    var wide = (avail - 4) / BASE;
+    /* Высота страницы = контент·zoom + шапка и подвал (они не масштабируются),
+       поэтому масштаб по высоте: (окно − шапка/подвал) / контент. */
+    var heightZoom = (window.innerHeight - avail * CHROME_RATIO) / MAIN_MAX;
+    var zoom = Math.max(MIN_ZOOM, Math.min(wide, heightZoom) - 0.0005);
+
+    if (!first && Math.abs(zoom - applied) < 0.0005) { squeeze(); return; }
+    setZoom(zoom);
+    squeeze();
+  }
+
+  /* Вертикальная усадка коротких страниц в fit-fill.
+     Ширина полотна в этом режиме равна окну, поэтому «Где купить»,
+     «О компании», «Инструкция колеровки» и «Контакты» выше окна. Ширину не
+     трогаем, а сжимаем их вертикальный «воздух» — отступы блоков и высоты
+     героев — общим множителем --vs, пока main не встанет в окно. Страницы,
+     которым усадка не нужна или которые законно прокручиваются, множитель
+     не используют (var(--vs, 1) стоит только в их css), поэтому прочим
+     страницам переменная не мешает.
+
+     Цель — низ подвала ровно по нижней кромке окна (как у корзины и
+     каталога). Высота страницы от --vs почти линейна, но в правилах есть
+     max()/min() с полами, поэтому после первой оценки уточняем по факту.
+     Меряем честную высоту содержимого: main растягивается флексом до низа
+     окна, поэтому на время замера снимаем растяжку (flex: 0 0 auto) — иначе
+     высоты ниже окна не отличить друг от друга. */
+  function squeeze() {
+    var main = document.querySelector('main');
+    if (!main || !de.classList.contains('fit-fill')) {
+      de.style.removeProperty('--vs');
+      return;
+    }
+    var head = document.querySelector('.site-header');
+    var foot = document.querySelector('.site-footer');
+    var chrome = (head ? head.getBoundingClientRect().height : 0) +
+                 (foot ? foot.getBoundingClientRect().height : 0);
+    var avail = de.clientHeight - chrome;
+    var prevFlex = main.style.flex;
+
+    main.style.flex = '0 0 auto';
+    function height(vs) {
+      if (vs == null) de.style.removeProperty('--vs');
+      else de.style.setProperty('--vs', String(vs));
+      return main.getBoundingClientRect().height;
+    }
+    var result = null;
+    try {
+      var h1 = height(null);
+      if (h1 > avail - 1) {
+        /* Страница, не использующая --vs, от неё не меняется — выходим сразу:
+           длинные страницы (юридические и т.п.) прокручиваются как раньше. */
+        if (height(0) < h1 - 1) {
+          /* Бисекция, а не оценка по наклону: в правилах есть max() с полами
+             (минвысоты карточек и героя), и высота от --vs меняется кусками. */
+          var lo = 0.3;
+          var hi = 1;
+          if (height(lo) <= avail - 1) {
+            for (var i = 0; i < 7; i++) {
+              var mid = (lo + hi) / 2;
+              if (height(mid) <= avail - 1) lo = mid;
+              else hi = mid;
+            }
+            result = Math.floor(lo * 10000) / 10000;
+          } else {
+            result = lo;
+          }
+        }
+      }
+    } finally {
+      main.style.flex = prevFlex;
+      height(result);
+    }
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(function () { fit(false); }, 100);
+  }
+
+  /* Показываем страницу только после загрузки шрифтов: до них другие
+     переносы, и первый кадр выглядел бы иначе. Масштаб уже окончательный —
+     он считается от окна, а не от высоты страницы. Таймер 2 с страхует,
+     если шрифты не придут. */
+  function settle() {
+    fit(false);
+    reveal();
+  }
+
+  window.__wcFitInit = 1;
+  try {
+    if (window.CSS && CSS.supports && !CSS.supports('zoom', '0.9')) { reveal(); return; }
+    fit(true);
+    window.addEventListener('load', schedule);
+    window.addEventListener('resize', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle, settle);
+    else settle();
+    setTimeout(settle, 2000);
+  } catch (e) {
+    reveal();
+  }
+})();
