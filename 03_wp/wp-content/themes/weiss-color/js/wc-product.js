@@ -29,7 +29,7 @@
   const note = (state) => {
     if (!noteEl) return;
     if (!tinted) {
-      noteEl.textContent = 'Цена указана за базовую краску, итоговая стоимость рассчитывается при выбранном объёме';
+      noteEl.textContent = 'Цена указана за базовый вариант, итоговая стоимость рассчитывается при выбранном объёме';
     } else if (state === 'off') {
       noteEl.textContent = 'Колеровка для этой фасовки не предусмотрена. Выберите другой объём или базовый цвет без колеровки.';
     } else if (state === 'unknown') {
@@ -64,7 +64,13 @@
       skuBox.hidden = !sku;
     }
     if (stockEl) stockEl.textContent = inStock ? 'В наличии' : 'Нет в наличии';
-    if (heroImg && image) heroImg.src = image;
+    /* wp_get_attachment_image() отдаёт srcset, а он приоритетнее src:
+       без сброса браузер продолжает показывать прежнюю банку. */
+    if (heroImg && image) {
+      heroImg.removeAttribute('srcset');
+      heroImg.removeAttribute('sizes');
+      heroImg.src = image;
+    }
 
     /* Товар не в наличии не продаётся (ТЗ 4.4): кнопка не должна выглядеть рабочей */
     if (addBtn) {
