@@ -328,6 +328,15 @@ add_filter( 'robots_txt', function ( $output, $public ) {
 	return $output;
 }, 20, 2 );
 
+/**
+ * Стенд закрыт от обхода целиком. Ядро при blog_public = 0 отдаёт
+ * «Disallow: /», но WooCommerce пересобирает robots.txt и строку теряет,
+ * поэтому на тестовом хосте возвращаем ответ сами.
+ */
+add_filter( 'robots_txt', function ( $output, $public ) {
+	return weiss_is_staging_host() ? "User-agent: *\nDisallow: /\n" : $output;
+}, 99, 2 );
+
 /** Не уводим /sitemap.xml на /wp-sitemap.xml: карта отдаётся по адресу из ТЗ. */
 add_filter( 'redirect_canonical', function ( $redirect, $requested ) {
 	if ( ! get_query_var( 'sitemap' ) ) {
