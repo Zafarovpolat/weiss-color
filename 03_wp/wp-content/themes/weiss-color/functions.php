@@ -15,6 +15,7 @@ require WEISS_DIR . '/inc/enqueue.php';
 require WEISS_DIR . '/inc/woocommerce.php';
 require WEISS_DIR . '/inc/sberbank.php';
 require WEISS_DIR . '/inc/colors.php';
+require WEISS_DIR . '/inc/palette-covers.php';
 require WEISS_DIR . '/inc/tinting.php';
 require WEISS_DIR . '/inc/colors-cart.php';
 require WEISS_DIR . '/inc/leads.php';

@@ -1735,4 +1735,5 @@ function weiss_colors_admin_page() {
 		<?php endif; ?>
 	</div>
 	<?php
+	weiss_palette_covers_section();
 }

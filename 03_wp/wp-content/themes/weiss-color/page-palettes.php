@@ -52,7 +52,11 @@ $weiss_brand_images = array(
 					<li>
 						<a class="palette-card" href="<?php echo esc_url( weiss_shades_url( $weiss_name ) ); ?>">
 							<span class="palette-card__media">
-								<?php if ( isset( $weiss_brand_images[ $weiss_name ] ) ) : ?>
+								<?php $weiss_cover = weiss_palette_cover( $weiss_name ); ?>
+								<?php if ( $weiss_cover ) : ?>
+									<img src="<?php echo esc_url( $weiss_cover['url'] ); ?>" width="<?php echo (int) $weiss_cover['width']; ?>" height="<?php echo (int) $weiss_cover['height']; ?>"
+										alt="<?php echo esc_attr( $weiss_cover['alt'] ); ?>" loading="lazy" decoding="async">
+								<?php elseif ( isset( $weiss_brand_images[ $weiss_name ] ) ) : ?>
 									<img src="<?php echo esc_url( weiss_asset( $weiss_brand_images[ $weiss_name ][0] ) ); ?>" width="431" height="328"
 										alt="<?php echo esc_attr( $weiss_brand_images[ $weiss_name ][1] ); ?>" loading="lazy" decoding="async">
 								<?php else : ?>
