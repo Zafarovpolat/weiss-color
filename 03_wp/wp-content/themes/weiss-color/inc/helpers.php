@@ -113,9 +113,18 @@ function weiss_main_class_default() {
 	return isset( $map[ $screen ] ) ? $map[ $screen ] : '';
 }
 
-/** URL файла темы: weiss_asset('img/logo.svg'). */
+/**
+ * URL файла темы: weiss_asset('img/logo.svg').
+ *
+ * К URL добавляется метка времени файла: после замены картинки или иконки
+ * браузер забирает новую версию, а не показывает старую из кеша.
+ */
 function weiss_asset( $path ) {
-	return WEISS_URI . '/assets/' . ltrim( $path, '/' );
+	$rel  = ltrim( $path, '/' );
+	$file = WEISS_DIR . '/assets/' . $rel;
+	$ver  = file_exists( $file ) ? filemtime( $file ) : '';
+
+	return WEISS_URI . '/assets/' . $rel . ( $ver ? '?ver=' . $ver : '' );
 }
 
 /**
