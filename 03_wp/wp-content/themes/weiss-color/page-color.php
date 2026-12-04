@@ -96,9 +96,12 @@ foreach ( $weiss_items as $weiss_item ) {
 </div>
 
 <section class="container c-hero" aria-label="Визуализация цвета">
-	<?php /* В color-room.png стены прозрачные: цвет заливки фигуры виден сквозь них (ТЗ 5.5). */ ?>
-	<figure class="c-hero__photo" style="background-color:<?php echo esc_attr( $weiss_color->hex ); ?>">
+	<?php /* В color-room.png стены прозрачные: цвет заливки самой картинки виден сквозь них (ТЗ 5.5).
+	         Фон ставим на <img>, а не на фигуру: иначе под полом остаётся полоска цвета
+	         от округления высоты и пропорция фото читается неверно. */ ?>
+	<figure class="c-hero__photo">
 		<img src="<?php echo esc_url( weiss_asset( 'img/color-room.png' ) ); ?>" width="1073" height="479"
+			style="background-color:<?php echo esc_attr( $weiss_color->hex ); ?>"
 			alt="Интерьер с цветом <?php echo esc_attr( $weiss_palette . ' ' . $weiss_code ); ?>" fetchpriority="high" decoding="async">
 	</figure>
 
