@@ -16,7 +16,7 @@ function weiss_content_defaults() {
 		'seller_ogrn'     => '',
 		'seller_kpp'      => '',
 		'social_max'      => 'https://max.ru',
-		'social_telegram' => 'https://t.me/weisscolor',
+		'social_telegram' => 'https://t.me/m9sker',
 		'social_whatsapp' => 'https://wa.me/79502553015',
 		'buy_1_name'      => 'Wildberries',
 		'buy_1_text'      => 'Широкий ассортимент красок<br>WEISS с удобной доставкой<br>по всей России.',
@@ -318,7 +318,7 @@ function weiss_content_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				weiss_content_row( 'social_max', 'Ссылка MAX', $d['social_max'], 'url' );
-				weiss_content_row( 'social_telegram', 'Ссылка Telegram', $d['social_telegram'], 'url' );
+				weiss_content_row( 'social_telegram', 'Ссылка Telegram (https://t.me/ник)', $d['social_telegram'], 'url' );
 				weiss_content_row( 'social_whatsapp', 'Ссылка WhatsApp', $d['social_whatsapp'], 'url' );
 				?>
 			</table>
