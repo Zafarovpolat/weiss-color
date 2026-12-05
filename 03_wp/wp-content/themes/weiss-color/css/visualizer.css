@@ -18,14 +18,15 @@
   width: 100%;
   max-width: var(--canvas-max);
   margin-inline: auto;
-  padding-block: clamp(40px, 3.75vw, 96px) 0;
+  /* верх не меньше, чем нужно крошкам на общей линии (см. components.css) */
+  padding-block: max(clamp(40px, 3.75vw, 96px), calc(var(--crumbs-top) + 24px)) 0;
   padding-inline: var(--container-pad);
   position: relative;
 }
 
 /* Крошки (ТЗ 3.1) — в верхнем отступе, заголовок остаётся на макетном y */
 .viz-main .crumbs--overlay {
-  top: clamp(10px, 0.55vw, 14px);
+  top: var(--crumbs-top);
   left: var(--container-pad);
   right: var(--container-pad);
 }
@@ -629,7 +630,8 @@
 
 @media (max-width: 1024px) {
   .viz-main {
-    padding-block: clamp(32px, 4vw, 48px) 0;
+    /* крошки на общей линии: верх не меньше, чем им нужно */
+    padding-block: max(clamp(32px, 4vw, 48px), calc(var(--crumbs-top) + 24px)) 0;
     padding-inline: var(--container-pad);
   }
 

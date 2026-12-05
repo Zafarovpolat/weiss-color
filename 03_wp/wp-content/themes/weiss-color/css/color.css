@@ -16,7 +16,7 @@
 /* --- Заголовок --- */
 
 .color-page__head {
-  padding-top: clamp(24px, 1.72vw, 44px);
+  padding-top: var(--crumbs-top);
 }
 
 /* крошки — общий вид из components.css (13–15px) */

@@ -22,7 +22,7 @@ body.catalog-page {
   justify-content: space-between;
   gap: clamp(24px, 4vw, 120px);
   /* макет: контент полосы 117..276 при шапке 117 — нижнее поле всего 17px */
-  padding-block: clamp(24px, 1.56vw, 40px) clamp(8px, 0.66vw, 17px);
+  padding-block: var(--crumbs-top) clamp(8px, 0.66vw, 17px);
 }
 
 /* Хлебные крошки: кегль и цвета — общие в components.css */

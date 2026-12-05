@@ -377,8 +377,8 @@
 /* Крошки (ТЗ 3.1): в верхнем отступе страницы, по левому краю карточки.
    Карточка остаётся центрированной по макету. */
 .guide-page > .crumbs--overlay {
-  top: max(10px, calc(0.55 * var(--u)));
-  left: max(var(--container-pad), calc((100% - 71.171875 * var(--u)) / 2));
+  top: var(--crumbs-top);
+  left: calc(var(--container-pad) + var(--canvas-extra));
 }
 
 @media (max-width: 1024px) {

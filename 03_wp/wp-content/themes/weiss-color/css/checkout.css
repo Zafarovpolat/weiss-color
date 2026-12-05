@@ -21,7 +21,7 @@
   /* auto-верх + auto-низ у формы делят свободную высоту поровну;
      при контенте выше окна отступы схлопываются в 0 */
   margin-top: auto;
-  padding-top: clamp(18px, 1.13vw, 29px);
+  padding-top: var(--crumbs-top);
 }
 
 .checkout-title {

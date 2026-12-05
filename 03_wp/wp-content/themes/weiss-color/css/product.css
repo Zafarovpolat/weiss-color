@@ -27,7 +27,7 @@ main {
 
 .p-hero__inner {
   position: relative;
-  padding-top: calc(1.62890625 * var(--u));
+  padding-top: var(--crumbs-top);
 }
 
 /* боковые поля макета — 222px при 2560. Обе сетки лежат в .container

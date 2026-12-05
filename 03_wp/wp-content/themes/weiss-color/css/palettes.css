@@ -13,7 +13,7 @@
 /* --- Хлебные крошки: та же полоса, что у остальных страниц (общий .container) --- */
 
 .palettes-head {
-  padding-top: clamp(24px, 1.52vw, 39px);
+  padding-top: var(--crumbs-top);
 }
 
 /* крошки — общий вид из components.css (13–15px) */

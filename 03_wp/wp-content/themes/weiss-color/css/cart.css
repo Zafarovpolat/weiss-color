@@ -22,7 +22,7 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding-top: clamp(18px, 1.87vw, 48px);
+  padding-top: var(--crumbs-top);
 }
 
 /* Хлебные крошки (.crumbs) описаны общими правилами в components.css —
