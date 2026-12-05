@@ -205,7 +205,10 @@
     pager.innerHTML = items.map((item) => {
       const attrs = (item.current ? ' aria-current="page"' : '') + (item.disabled ? ' aria-disabled="true"' : '');
       const label = item.prev ? 'Предыдущая страница' : item.next ? 'Следующая страница' : 'Страница ' + item.label;
-      return '<a class="pagination__item" href="#" aria-label="' + label + '"' + attrs + '>' + item.label + '</a>';
+      /* prev/next — явным классом: на крайних страницах кнопка неактивна,
+         но остаётся на месте, и крайняя цифра не получает её ширину и отступ */
+      const cls = 'pagination__item' + (item.prev ? ' prev' : '') + (item.next ? ' next' : '');
+      return '<a class="' + cls + '" href="#" aria-label="' + label + '"' + attrs + '>' + item.label + '</a>';
     }).join('');
   }
 

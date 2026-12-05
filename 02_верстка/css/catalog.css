@@ -438,8 +438,8 @@ body.catalog-page main {
   place-items: center;
 }
 
-.pagination__item:first-child > a,
-.pagination__item:last-child > a {
+.pagination__item.prev > a,
+.pagination__item.next > a {
   position: static;
   padding-inline: 4px;
 }
@@ -464,13 +464,13 @@ body.catalog-page main {
 }
 
 /* «Назад» чуть приглушённее цифр, но остаётся ссылкой */
-.pagination__item:first-child,
-.pagination__item:first-child > a {
+.pagination__item.prev,
+.pagination__item.prev > a {
   color: #7d8087;
 }
 
-.pagination__item:first-child:hover,
-.pagination__item:first-child > a:hover {
+.pagination__item.prev:hover,
+.pagination__item.prev > a:hover {
   color: #5b5e65;
   background: var(--color-hover-bg);
 }
@@ -498,23 +498,23 @@ body.catalog-page main {
 
 /* Номера страниц в макете набраны Sovest; «Назад/Вперед» остаются
    на Montserrat — у Sovest только цифры. */
-.pagination__item:not(:first-child):not(:last-child) {
+.pagination__item:not(.prev):not(.next) {
   font-family: var(--font-digit);
 }
 
-.pagination__item:first-child,
-.pagination__item:last-child {
+.pagination__item.prev,
+.pagination__item.next {
   width: auto;
   height: auto;
   padding-inline: 4px;
 }
 
 /* «Назад/Вперед» отделяем от цифр сильнее, чем цифры друг от друга */
-.pagination__item:first-child {
+.pagination__item.prev {
   margin-right: clamp(20px, 1.7vw, 44px);
 }
 
-.pagination__item:last-child {
+.pagination__item.next {
   margin-left: clamp(20px, 1.7vw, 44px);
 }
 
@@ -913,8 +913,8 @@ body.catalog-page main {
     font-size: 16px;
   }
 
-  .pagination__item:first-child,
-  .pagination__item:last-child {
+  .pagination__item.prev,
+  .pagination__item.next {
     width: auto;
     min-width: 0;
     padding-inline: 8px;

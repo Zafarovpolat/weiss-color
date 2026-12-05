@@ -1053,7 +1053,16 @@ function weiss_colors_pagination( $current, $max, $url_for_page, $label ) {
 			$attrs = ' aria-disabled="true"';
 		}
 		$href = ( ! empty( $item['disabled'] ) || ! empty( $item['current'] ) ) ? '#' : $url_for_page( $item['page'] );
-		echo '<a class="pagination__item" href="' . esc_url( $href ) . '" aria-label="' . esc_attr( 'Назад' === $item['label'] ? 'Предыдущая страница' : ( 'Вперед' === $item['label'] ? 'Следующая страница' : 'Страница ' . $item['label'] ) ) . '"' . $attrs . '>' . esc_html( $item['label'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		/* prev/next — не «первый и последний в списке», а явный класс: на
+		   крайних страницах кнопка неактивна, но остаётся на своём месте,
+		   и цифры не должны получать её ширину, шрифт и отступы */
+		$cls = 'pagination__item';
+		if ( 'Назад' === $item['label'] ) {
+			$cls .= ' prev';
+		} elseif ( 'Вперед' === $item['label'] ) {
+			$cls .= ' next';
+		}
+		echo '<a class="' . esc_attr( $cls ) . '" href="' . esc_url( $href ) . '" aria-label="' . esc_attr( 'Назад' === $item['label'] ? 'Предыдущая страница' : ( 'Вперед' === $item['label'] ? 'Следующая страница' : 'Страница ' . $item['label'] ) ) . '"' . $attrs . '>' . esc_html( $item['label'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo '</nav>';
 }
@@ -1074,11 +1083,11 @@ function weiss_viz_pagination( $current, $max, $url_for_page ) {
 	echo '<nav class="pagination pagination--compact viz-pagination" aria-label="Страницы оттенков">';
 	$prev = max( 1, $current - 1 );
 	$next = min( $max, $current + 1 );
-	echo '<a class="pagination__item" href="' . esc_url( $url_for_page( $prev ) ) . '" aria-label="Предыдущая страница"' . ( $current <= 1 ? ' aria-disabled="true"' : '' ) . '>Назад</a>';
+	echo '<a class="pagination__item prev" href="' . esc_url( $url_for_page( $prev ) ) . '" aria-label="Предыдущая страница"' . ( $current <= 1 ? ' aria-disabled="true"' : '' ) . '>Назад</a>';
 	for ( $page = $start; $page <= $end; $page++ ) {
 		echo '<a class="pagination__item" href="' . esc_url( $url_for_page( $page ) ) . '" aria-label="' . esc_attr( 'Страница ' . $page ) . '"' . ( $page === $current ? ' aria-current="page"' : '' ) . '>' . (int) $page . '</a>';
 	}
-	echo '<a class="pagination__item" href="' . esc_url( $url_for_page( $next ) ) . '" aria-label="Следующая страница"' . ( $current >= $max ? ' aria-disabled="true"' : '' ) . '>Вперед</a>';
+	echo '<a class="pagination__item next" href="' . esc_url( $url_for_page( $next ) ) . '" aria-label="Следующая страница"' . ( $current >= $max ? ' aria-disabled="true"' : '' ) . '>Вперед</a>';
 	echo '</nav>';
 }
 

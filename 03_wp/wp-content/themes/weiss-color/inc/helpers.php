@@ -367,6 +367,27 @@ function weiss_pagination() {
 		return;
 	}
 
+	/* paginate_links() не выводит «Назад» на первой странице и «Вперед» на
+	   последней — ряд сдвигался, а крайняя цифра вставала на место кнопки.
+	   Добиваем недостающую кнопку неактивной заглушкой: место под неё всегда
+	   занято, цифры стоят на своих местах на любой странице. */
+	$has_prev = false;
+	$has_next = false;
+	foreach ( $links as $link ) {
+		if ( false !== strpos( $link, 'class="prev' ) ) {
+			$has_prev = true;
+		}
+		if ( false !== strpos( $link, 'class="next' ) ) {
+			$has_next = true;
+		}
+	}
+	if ( ! $has_prev ) {
+		array_unshift( $links, '<span class="prev pagination__item" aria-disabled="true">Назад</span>' );
+	}
+	if ( ! $has_next ) {
+		$links[] = '<span class="next pagination__item" aria-disabled="true">Вперед</span>';
+	}
+
 	echo '<nav class="pagination pagination--catalog container" aria-label="Страницы каталога">';
 	foreach ( $links as $link ) {
 		echo str_replace( 'page-numbers', 'pagination__item', $link ); // phpcs:ignore WordPress.Security.EscapeOutput
