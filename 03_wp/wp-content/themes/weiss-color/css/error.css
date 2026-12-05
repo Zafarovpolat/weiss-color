@@ -116,9 +116,14 @@
   color: #061e3f;
 }
 
-/* на hover подпись, как и у всех контурных кнопок, уходит в коричневый */
+/* на hover подпись уходит в белый, а кнопка заливается коричневым.
+   Селектор составной: он должен перекрыть цвет покоя (#061e3f) выше,
+   у которого та же специфичность, что у базового .btn--outline:hover */
 .error-page__actions .btn--outline:hover {
-  color: var(--color-brown);
+  color: var(--color-white);
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-hover-brown);
 }
 
 @media (max-width: 1024px) {

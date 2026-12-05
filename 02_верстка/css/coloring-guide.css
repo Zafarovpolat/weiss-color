@@ -188,9 +188,10 @@
 }
 
 .guide-cta__secondary:hover {
-  color: var(--color-brown-dark);
-  border-color: var(--color-brown-dark);
-  box-shadow: var(--shadow-hover-outline);
+  color: var(--color-white);
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-hover-brown);
   text-decoration: none;
 }
 

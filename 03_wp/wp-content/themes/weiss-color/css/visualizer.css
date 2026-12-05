@@ -535,13 +535,16 @@
   border: 2px solid var(--color-btn-border);
   text-decoration: none;
   transition: border-color 0.2s ease, color 0.2s ease,
-    box-shadow var(--ease-ui);
+    background-color 0.2s ease, box-shadow var(--ease-ui);
 }
 
+/* «Заказать пробный образец» — вторичная кнопка страницы: на hover
+   заливается фирменным коричневым, как остальные контурные кнопки */
 .viz-info__btn:hover {
-  color: var(--color-brown);
+  color: var(--color-white);
+  background: var(--color-brown);
   border-color: var(--color-brown);
-  box-shadow: var(--shadow-hover-outline);
+  box-shadow: var(--shadow-hover-brown);
   text-decoration: none;
 }
 

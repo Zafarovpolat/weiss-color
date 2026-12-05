@@ -67,8 +67,10 @@
 .btn--teal:focus-visible { outline-color: var(--color-teal); }
 .btn--teal .btn__arrow { width: clamp(20px, 1.64vw, 42px); }
 
-/* Контурная кнопка «Заказать звонок» (шапка/подвал):
-   в покое тёмный текст и серый контур, на hover коричневыми становятся они */
+/* Контурная кнопка («Заказать звонок», «Продолжить покупки», «В каталог»,
+   «Сбросить фильтр», «Настроить» в cookie-плашке): в покое тёмный текст и
+   серый контур, на hover — коричневая заливка и белый текст, как у первичных
+   CTA. Это единое состояние наведения для всех вторичных кнопок макета. */
 .btn--outline {
   color: var(--color-btn-dark);
   background: var(--color-white);
@@ -78,9 +80,10 @@
   padding-inline: clamp(20px, 1.68vw, 43px);
 }
 .btn--outline:hover {
-  color: var(--color-brown);
+  color: var(--color-white);
+  background: var(--color-brown);
   border-color: var(--color-brown);
-  box-shadow: var(--shadow-hover-outline);
+  box-shadow: var(--shadow-hover-brown);
 }
 
 /* Контурная на тёмном (подвал) — в макете более узкий «дышащий» контур */
@@ -91,9 +94,13 @@
   box-shadow: none;
   padding-inline: clamp(18px, 1.1vw, 28px);
 }
-/* На тёмном подвале чёрная тень не видна — даём светлый ореол */
+/* На тёмном подвале тень не видна — на hover контурная кнопка
+   инвертируется: белая заливка и коричневый текст */
 .btn--ghost:hover {
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.22);
+  color: var(--color-brown);
+  background: var(--color-white);
+  border-color: var(--color-white);
+  box-shadow: none;
 }
 
 /* ---------- Текстовые атомы героя ---------- */

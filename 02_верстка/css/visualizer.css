@@ -530,9 +530,10 @@
 }
 
 .viz-info__btn:hover {
-  color: var(--color-brown);
+  color: var(--color-white);
+  background: var(--color-brown);
   border-color: var(--color-brown);
-  box-shadow: var(--shadow-hover-outline);
+  box-shadow: var(--shadow-hover-brown);
   text-decoration: none;
 }
 

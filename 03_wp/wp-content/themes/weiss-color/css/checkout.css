@@ -700,9 +700,10 @@
 }
 
 .invoice-dialog__btn--ghost:hover {
-  color: var(--color-brown);
+  color: var(--color-white);
+  background: var(--color-brown);
   border-color: var(--color-brown);
-  box-shadow: var(--shadow-hover-outline);
+  box-shadow: var(--shadow-hover-brown);
 }
 
 .invoice-dialog__btn--primary {

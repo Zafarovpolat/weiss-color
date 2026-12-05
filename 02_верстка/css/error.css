@@ -117,8 +117,12 @@
 }
 
 /* на hover подпись, как и у всех контурных кнопок, уходит в коричневый */
+/* hover: белая подпись на коричневой заливке (перекрывает цвет покоя) */
 .error-page__actions .btn--outline:hover {
-  color: var(--color-brown);
+  color: var(--color-white);
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-hover-brown);
 }
 
 @media (max-width: 1024px) {

@@ -184,13 +184,16 @@
   border: calc(0.078125 * var(--u)) solid var(--color-btn-border);
   text-decoration: none;
   transition: border-color var(--ease-ui), color var(--ease-ui),
-    box-shadow var(--ease-ui);
+    background-color var(--ease-ui), box-shadow var(--ease-ui);
 }
 
+/* «Заказать пробный образец» рядом с коричневой «Выбрать цвет»:
+   на hover тоже заливается коричневым */
 .guide-cta__secondary:hover {
-  color: var(--color-brown-dark);
-  border-color: var(--color-brown-dark);
-  box-shadow: var(--shadow-hover-outline);
+  color: var(--color-white);
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-hover-brown);
   text-decoration: none;
 }
 
