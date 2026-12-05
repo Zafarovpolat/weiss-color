@@ -23,7 +23,7 @@ if ( ! $weiss_legal_static ) :
 	?>
 	<header class="legal-hero">
 		<nav class="crumbs crumbs--overlay" aria-label="Хлебные крошки">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <span aria-current="page"><?php the_title(); ?></span>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><span aria-current="page"><?php the_title(); ?></span>
 		</nav>
 		<?php if ( '' !== $weiss_legal_eyebrow ) : ?>
 			<p class="legal-hero__eyebrow"><?php echo esc_html( $weiss_legal_eyebrow ); ?></p>
@@ -44,7 +44,7 @@ else :
 	?>
 <header class="legal-hero">
       <nav class="crumbs crumbs--overlay" aria-label="Хлебные крошки">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <span aria-current="page">Политика конфиденциальности</span>
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><span aria-current="page">Политика конфиденциальности</span>
       </nav>
       <p class="legal-hero__eyebrow">Ваши данные под защитой</p>
       <h1 class="legal-hero__title">Политика<br>конфиденциальности</h1>

@@ -45,7 +45,7 @@ $weiss_is_empty    = empty( $weiss_items );
 <div id="weiss-cart" data-cart-region>
 	<div class="cart-head">
 		<nav class="crumbs" aria-label="Хлебные крошки">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <span aria-current="page">Моя корзина</span>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><span aria-current="page">Моя корзина</span>
 		</nav>
 	</div>
 

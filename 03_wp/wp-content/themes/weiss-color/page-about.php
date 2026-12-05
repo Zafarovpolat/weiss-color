@@ -7,7 +7,7 @@ weiss_set_main_class( 'about-page' );
 get_header();
 ?>
 <nav class="crumbs" aria-label="Хлебные крошки">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a>&nbsp;&nbsp; &gt;&nbsp; <span aria-current="page">О Компании</span>
+      <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span> <span aria-current="page">О Компании</span>
     </nav>
 
     <h1 class="about-title"><?php the_title(); ?></h1>

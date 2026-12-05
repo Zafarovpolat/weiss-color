@@ -12,7 +12,7 @@ if ( ! $order ) {
 	?>
 	<article class="success-card">
 		<nav class="crumbs" aria-label="Хлебные крошки">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt;
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 			<span aria-current="page">Заказ не найден</span>
 		</nav>
 
@@ -52,9 +52,9 @@ foreach ( $order->get_shipping_methods() as $weiss_shipping ) {
 ?>
 <article class="success-card">
 	<nav class="crumbs" aria-label="Хлебные крошки">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt;
-		<a href="<?php echo esc_url( wc_get_cart_url() ); ?>">Корзина</a> &gt;
-		<a href="<?php echo esc_url( wc_get_checkout_url() ); ?>">Оформление заказа</a> &gt;
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
+		<a href="<?php echo esc_url( wc_get_cart_url() ); ?>">Корзина</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
+		<a href="<?php echo esc_url( wc_get_checkout_url() ); ?>">Оформление заказа</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 		<span aria-current="page">Спасибо за заказ</span>
 	</nav>
 

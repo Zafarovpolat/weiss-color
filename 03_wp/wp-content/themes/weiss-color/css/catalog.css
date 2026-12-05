@@ -26,12 +26,6 @@ body.catalog-page {
 }
 
 /* Хлебные крошки: кегль и цвета — общие в components.css */
-.breadcrumbs__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em;
-}
-
 /* Заголовок экрана (в PSD набран строчными, на макете — капс) */
 .page-head__title {
   margin-top: clamp(12px, 0.78vw, 20px);

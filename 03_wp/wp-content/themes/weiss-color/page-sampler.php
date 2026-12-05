@@ -31,11 +31,11 @@ $weiss_back = $weiss_color
 	: $weiss_palettes;
 ?>
 <nav class="crumbs" aria-label="Хлебные крошки">
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt;
-	<a href="<?php echo esc_url( $weiss_palettes ); ?>">Колеровка цвета</a> &gt;
+	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
+	<a href="<?php echo esc_url( $weiss_palettes ); ?>">Колеровка цвета</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 	<?php if ( $weiss_color ) : ?>
-		<a href="<?php echo esc_url( weiss_shades_url( $weiss_color->palette ) ); ?>"><?php echo esc_html( $weiss_color->palette ); ?></a> &gt;
-		<a href="<?php echo esc_url( $weiss_back ); ?>">Цвет <?php echo esc_html( $weiss_color->code ); ?></a> &gt;
+		<a href="<?php echo esc_url( weiss_shades_url( $weiss_color->palette ) ); ?>"><?php echo esc_html( $weiss_color->palette ); ?></a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
+		<a href="<?php echo esc_url( $weiss_back ); ?>">Цвет <?php echo esc_html( $weiss_color->code ); ?></a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 	<?php endif; ?>
 	<span aria-current="page">Пробный образец</span>
 </nav>

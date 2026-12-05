@@ -8,7 +8,7 @@ get_header();
 ?>
 <section class="buy-hero" aria-labelledby="buy-title">
       <nav class="crumbs crumbs--overlay" aria-label="Хлебные крошки">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <span aria-current="page">Где купить</span>
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><span aria-current="page">Где купить</span>
       </nav>
       <h1 class="buy-hero__title" id="buy-title">Где купить продукцию WEISS</h1>
       <p class="buy-hero__lead">

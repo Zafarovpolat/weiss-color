@@ -57,7 +57,7 @@ if ( '' !== $weiss_notice_text ) {
 ?>
 
 <nav class="crumbs crumbs--checkout" aria-label="Хлебные крошки">
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <a href="<?php echo esc_url( $weiss_cart_url ); ?>">Корзина</a> &gt;
+	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><a href="<?php echo esc_url( $weiss_cart_url ); ?>">Корзина</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 	<span aria-current="page">Оформление заказа</span>
 </nav>
 

@@ -34,8 +34,8 @@ $weiss_sampler_url = add_query_arg(
 );
 ?>
 <nav class="crumbs crumbs--overlay" aria-label="Хлебные крошки">
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt;
-	<a href="<?php echo esc_url( weiss_page_url( 'palettes' ) ); ?>">Колеровка цвета</a> &gt;
+	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
+	<a href="<?php echo esc_url( weiss_page_url( 'palettes' ) ); ?>">Колеровка цвета</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 	<span aria-current="page">Как колеровать</span>
 </nav>
 <?php

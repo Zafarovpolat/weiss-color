@@ -13,7 +13,7 @@ add_action( 'before_woocommerce_pay', function () {
 	$order    = $order_id ? wc_get_order( $order_id ) : null;
 	?>
 	<nav class="crumbs crumbs--checkout crumbs--pay" aria-label="Хлебные крошки">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt;
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
 		<span aria-current="page">Оплата заказа</span>
 	</nav>
 	<h1 class="checkout-title pay-title">

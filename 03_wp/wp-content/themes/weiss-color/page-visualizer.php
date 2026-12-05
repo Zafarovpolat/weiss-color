@@ -95,8 +95,8 @@ $weiss_sampler_url = add_query_arg(
 <div class="viz-main" data-palette="<?php echo esc_attr( $weiss_palette ); ?>" data-code="<?php echo esc_attr( $weiss_code ); ?>" data-page="<?php echo esc_attr( $weiss_viz_page ); ?>" data-pages="<?php echo esc_attr( $weiss_viz['max_pages'] ); ?>" data-product="<?php echo esc_attr( $weiss_product_id ); ?>" data-variation="<?php echo esc_attr( $weiss_variation_id ); ?>" data-group="<?php echo esc_attr( $weiss_group ); ?>">
 
       <nav class="crumbs crumbs--overlay" aria-label="Хлебные крошки">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt;
-        <a href="<?php echo esc_url( weiss_page_url( 'palettes' ) ); ?>">Колеровка цвета</a> &gt;
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
+        <a href="<?php echo esc_url( weiss_page_url( 'palettes' ) ); ?>">Колеровка цвета</a><span class="crumbs__sep" aria-hidden="true">&gt;</span>
         <span aria-current="page">Визуализатор</span>
       </nav>
 

@@ -16,7 +16,7 @@ $weiss_shop_url = get_permalink( wc_get_page_id( 'shop' ) );
 <div id="weiss-cart" data-cart-region>
 	<div class="cart-head">
 		<nav class="crumbs" aria-label="Хлебные крошки">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <span aria-current="page">Моя корзина</span>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><span aria-current="page">Моя корзина</span>
 		</nav>
 	</div>
 

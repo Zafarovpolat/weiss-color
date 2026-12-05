@@ -7,7 +7,7 @@ weiss_set_main_class( 'contacts-page' );
 get_header();
 ?>
 <nav class="crumbs" aria-label="Хлебные крошки">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a> &gt; <span aria-current="page">Контакты</span>
+      <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a><span class="crumbs__sep" aria-hidden="true">&gt;</span><span aria-current="page">Контакты</span>
     </nav>
 
     <div class="contacts-layout">
