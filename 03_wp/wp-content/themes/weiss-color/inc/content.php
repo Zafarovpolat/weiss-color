@@ -358,7 +358,7 @@ function weiss_content_page() {
 				weiss_content_row( 'hero_url', 'Баннер: ссылка кнопки «Подробнее»', $d['hero_url'], 'url', 'Пусто — ссылка на каталог.' );
 				weiss_content_row( 'coloring_title', 'Блок колеровки: заголовок', $d['coloring_title'] );
 				weiss_content_row( 'coloring_text', 'Блок колеровки: текст', $d['coloring_text'] );
-				weiss_content_row( 'coloring_url', 'Блок колеровки: ссылка кнопки', $d['coloring_url'], 'url', 'Пусто — ссылка на визуализатор.' );
+				weiss_content_row( 'coloring_url', 'Блок колеровки: ссылка кнопки', $d['coloring_url'], 'url', 'Пусто — ссылка на список палитр.' );
 				weiss_content_row( 'benefits_heading', 'Заголовок блока преимуществ (можно <br>)', $d['benefits_heading'], 'textarea' );
 				for ( $i = 1; $i <= 4; $i++ ) {
 					weiss_content_row( 'benefit_' . $i . '_title', 'Преимущество ' . $i . ' — заголовок', $d[ 'benefit_' . $i . '_title' ] );

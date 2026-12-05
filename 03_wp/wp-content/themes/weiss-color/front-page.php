@@ -3,8 +3,9 @@
  * Главная (М10, п.9.1): герой, колеровка онлайн, преимущества.
  */
 
-$weiss_shop = get_permalink( wc_get_page_id( 'shop' ) );
-$weiss_visualizer = weiss_page_url( 'visualizer' );
+$weiss_shop     = get_permalink( wc_get_page_id( 'shop' ) );
+/* «Подобрать цвет» ведёт на список палитр (М02), а не сразу в визуализатор */
+$weiss_palettes = weiss_page_url( 'palettes' );
 
 get_header();
 ?>
@@ -48,7 +49,7 @@ get_header();
 			<h2 class="coloring__title" id="coloring-title"><?php echo esc_html( weiss_opt( 'coloring_title' ) ); ?></h2>
 			<div class="coloring__body">
 				<p class="coloring__text"><?php echo esc_html( weiss_opt( 'coloring_text' ) ); ?></p>
-				<a class="btn btn--teal" href="<?php echo esc_url( weiss_opt( 'coloring_url' ) ?: $weiss_visualizer ); ?>">
+				<a class="btn btn--teal" href="<?php echo esc_url( weiss_opt( 'coloring_url' ) ?: $weiss_palettes ); ?>">
 					Подобрать цвет
 					<svg class="btn__arrow" viewBox="0 0 52 15" fill="none" aria-hidden="true"><path d="M0 6h44v3H0zM41 0l11 7.5L41 15z" fill="currentColor"/></svg>
 				</a>
