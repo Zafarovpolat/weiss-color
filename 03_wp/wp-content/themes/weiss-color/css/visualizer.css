@@ -16,14 +16,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  /* Контент занимает 83,6 % окна — как в макете (2139 из 2560, фото 1337).
-     Полотно масштабируется по высоте окна, поэтому по бокам остаётся запас
-     от центрирования: на 2560×1300 это 144 px, и поля выходили 344 вместо
-     макетных 224. Запас компенсируем в отступе (--viz-gap), иначе контент
-     стоит уже макета, а фото мельче макетного. */
-  --viz-gap: max(0px, calc((100vw - 2560px * var(--fit-zoom)) / 2 / var(--fit-zoom)));
-  --container-pad: calc(8.2vw / var(--fit-zoom));
-  max-width: none;
+  max-width: var(--canvas-max);
   margin-inline: auto;
   /* верх не меньше, чем нужно крошкам на общей линии (см. components.css) */
   padding-block: max(clamp(40px, 3.75vw, 96px), calc(var(--crumbs-top) + 24px)) 0;
@@ -31,13 +24,11 @@
   position: relative;
 }
 
-/* Крошки (ТЗ 3.1) — в верхнем отступе, заголовок остаётся на макетном y.
-   Отступ у них свой (--crumbs-pad + запас полотна): линия крошек остаётся
-   на месте и совпадает с другими страницами, хотя контент здесь шире. */
+/* Крошки (ТЗ 3.1) — в верхнем отступе, заголовок остаётся на макетном y */
 .viz-main .crumbs--overlay {
   top: var(--crumbs-top);
-  left: calc(var(--crumbs-pad) + var(--viz-gap));
-  right: calc(var(--crumbs-pad) + var(--viz-gap));
+  left: var(--container-pad);
+  right: var(--container-pad);
 }
 
 @media (max-width: 767px) {
@@ -94,10 +85,7 @@
 
 .viz-cols {
   display: grid;
-  /* 769 : 1337 = 0,575 : 1. Раньше стояли жёсткие максимумы 769/1337:
-     на широком окне колонки упирались в 2139 и справа оставалась пустая
-     полоса (её и обвёл клиент 05.12). Доли тянутся вместе с контейнером. */
-  grid-template-columns: minmax(0, 0.575fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 769px) minmax(0, 1337px);
   gap: clamp(20px, 1.29vw, 33px);
   margin-top: clamp(12px, 0.74vw, 19px);
   margin-bottom: clamp(40px, 2.695vw, 69px);
