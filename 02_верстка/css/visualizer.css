@@ -17,6 +17,10 @@
   flex-direction: column;
   width: 100%;
   max-width: var(--canvas-max);
+  /* Контент шире прежнего: на 2560×1300 поля 286 px вместо 343,
+     фото 1241 px при высоте 669 — пропорции кадра как в макете
+     (1332×718). Макетные 224 при полном масштабе остаются. */
+  --container-pad: clamp(20px, 6.25vw, 160px);
   margin-inline: auto;
   padding-block: clamp(40px, 3.75vw, 96px) 0;
   padding-inline: var(--container-pad);
@@ -26,8 +30,8 @@
 /* Крошки (ТЗ 3.1) — в верхнем отступе, заголовок остаётся на макетном y */
 .viz-main .crumbs--overlay {
   top: clamp(10px, 0.55vw, 14px);
-  left: var(--container-pad);
-  right: var(--container-pad);
+  left: var(--crumbs-pad);
+  right: var(--crumbs-pad);
 }
 
 @media (max-width: 767px) {
@@ -84,7 +88,9 @@
 
 .viz-cols {
   display: grid;
-  grid-template-columns: minmax(0, 769px) minmax(0, 1337px);
+  /* 769 : 1337 = 0,575 : 1 — доли тянутся вместе с контейнером,
+     иначе на широком окне справа остаётся пустая полоса */
+  grid-template-columns: minmax(0, 0.575fr) minmax(0, 1fr);
   gap: clamp(20px, 1.29vw, 33px);
   margin-top: clamp(12px, 0.74vw, 19px);
   margin-bottom: clamp(40px, 2.695vw, 69px);
