@@ -124,9 +124,18 @@
       button.dataset.hex = color.hex;
       button.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-label', 'Оттенок ' + color.code);
-      button.innerHTML =
-        '<span class="viz-swatch__fill" style="background:' + color.hex + '"></span>' +
-        '<span class="viz-swatch__label">' + color.code + '</span>';
+      /* Плитка собирается узлами, а не строкой: код оттенка приходит из
+         реестра цветов (файл от заказчика) и до этой правки попадал в
+         innerHTML как разметка — то есть любой HTML в поле code исполнялся
+         у всех посетителей визуализатора. */
+      const fill = document.createElement('span');
+      fill.className = 'viz-swatch__fill';
+      fill.style.background = color.hex;
+      const label = document.createElement('span');
+      label.className = 'viz-swatch__label';
+      label.textContent = color.code;
+      button.appendChild(fill);
+      button.appendChild(label);
       li.appendChild(button);
       grid.appendChild(li);
     });

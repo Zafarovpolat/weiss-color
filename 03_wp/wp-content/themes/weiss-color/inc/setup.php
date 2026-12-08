@@ -47,6 +47,21 @@ function weiss_setup() {
 }
 add_action( 'after_setup_theme', 'weiss_setup' );
 
+/**
+ * Совместимость с HPOS (High-Performance Order Storage).
+ *
+ * На стенде HPOS включён, а тема об этом не заявляла — WooCommerce показывал
+ * предупреждение «тема не совместима» и при ужесточении режима мог спрятать
+ * часть экранов заказов. Шаблоны темы для HPOS и классического хранилища
+ * готовы (см. inc/shipping.php, экраны заказов), поэтому объявляем поддержку.
+ */
+add_action( 'before_woocommerce_init', function () {
+	if ( ! class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		return;
+	}
+	\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+} );
+
 /** Тема не использует редактор блоков — не тянем его стили на фронт. */
 function weiss_dequeue_block_assets() {
 	if ( is_admin() ) {

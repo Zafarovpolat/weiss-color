@@ -358,12 +358,12 @@ if ( '' !== $weiss_notice_text ) {
 				<button class="tip__btn" type="button" aria-label="Подробнее о сроках доставки" aria-describedby="delivery-tip">?</button>
 				<span class="tip__pop" id="delivery-tip" role="tooltip" data-default="Срок доставки зависит от региона — точные сроки подтвердим при оформлении">Срок доставки зависит от региона — точные сроки подтвердим при оформлении</span>
 			</span>
-			<span class="checkout-delivery__value" id="delivery-value" data-pickup-cost="<?php echo esc_attr( $weiss_pickup_cost ); ?>"><?php echo $weiss_cdek ? 'Уточняется' : ( $weiss_pickup_cost > 0 ? esc_html( $weiss_money( $weiss_pickup_cost ) ) : 'Бесплатно' ); ?></span>
+			<span class="checkout-delivery__value" id="delivery-value" aria-live="polite" data-pickup-cost="<?php echo esc_attr( $weiss_pickup_cost ); ?>"><?php echo $weiss_cdek ? 'Уточняется' : ( $weiss_pickup_cost > 0 ? esc_html( $weiss_money( $weiss_pickup_cost ) ) : 'Бесплатно' ); ?></span>
 		</p>
 
 		<dl class="checkout-total">
 			<dt>Итого</dt>
-			<dd data-base-total="<?php echo esc_attr( $weiss_base_total ); ?>"><?php echo esc_html( $weiss_money( $weiss_base_total + ( $weiss_cdek ? 0 : $weiss_pickup_cost ) ) ); ?></dd>
+			<dd aria-live="polite" data-base-total="<?php echo esc_attr( $weiss_base_total ); ?>"><?php echo esc_html( $weiss_money( $weiss_base_total + ( $weiss_cdek ? 0 : $weiss_pickup_cost ) ) ); ?></dd>
 		</dl>
 
 		<div class="checkout-actions">

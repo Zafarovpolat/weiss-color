@@ -142,6 +142,31 @@ function weiss_colors_row_from_map( $map, $values ) {
 }
 
 /**
+ * Допустимый код оттенка.
+ *
+ * Белый список, а не чёрный: код выводится в интерфейсе и раньше попадал
+ * в innerHTML визуализатора. Разрешены буквы (латиница и кириллица), цифры,
+ * пробел и разделители, которые встречаются в реестрах: BM 2000-10,
+ * RAL 9005, NCS S 0500-N, TVT 3466, Little Greene 1/2/3.
+ *
+ * @param string $code Код из файла импорта.
+ * @return bool
+ */
+function weiss_color_code_valid( $code ) {
+	return (bool) preg_match( '/^[\p{L}\p{N} .,+\/#&()\-]{1,40}$/u', (string) $code );
+}
+
+/**
+ * Допустимое название палитры: буквы, цифры, пробел и те же разделители.
+ *
+ * @param string $palette Название из файла импорта.
+ * @return bool
+ */
+function weiss_color_palette_valid( $palette ) {
+	return (bool) preg_match( '/^[\p{L}\p{N} .,+\/#&()\-]{1,80}$/u', (string) $palette );
+}
+
+/**
  * Импорт реестра. Возвращает отчёт со сверкой (ТЗ, п.5.3).
  *
  * @param string $path Путь к XLSX или CSV.
@@ -297,6 +322,22 @@ function weiss_colors_import_file( $path, $ext = '', $name = '' ) {
 				'palette' => $palette,
 				'code'    => $code,
 				'reason'  => 'пустая палитра или код',
+			);
+			continue;
+		}
+
+		/* Реестр цветов приходит файлом от заказчика, а код оттенка
+		   выводится в интерфейсе (в том числе в визуализаторе). Раньше здесь
+		   был только trim(): строка вида `<img src=x onerror=...>` попадала
+		   в базу как есть. Проверяем формат белым списком: буквы (включая
+		   кириллицу), цифры, пробел и типовые разделители кодов палитр
+		   (BM 2000-10, RAL 9005, NCS S 0500-N, TVT 3466). */
+		if ( ! weiss_color_code_valid( $code ) || ! weiss_color_palette_valid( $palette ) ) {
+			$report['rejected'][] = array(
+				'row'     => $index + 2,
+				'palette' => $palette,
+				'code'    => $code,
+				'reason'  => 'недопустимые символы в коде или названии палитры',
 			);
 			continue;
 		}
