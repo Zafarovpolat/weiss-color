@@ -30,6 +30,11 @@ $weiss_money = static function ( $value ) {
 	return weiss_price_number( $value ) . ' ₽';
 };
 
+/* Интеграция СДЭК: когда она включена, способы доставки и их стоимость
+   приходят из официального плагина СДЭК, а не из статичной пары
+   «самовывоз / курьер». Выключена по умолчанию — см. inc/cdek-checkout.php. */
+$weiss_cdek = function_exists( 'weiss_cdek_checkout_enabled' ) && weiss_cdek_checkout_enabled();
+
 $weiss_pickup  = weiss_shipping_method_option( 'local_pickup' );
 $weiss_courier = weiss_shipping_method_option( 'flat_rate' );
 $weiss_pickup_cost  = $weiss_pickup ? $weiss_pickup['cost'] : 0;
@@ -68,7 +73,7 @@ if ( '' !== $weiss_notice_text ) {
 <div class="checkout-layout">
 	<form class="checkout-form" id="checkout-form" method="post" action="<?php echo esc_url( wc_get_checkout_url() ); ?>" novalidate>
 		<?php wp_nonce_field( 'woocommerce-process_checkout', 'woocommerce-process-checkout-nonce' ); ?>
-		<input type="hidden" name="billing_country" value="RU">
+		<input type="hidden" id="billing_country" name="billing_country" value="RU">
 
 		<section class="form-card" aria-labelledby="contact-title">
 			<h2 class="form-card__title" id="contact-title">Контактные данные</h2>
@@ -94,6 +99,11 @@ if ( '' !== $weiss_notice_text ) {
 		<section class="form-card" aria-labelledby="delivery-title">
 			<h2 class="form-card__title" id="delivery-title">Способ доставки</h2>
 
+			<?php if ( $weiss_cdek ) : ?>
+				<p id="weiss-cdek-status" role="status">Укажите город, чтобы рассчитать доставку СДЭК.</p>
+				<div id="shipping_method"><div id="weiss-cdek-rates"></div></div>
+				<div id="weiss-cdek-office"></div>
+			<?php else : ?>
 			<div class="choice-row" role="radiogroup" aria-labelledby="delivery-title">
 				<label class="choice">
 					<input class="choice__input" type="radio" name="shipping_method[0]" value="<?php echo esc_attr( $weiss_pickup ? $weiss_pickup['value'] : 'local_pickup' ); ?>" data-cost="<?php echo esc_attr( $weiss_pickup_cost ); ?>" checked>
@@ -137,6 +147,7 @@ if ( '' !== $weiss_notice_text ) {
 					</span>
 				</label>
 			</div>
+			<?php endif; ?>
 		</section>
 
 		<section class="form-card form-card--address" aria-labelledby="address-title">
@@ -169,7 +180,7 @@ if ( '' !== $weiss_notice_text ) {
 
 				<label class="field">
 					<span class="field__label">Город<span class="field__req">*</span></span>
-					<input class="field__input" type="text" name="billing_city" autocomplete="address-level2" placeholder="Например, Казань" required>
+					<input class="field__input" type="text" id="billing_city" name="billing_city" autocomplete="address-level2" placeholder="Например, Казань" required>
 				</label>
 
 				<label class="field">
@@ -189,7 +200,7 @@ if ( '' !== $weiss_notice_text ) {
 
 				<label class="field">
 					<span class="field__label">Индекс</span>
-					<input class="field__input" type="text" name="billing_postcode" inputmode="numeric" autocomplete="postal-code" placeholder="Например, 123456" pattern="[0-9]{6}" maxlength="6" data-error="Индекс — 6 цифр">
+					<input class="field__input" type="text" id="billing_postcode" name="billing_postcode" inputmode="numeric" autocomplete="postal-code" placeholder="Например, 123456" pattern="[0-9]{6}" maxlength="6" data-error="Индекс — 6 цифр">
 				</label>
 			</div>
 		</section>
@@ -347,12 +358,12 @@ if ( '' !== $weiss_notice_text ) {
 				<button class="tip__btn" type="button" aria-label="Подробнее о сроках доставки" aria-describedby="delivery-tip">?</button>
 				<span class="tip__pop" id="delivery-tip" role="tooltip" data-default="Срок доставки зависит от региона — точные сроки подтвердим при оформлении">Срок доставки зависит от региона — точные сроки подтвердим при оформлении</span>
 			</span>
-			<span class="checkout-delivery__value" id="delivery-value" data-pickup-cost="<?php echo esc_attr( $weiss_pickup_cost ); ?>"><?php echo $weiss_pickup_cost > 0 ? esc_html( $weiss_money( $weiss_pickup_cost ) ) : 'Бесплатно'; ?></span>
+			<span class="checkout-delivery__value" id="delivery-value" data-pickup-cost="<?php echo esc_attr( $weiss_pickup_cost ); ?>"><?php echo $weiss_cdek ? 'Уточняется' : ( $weiss_pickup_cost > 0 ? esc_html( $weiss_money( $weiss_pickup_cost ) ) : 'Бесплатно' ); ?></span>
 		</p>
 
 		<dl class="checkout-total">
 			<dt>Итого</dt>
-			<dd data-base-total="<?php echo esc_attr( $weiss_base_total ); ?>"><?php echo esc_html( $weiss_money( $weiss_base_total + $weiss_pickup_cost ) ); ?></dd>
+			<dd data-base-total="<?php echo esc_attr( $weiss_base_total ); ?>"><?php echo esc_html( $weiss_money( $weiss_base_total + ( $weiss_cdek ? 0 : $weiss_pickup_cost ) ) ); ?></dd>
 		</dl>
 
 		<div class="checkout-actions">

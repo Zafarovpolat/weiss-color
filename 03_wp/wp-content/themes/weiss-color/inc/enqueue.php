@@ -146,6 +146,16 @@ function weiss_enqueue_assets() {
 
 	/* Оформление заказа отправляет форму в штатный обработчик WooCommerce. */
 	if ( isset( $js['checkout'] ) ) {
+		/* Мост СДЭК: пересчёт способов доставки через штатный AJAX WooCommerce.
+		   Скрипт нужен только при включённой интеграции и не на страницах
+		   эндпоинтов (там форма уже отправлена). */
+		if ( function_exists( 'weiss_cdek_checkout_enabled' ) && weiss_cdek_checkout_enabled() && ! is_wc_endpoint_url() ) {
+			wp_enqueue_script( 'weiss-cdek-checkout', WEISS_URI . '/js/cdek-checkout.js', array( 'jquery', 'weiss-checkout' ), weiss_file_version( 'js/cdek-checkout.js' ), true );
+			wp_localize_script( 'weiss-cdek-checkout', 'weissCdek', array(
+				'endpoint' => WC_AJAX::get_endpoint( 'update_order_review' ),
+				'nonce'    => wp_create_nonce( 'update-order-review' ),
+			) );
+		}
 		wp_localize_script( 'weiss-checkout', 'weissCheckout', array(
 			'endpoint'     => add_query_arg( 'wc-ajax', 'checkout', home_url( '/' ) ),
 			'noPayment'    => 'Выберите способ оплаты.',

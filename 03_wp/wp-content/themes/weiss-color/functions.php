@@ -20,6 +20,10 @@ require WEISS_DIR . '/inc/tinting.php';
 require WEISS_DIR . '/inc/colors-cart.php';
 require WEISS_DIR . '/inc/leads.php';
 require WEISS_DIR . '/inc/shipping.php';
+/* Мост к официальному плагину СДЭК. Подключается всегда, но работает только
+   при включённой опции weiss_cdek_checkout и установленном плагине —
+   см. weiss_cdek_checkout_enabled() в inc/cdek-checkout.php. */
+require WEISS_DIR . '/inc/cdek-checkout.php';
 require WEISS_DIR . '/inc/mail-log.php';
 require WEISS_DIR . '/inc/pay.php';
 require WEISS_DIR . '/inc/roles.php';

@@ -305,8 +305,13 @@
   shippingRadios.forEach(function (radio) {
     radio.addEventListener('change', syncShipping);
   });
-  if (regionInput) regionInput.addEventListener('input', syncShipping);
-  syncShipping();
+  /* При включённой интеграции СДЭК способы доставки и их стоимость рисует
+     сервер (js/cdek-checkout.js), поэтому ручной пересчёт из списка
+     «регион → стоимость» здесь не нужен и только перебивал бы ответ. */
+  if (!document.getElementById('weiss-cdek-rates')) {
+    if (regionInput) regionInput.addEventListener('input', syncShipping);
+    syncShipping();
+  }
 
   /* --- Проверка перед отправкой --- */
 
@@ -365,7 +370,9 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (checkoutPending) return;
+    /* weissCdekReady() выставляет js/cdek-checkout.js: пока способы доставки
+       СДЭК не пересчитаны или не выбран ПВЗ, отправлять форму нельзя. */
+    if (checkoutPending || (window.weissCdekReady && !window.weissCdekReady())) return;
     hideNotice();
 
     /* validation.js уже проверил поля и согласие; здесь — выбор оплаты
