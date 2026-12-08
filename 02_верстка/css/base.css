@@ -251,3 +251,19 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Числа в интерфейсе (цены, счётчики) — табличные цифры */
 .tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- Уважение к системной настройке «меньше движения» ----------
+   Плавная прокрутка по якорям и переходы на 0.25s — приятны, но при
+   вестибулярных расстройствах вызывают дискомфорт (WCAG 2.3.3). Настройка
+   ОС отключает и то, и другое; переходы становятся мгновенными. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

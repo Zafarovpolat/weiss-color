@@ -8,7 +8,7 @@
 
 .sampler-page {
   /* боковые поля — общий контейнер (как на всех страницах) */
-  padding-block: clamp(16px, 1.09vw, 28px) clamp(24px, 3vw, 77px);
+  padding-block: var(--crumbs-top) clamp(24px, 3vw, 77px);
   padding-inline: var(--container-pad);
   background: #f7f8fa;
 }

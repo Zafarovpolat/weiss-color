@@ -16,7 +16,7 @@
 /* --- Заголовок --- */
 
 .color-page__head {
-  padding-top: clamp(24px, 1.72vw, 44px);
+  padding-top: var(--crumbs-top);
 }
 
 /* крошки — общий вид из components.css (13–15px) */
@@ -41,10 +41,19 @@
   grid-template-columns: minmax(0, clamp(560px, 41.91vw, 1073px)) minmax(0, 1fr);
   gap: clamp(14px, 0.86vw, 22px);
   margin-top: clamp(16px, 0.7vw, 18px);
+  /* фото не растягивается по высоте правой колонки: иначе фон фигуры
+     (это и есть цвет стены) вылезает красным блоком под полом и
+     пропорция 1073:479 теряется — на узких экранах фото «квадратнеет» */
+  align-items: start;
 }
 
 .c-hero__photo {
   margin: 0;
+  line-height: 0;
+  /* высота строго по картинке: цвет виден только сквозь стены.
+     Фон (цвет стены) ставится на сам <img> в page-color.php — если красить
+     фигуру, под полом остаётся полоска цвета от округления высоты. */
+  align-self: start;
 }
 
 .c-hero__photo img {

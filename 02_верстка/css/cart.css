@@ -22,7 +22,7 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding-top: clamp(18px, 1.87vw, 48px);
+  padding-top: var(--crumbs-top);
 }
 
 /* Хлебные крошки (.crumbs) описаны общими правилами в components.css —
@@ -574,6 +574,25 @@
   display: flex;
   gap: clamp(8px, 0.66vw, 17px);
 }
+
+.promo__applied {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.promo__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: 1;
+  color: #747c8c;
+  cursor: pointer;
+}
+
+.promo__remove:hover,
+.promo__remove:focus-visible { color: var(--color-ink-deep); }
 
 .promo__input {
   flex: 1;

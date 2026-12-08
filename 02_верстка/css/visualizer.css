@@ -22,14 +22,15 @@
      (1332×718). Макетные 224 при полном масштабе остаются. */
   --container-pad: clamp(20px, 6.25vw, 160px);
   margin-inline: auto;
-  padding-block: clamp(40px, 3.75vw, 96px) 0;
+  /* верх не меньше, чем нужно крошкам на общей линии (см. components.css) */
+  padding-block: max(clamp(40px, 3.75vw, 96px), calc(var(--crumbs-top) + 24px)) 0;
   padding-inline: var(--container-pad);
   position: relative;
 }
 
 /* Крошки (ТЗ 3.1) — в верхнем отступе, заголовок остаётся на макетном y */
 .viz-main .crumbs--overlay {
-  top: clamp(10px, 0.55vw, 14px);
+  top: var(--crumbs-top);
   left: var(--crumbs-pad);
   right: var(--crumbs-pad);
 }
@@ -272,6 +273,14 @@
   gap: clamp(4px, 0.27vw, 7px) clamp(5px, 0.31vw, 8px);
   margin-top: clamp(14px, 0.7vw, 18px);
   list-style: none;
+}
+
+/* Сообщение, если оттенки не загрузились: молча пустой список не оставляем */
+.viz-load-error {
+  margin-top: clamp(14px, 0.7vw, 18px);
+  font-size: clamp(12px, 0.62vw, 16px);
+  line-height: 1.45;
+  color: #9a6647;
 }
 
 .viz-swatch {
@@ -532,9 +541,11 @@
   border: 2px solid var(--color-btn-border);
   text-decoration: none;
   transition: border-color 0.2s ease, color 0.2s ease,
-    box-shadow var(--ease-ui);
+    background-color 0.2s ease, box-shadow var(--ease-ui);
 }
 
+/* «Заказать пробный образец» — вторичная кнопка страницы: на hover
+   заливается фирменным коричневым, как остальные контурные кнопки */
 .viz-info__btn:hover {
   color: var(--color-white);
   background: var(--color-brown);
@@ -628,7 +639,8 @@
 
 @media (max-width: 1024px) {
   .viz-main {
-    padding-block: clamp(32px, 4vw, 48px) 0;
+    /* крошки на общей линии: верх не меньше, чем им нужно */
+    padding-block: max(clamp(32px, 4vw, 48px), calc(var(--crumbs-top) + 24px)) 0;
     padding-inline: var(--container-pad);
   }
 

@@ -159,6 +159,121 @@
   color: #9aa1ad;
 }
 
+/* --- Состав заказа и реквизиты счёта --- */
+
+.success-summary {
+  max-width: clamp(320px, 46vw, 1180px);
+  margin: clamp(18px, 1.56vw, 40px) auto 0;
+  padding-top: clamp(14px, 1.1vw, 28px);
+  border-top: 1px solid #e3e3e6;
+}
+
+.success-summary__title,
+.success-invoice__title {
+  margin: 0 0 clamp(10px, 0.78vw, 20px);
+  font-size: clamp(16px, 0.94vw, 24px);
+  font-weight: var(--fw-medium);
+  color: #233146;
+}
+
+.success-summary__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.success-summary__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(60px, 5vw, 120px) clamp(80px, 7vw, 170px);
+  gap: clamp(8px, 1vw, 24px);
+  align-items: start;
+  padding-block: clamp(8px, 0.63vw, 16px);
+  border-bottom: 1px solid #ececef;
+}
+
+.success-summary__name {
+  margin: 0;
+  font-size: clamp(14px, 0.83vw, 21px);
+  font-weight: var(--fw-medium);
+  color: #2a3848;
+}
+
+.success-summary__meta {
+  margin-top: 2px;
+  font-size: clamp(12px, 0.68vw, 17px);
+  line-height: 1.35;
+  color: #9aa1ad;
+}
+
+.success-summary__qty,
+.success-summary__sum {
+  margin: 0;
+  font-size: clamp(14px, 0.78vw, 20px);
+  font-weight: var(--fw-medium);
+  color: #2a3848;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.success-summary__totals,
+.success-invoice__list {
+  margin: clamp(10px, 0.78vw, 20px) 0 0;
+  padding: 0;
+}
+
+.success-summary__totals > div,
+.success-invoice__list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(4px, 0.31vw, 8px);
+  font-size: clamp(14px, 0.78vw, 20px);
+  color: #485770;
+}
+
+.success-summary__totals dt,
+.success-invoice__list dt { margin: 0; }
+
+.success-summary__totals dd,
+.success-invoice__list dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.success-summary__total {
+  margin-top: clamp(4px, 0.31vw, 8px);
+  padding-top: clamp(8px, 0.63vw, 16px);
+  border-top: 1px solid #dcdcdc;
+  font-weight: var(--fw-semibold);
+  color: #061e3f;
+}
+
+.success-invoice {
+  max-width: clamp(320px, 46vw, 1180px);
+  margin: clamp(14px, 1.1vw, 28px) auto 0;
+}
+
+.success-invoice__list > div { border-bottom: 1px solid #ececef; }
+
+.success-invoice__note {
+  margin: clamp(8px, 0.63vw, 16px) 0 0;
+  font-size: clamp(12px, 0.68vw, 17px);
+  line-height: 1.35;
+  color: #9aa1ad;
+}
+
+@media (max-width: 640px) {
+  .success-summary__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+
+  .success-summary__info { grid-column: 1 / -1; }
+  .success-summary__qty { text-align: left; color: #9aa1ad; }
+  .success-summary__sum { justify-self: end; }
+}
+
 /* --- Кнопки --- */
 
 .success-actions {

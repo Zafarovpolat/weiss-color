@@ -39,7 +39,9 @@ main {
   /* верх 67px: при шапке 110px ink-бокс строки заголовка встаёт на макетный
      y198, кнопки карточек — на y519 (было 64px, всё выходило на 3px выше).
      Низ уменьшен на те же 3px, чтобы высота героя осталась 888px. */
-  padding-block: max(24px, calc(2.6171875 * var(--u) * var(--vs, 1)))
+  /* верх не меньше, чем нужно крошкам: иначе на 1024–1366 крошки
+     наезжали на заголовок (крошки стоят на одной линии со всеми страницами) */
+  padding-block: max(calc(var(--crumbs-top) + 24px), calc(2.6171875 * var(--u) * var(--vs, 1)))
     max(24px, calc(2.0703125 * var(--u) * var(--vs, 1)));
   padding-inline: calc(11.953125 * var(--u) + var(--canvas-extra));
   /* фото макета содержит и карточки, и блок преимуществ — показываем только
@@ -392,7 +394,7 @@ html.fit-fill .buy-hero {
    выравниваются по общему контейнеру. */
 .buy-hero .crumbs--overlay {
   /* на 11px выше макетной доли — просьба клиента 2026-11-27 (2 + 5 + 4) */
-  top: calc(1.484375 * var(--u) - 11px);
+  top: var(--crumbs-top);
   left: calc(var(--container-pad) + var(--canvas-extra));
   right: calc(var(--container-pad) + var(--canvas-extra));
 }
