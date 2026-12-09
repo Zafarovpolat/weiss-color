@@ -376,7 +376,17 @@ function weiss_card_image_html( $image_id, $alt, $class = '', $width = 137, $hei
 function weiss_hero_image_url( $image_id ) {
 	$url = weiss_image_variant( $image_id, 'hero' );
 
-	return $url ? $url : wp_get_attachment_image_url( $image_id, 'large' );
+	if ( ! $url ) {
+		return wp_get_attachment_image_url( $image_id, 'large' );
+	}
+
+	/* Имя файла не меняется при перегенерации (так его находит тема), поэтому
+	   без метки времени браузер показывает прежнюю банку из кэша. */
+	$file = get_attached_file( $image_id );
+	$path = $file ? preg_replace( '/\.[a-z0-9]+$/i', '-hero.webp', $file ) : '';
+	$ver  = ( $path && file_exists( $path ) ) ? filemtime( $path ) : 0;
+
+	return $ver ? $url . '?v=' . $ver : $url;
 }
 
 /**
