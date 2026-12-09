@@ -287,7 +287,8 @@ body.catalog-page {
   font-size: clamp(13px, 0.55vw, 14px);
   line-height: 1.5;
   font-weight: 500;
-  color: #a0a1a5;
+  /* Было #a0a1a5 — контраст 2.6:1, ниже порога 4.5:1 (аудит A4). */
+  color: var(--color-muted);
 }
 
 .product__price {

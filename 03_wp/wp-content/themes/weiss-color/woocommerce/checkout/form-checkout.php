@@ -51,12 +51,20 @@ $weiss_bacs     = isset( $weiss_gateways['bacs'] ) ? $weiss_gateways['bacs'] : n
 $weiss_shop_url = get_permalink( wc_get_page_id( 'shop' ) );
 $weiss_cart_url = wc_get_cart_url();
 
-/* Ошибки WooCommerce (склад, промокод) — в блок над колонками. */
-$weiss_notice_text = '';
+/* Ошибки WooCommerce (склад, промокод) — в блок над колонками.
+   Не-ошибочные уведомления (купон применён) раньше гасились вместе с ними
+   и не показывались нигде — выводим их отдельной строкой (аудит K1). */
+$weiss_notice_text  = '';
+$weiss_success_text = '';
 foreach ( wc_get_notices( 'error' ) as $weiss_notice ) {
 	$weiss_notice_text .= wp_strip_all_tags( $weiss_notice['notice'] ) . ' ';
 }
-if ( '' !== $weiss_notice_text ) {
+foreach ( array( 'success', 'notice' ) as $weiss_notice_type ) {
+	foreach ( wc_get_notices( $weiss_notice_type ) as $weiss_notice ) {
+		$weiss_success_text .= wp_strip_all_tags( $weiss_notice['notice'] ) . ' ';
+	}
+}
+if ( '' !== $weiss_notice_text || '' !== $weiss_success_text ) {
 	wc_clear_notices();
 }
 ?>
@@ -69,6 +77,8 @@ if ( '' !== $weiss_notice_text ) {
 <h1 class="checkout-title">Оформление заказа</h1>
 
 <p class="checkout-notice" id="checkout-notice" role="alert"<?php echo '' !== $weiss_notice_text ? '' : ' hidden'; ?>><?php echo esc_html( trim( $weiss_notice_text ) ); ?></p>
+
+<p class="checkout-notice checkout-notice--success" id="checkout-success" role="status"<?php echo '' !== $weiss_success_text ? '' : ' hidden'; ?>><?php echo esc_html( trim( $weiss_success_text ) ); ?></p>
 
 <div class="checkout-layout">
 	<form class="checkout-form" id="checkout-form" method="post" action="<?php echo esc_url( wc_get_checkout_url() ); ?>" novalidate>
@@ -242,9 +252,11 @@ if ( '' !== $weiss_notice_text ) {
 				<?php endif; ?>
 			</div>
 
+			<?php if ( $weiss_card ) : ?>
 			<p class="pay-note" id="pay-note" role="status">
-				Оплата проходит на защищённой странице Сбербанка. Номер карты и CVV на сайте не вводятся и не сохраняются — после подтверждения заказа вы перейдёте в банковскую форму.
+				Оплата проходит на защищённой странице банка. Номер карты и CVV на сайте не вводятся и не сохраняются — после подтверждения заказа вы перейдёте в банковскую форму.
 			</p>
+			<?php endif; ?>
 
 			<p class="checkout-quote-note" id="checkout-quote-note" role="status" hidden>
 				Для выбранного региона стоимость доставки рассчитает менеджер. Деньги не списываются: после расчёта мы пришлём итог и ссылку на оплату.
@@ -299,27 +311,8 @@ if ( '' !== $weiss_notice_text ) {
 				$weiss_parent  = $weiss_product->get_parent_id() ? wc_get_product( $weiss_product->get_parent_id() ) : $weiss_product;
 				$weiss_name    = $weiss_parent ? $weiss_parent->get_name() : $weiss_product->get_name();
 				$weiss_price   = (float) $weiss_product->get_price();
-				$weiss_specs   = array();
-
-				foreach ( (array) $weiss_item['variation'] as $weiss_attr => $weiss_value ) {
-					if ( '' === $weiss_value ) {
-						continue;
-					}
-					$weiss_slug       = urldecode( str_replace( 'attribute_', '', $weiss_attr ) );
-					$weiss_attr_label = '';
-					if ( $weiss_parent ) {
-						foreach ( $weiss_parent->get_attributes() as $weiss_attr_key => $weiss_attribute ) {
-							if ( urldecode( $weiss_attr_key ) === $weiss_slug || sanitize_title( $weiss_attribute->get_name() ) === $weiss_slug ) {
-								$weiss_attr_label = $weiss_attribute->get_name();
-								break;
-							}
-						}
-					}
-					if ( '' === $weiss_attr_label ) {
-						$weiss_attr_label = mb_strtoupper( mb_substr( $weiss_slug, 0, 1 ) ) . mb_substr( $weiss_slug, 1 );
-					}
-					$weiss_specs[] = $weiss_attr_label . ' ' . $weiss_value;
-				}
+				/* «Объём 3 л», «Покрытие Глянцевый» — см. weiss_item_specs(). */
+				$weiss_specs   = weiss_item_specs( $weiss_item, $weiss_parent );
 
 				if ( ! empty( $weiss_item['weiss_code'] ) ) {
 					$weiss_specs[] = 'Цвет ' . $weiss_item['weiss_code'];

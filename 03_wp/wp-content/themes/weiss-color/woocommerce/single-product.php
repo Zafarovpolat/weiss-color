@@ -32,6 +32,7 @@ if ( $weiss_product->is_type( 'variable' ) ) {
 		   атрибутов подставляем название термина, иначе кнопка объёма
 		   показывает технический код. */
 		$weiss_labels = array();
+		$weiss_attr_labels = array();
 		foreach ( $weiss_variation->get_variation_attributes() as $weiss_attr_key => $weiss_attr_val ) {
 			if ( '' === $weiss_attr_val ) {
 				continue;
@@ -44,10 +45,13 @@ if ( $weiss_product->is_type( 'variable' ) ) {
 
 			if ( taxonomy_exists( $weiss_tax ) ) {
 				$weiss_term     = get_term_by( 'slug', $weiss_attr_val, $weiss_tax );
-				$weiss_labels[] = $weiss_term ? $weiss_term->name : $weiss_attr_val;
+				$weiss_label    = $weiss_term ? $weiss_term->name : $weiss_attr_val;
 			} else {
-				$weiss_labels[] = $weiss_attr_val;
+				$weiss_label    = $weiss_attr_val;
 			}
+
+			$weiss_labels[]                        = $weiss_label;
+			$weiss_attr_labels[ $weiss_attr_key ]  = $weiss_label;
 		}
 
 		$weiss_variations[] = array(
@@ -60,8 +64,40 @@ if ( $weiss_product->is_type( 'variable' ) ) {
 			'image'      => wp_get_attachment_image_url( $weiss_variation->get_image_id(), 'large' ) ?: $weiss_parent_image,
 			'tinting'    => 'no' !== $weiss_tinting,
 			'attributes' => array_filter( $weiss_variation->get_variation_attributes() ),
+			'labels'     => $weiss_attr_labels,
 		);
 	}
+}
+
+/* Кнопки выбора — по строке на атрибут (замечание клиента 09.12.2026:
+   «неверные размеры кнопок»). Раньше подпись кнопки склеивалась из всех
+   атрибутов («0,8 л / Глянцевый»): у товаров с покрытием кнопка выходила
+   вдвое шире макетной и ряд не совпадал с макетом. Теперь объём и покрытие
+   стоят отдельными рядами, подпись — только значение своего атрибута. */
+$weiss_attr_rows = array();
+foreach ( $weiss_variations as $weiss_v ) {
+	foreach ( $weiss_v['attributes'] as $weiss_tax => $weiss_slug ) {
+		if ( ! isset( $weiss_attr_rows[ $weiss_tax ] ) ) {
+			/* Ключи приходят с префиксом attribute_ («attribute_pa_obem»),
+			   а wc_attribute_label() ждёт имя таксономии («pa_obem»). */
+			$weiss_label_key = 0 === strpos( $weiss_tax, 'attribute_' ) ? substr( $weiss_tax, 10 ) : $weiss_tax;
+
+			$weiss_attr_rows[ $weiss_tax ] = array(
+				'title'  => wc_attribute_label( $weiss_label_key ),
+				'values' => array(),
+			);
+		}
+		if ( ! isset( $weiss_attr_rows[ $weiss_tax ]['values'][ $weiss_slug ] ) ) {
+			$weiss_attr_rows[ $weiss_tax ]['values'][ $weiss_slug ] = isset( $weiss_v['labels'][ $weiss_tax ] )
+				? $weiss_v['labels'][ $weiss_tax ]
+				: $weiss_slug;
+		}
+	}
+}
+
+/* Объём — первым рядом: он есть у всех товаров и задаёт порядок в макете. */
+if ( isset( $weiss_attr_rows['attribute_pa_obem'] ) ) {
+	$weiss_attr_rows = array( 'attribute_pa_obem' => $weiss_attr_rows['attribute_pa_obem'] ) + $weiss_attr_rows;
 }
 
 $weiss_first_variation = $weiss_variations ? $weiss_variations[0]['id'] : 0;
@@ -175,20 +211,42 @@ get_header();
 				<?php endif; ?>
 
 				<?php if ( $weiss_variations ) : ?>
-					<div class="p-volumes" role="group" aria-label="Фасовка и вариант" data-weiss-volumes>
-						<?php foreach ( $weiss_variations as $weiss_index => $weiss_item ) : ?>
-							<button class="p-volumes__item" type="button"
-								aria-pressed="<?php echo 0 === $weiss_index ? 'true' : 'false'; ?>"
-								data-variation="<?php echo esc_attr( $weiss_item['id'] ); ?>"
-								data-price="<?php echo esc_attr( $weiss_item['price'] ); ?>"
-								data-surcharge="<?php echo esc_attr( null === $weiss_item['surcharge'] ? '' : $weiss_item['surcharge'] ); ?>"
-								data-sku="<?php echo esc_attr( $weiss_item['sku'] ); ?>"
-								data-stock="<?php echo esc_attr( $weiss_item['stock'] ? '1' : '0' ); ?>"
-								data-tinting="<?php echo esc_attr( $weiss_item['tinting'] ? '1' : '0' ); ?>"
-								data-image="<?php echo esc_url( $weiss_item['image'] ); ?>"
-								data-weiss-attributes="<?php echo esc_attr( wp_json_encode( $weiss_item['attributes'] ) ); ?>"><?php echo esc_html( $weiss_item['label'] ); ?></button>
+					<div class="p-volumes" data-weiss-volumes>
+						<?php
+						/* Первый вариант отмечен нажатым уже в разметке: без JS
+						   ряд выглядит как в макете, а не «ничего не выбрано». */
+						$weiss_first_attrs = $weiss_variations[0]['attributes'];
+						?>
+						<?php foreach ( $weiss_attr_rows as $weiss_tax => $weiss_row ) : ?>
+							<div class="p-volumes__row" role="group" aria-label="<?php echo esc_attr( $weiss_row['title'] ); ?>">
+								<?php foreach ( $weiss_row['values'] as $weiss_slug => $weiss_value ) : ?>
+									<button class="p-volumes__item" type="button"
+										data-attr="<?php echo esc_attr( $weiss_tax ); ?>"
+										data-value="<?php echo esc_attr( $weiss_slug ); ?>"
+										aria-pressed="<?php echo ( isset( $weiss_first_attrs[ $weiss_tax ] ) && $weiss_first_attrs[ $weiss_tax ] === $weiss_slug ) ? 'true' : 'false'; ?>"><?php echo esc_html( $weiss_value ); ?></button>
+								<?php endforeach; ?>
+							</div>
 						<?php endforeach; ?>
 					</div>
+
+					<?php
+					/* Данные вариантов для js/wc-product.js: подпись, цена, картинка,
+					   доплата. Отдельным JSON, чтобы не раздувать атрибуты кнопок. */
+					$weiss_variants_json = array();
+					foreach ( $weiss_variations as $weiss_item ) {
+						$weiss_variants_json[] = array(
+							'id'        => $weiss_item['id'],
+							'attrs'     => $weiss_item['attributes'],
+							'price'     => $weiss_item['price'],
+							'surcharge' => null === $weiss_item['surcharge'] ? null : (float) $weiss_item['surcharge'],
+							'sku'       => $weiss_item['sku'],
+							'stock'     => (bool) $weiss_item['stock'],
+							'tinting'   => (bool) $weiss_item['tinting'],
+							'image'     => $weiss_item['image'],
+						);
+					}
+					?>
+					<script type="application/json" data-weiss-variants><?php echo wp_json_encode( $weiss_variants_json, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?></script>
 				<?php endif; ?>
 
 				<?php if ( ! $weiss_tinting_off ) : ?>

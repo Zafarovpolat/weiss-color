@@ -245,17 +245,25 @@
 })();
 
 /* ---------- Объём упаковки на карточке товара ----------
-   Кнопки — toggle-группа: активной может быть только одна. */
+   Кнопки — toggle-группа: активной может быть только одна в строке.
+   На карточке WooCommerce строк несколько (объём, покрытие), и нажатые
+   состояния ведёт wc-product.js по данным вариантов — здесь только
+   статический прототип, где вариантов нет. */
 (() => {
   const groups = document.querySelectorAll('.p-volumes');
   if (!groups.length) return;
 
   groups.forEach((group) => {
+    /* На карточке товара выбор ведёт wc-product.js: он знает цены,
+       картинки и остатки. Второй обработчик сбрасывал бы соседнюю строку. */
+    if (document.querySelector('[data-weiss-variants]')) return;
+
     group.addEventListener('click', (event) => {
       const button = event.target.closest('.p-volumes__item');
       if (!button || !group.contains(button)) return;
 
-      group.querySelectorAll('.p-volumes__item').forEach((item) => {
+      const row = button.closest('.p-volumes__row') || group;
+      row.querySelectorAll('.p-volumes__item').forEach((item) => {
         item.setAttribute('aria-pressed', String(item === button));
       });
     });
@@ -326,4 +334,50 @@
       else window.location.href = (window.weissNav && weissNav.catalog) || 'catalog.html';
     });
   });
+})();
+
+/* ---------- Индикатор прокрутки от 2550px (замечание аудита F1) ----------
+   От 2550px полоса прокрутки скрыта, чтобы не отнимать 15px ширины у
+   макета. Из-за этого на страницах длиннее окна не было видно, что их
+   можно прокручивать. Рисуем тонкую полосу справа поверх макета: она не
+   участвует в раскладке, поэтому ширину окна не меняет. */
+(() => {
+  const WIDE = 2550;
+  const root = document.documentElement;
+  let bar = null;
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+
+    const scrollable = root.scrollHeight - window.innerHeight > 8;
+    if (window.innerWidth < WIDE || !scrollable) {
+      if (bar) bar.removeAttribute('data-visible');
+      return;
+    }
+
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'scroll-hint';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+    }
+
+    const track = window.innerHeight - 24;
+    const height = Math.max(36, Math.round(track * window.innerHeight / root.scrollHeight));
+    const max = root.scrollHeight - window.innerHeight;
+    const top = 12 + Math.round((track - height) * (window.scrollY / max));
+
+    bar.style.height = height + 'px';
+    bar.style.top = top + 'px';
+    bar.setAttribute('data-visible', '');
+  };
+
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  schedule();
 })();

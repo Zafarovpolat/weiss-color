@@ -79,30 +79,8 @@ $weiss_is_empty    = empty( $weiss_items );
 					$weiss_name      = $weiss_parent ? $weiss_parent->get_name() : $weiss_variation->get_name();
 					$weiss_price     = (float) $weiss_variation->get_price();
 					$weiss_sum       = $weiss_price * (int) $weiss_item['quantity'];
-					$weiss_specs     = array();
-
-					foreach ( (array) $weiss_item['variation'] as $weiss_attr => $weiss_value ) {
-						if ( '' === $weiss_value ) {
-							continue;
-						}
-
-						/* Ключи нелатинских атрибутов WooCommerce хранит urlencoded. */
-						$weiss_slug  = urldecode( str_replace( 'attribute_', '', $weiss_attr ) );
-						$weiss_attr_label = '';
-						if ( $weiss_parent ) {
-							foreach ( $weiss_parent->get_attributes() as $weiss_attr_key => $weiss_attribute ) {
-								if ( urldecode( $weiss_attr_key ) === $weiss_slug || sanitize_title( $weiss_attribute->get_name() ) === $weiss_slug ) {
-									$weiss_attr_label = $weiss_attribute->get_name();
-									break;
-								}
-							}
-						}
-						if ( '' === $weiss_attr_label ) {
-							$weiss_attr_label = mb_strtoupper( mb_substr( $weiss_slug, 0, 1 ) ) . mb_substr( $weiss_slug, 1 );
-						}
-
-						$weiss_specs[] = $weiss_attr_label . ' ' . $weiss_value;
-					}
+					/* «Объём 3 л», «Покрытие Глянцевый» — см. weiss_item_specs(). */
+					$weiss_specs     = weiss_item_specs( $weiss_item, $weiss_parent );
 					?>
 					<li class="cart-item" data-price="<?php echo esc_attr( $weiss_price ); ?>" data-cart-key="<?php echo esc_attr( $weiss_key ); ?>">
 						<?php
@@ -140,6 +118,13 @@ $weiss_is_empty    = empty( $weiss_items );
 							<div>
 								<p class="cart-item__col-title">Цена за шт.</p>
 								<p class="cart-item__price"><?php echo esc_html( $weiss_money( $weiss_price ) ); ?></p>
+							</div>
+
+							<?php /* Степпер количества стоит под своим заголовком:
+							         раньше он лежал в колонке цены, и «Количество»
+							         висело над пустым местом. */ ?>
+							<div>
+								<p class="cart-item__col-title">Количество</p>
 								<div class="cart-item__qty">
 									<div class="qty">
 										<button class="qty__btn qty__btn--minus" type="button" data-qty="dec"
@@ -152,10 +137,6 @@ $weiss_is_empty    = empty( $weiss_items );
 											aria-label="Увеличить количество" data-cart-key="<?php echo esc_attr( $weiss_key ); ?>">+</button>
 									</div>
 								</div>
-							</div>
-
-							<div>
-								<p class="cart-item__col-title">Количество</p>
 							</div>
 
 							<div>

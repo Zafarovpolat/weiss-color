@@ -1,0 +1,2802 @@
+/* Собран автоматически: python build-css.py — не править руками.
+   Источник истины — отдельные файлы css/*.css (порядок ниже).
+   Тема подключает этот файл только если он не старше исходников. */
+
+/* ==== reset.css ==== */
+/* reset.css — сброс браузерных стилей (нормализация). */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+/* общий сброс отменяет браузерное margin:auto у модальных окон */
+dialog { margin: auto; }
+html, body { height: 100%; }
+img, picture, svg, video { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* ==== variables.css ==== */
+/* ==========================================================================
+   variables.css — дизайн-токены Weiss Color
+   Источник: точный замер PSD «Главная страница.psd» (canvas 2560×1440)
+   через psd-extract (ag-psd): fills, text styles, effects, layer bounds.
+   Значения в px соответствуют макету при ширине экрана 2560 CSS px;
+   fluid-величины заданы clamp() с долей vw от макета (1:2560).
+   ========================================================================== */
+
+/* ---------- Шрифты (self-host, files/assets/fonts) ---------- */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/montserrat-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-latin-600-normal.woff2") format("woff2");
+}
+
+/* ---------- Tinos — свободный метрический клон Times New Roman (Apache 2.0) ----------
+   Нужен для номеров 01–09 в блоке преимуществ: в макете это Times-Roman.
+   Times New Roman — системный шрифт Monotype, вшивать его файлы нельзя,
+   а на Android/Linux его нет вовсе (подставлялась Georgia с «старыми» цифрами).
+   Tinos совпадает с Times по метрикам, поэтому номера встают на те же места. */
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/tinos-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/tinos-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/tinos-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/tinos-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/tinos-latin-700-normal.woff2") format("woff2");
+}
+
+/* ---------- Sovest — передан заказчиком (цифры и телефоны) ----------
+   В макетах Sovest набран телефон в шапке, счётчик корзины, номера
+   страниц пагинации и поля телефона. В PSD у плейсхолдера стоит
+   Sovest-Bold, но Bold не существует — подключаем единственный вес 500. */
+@font-face {
+  font-family: "Sovest";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/sovest-500-normal.woff2") format("woff2"),
+       url("../assets/fonts/sovest-500-normal.ttf") format("truetype");
+}
+
+:root {
+  /* ---------- Цвета (сняты с PSD: fills, effects, пиксельные пробы) ---------- */
+  --color-ink: #253346;          /* основной тёмно-синий текст, навигация */
+  --color-ink-deep: #061e3f;     /* заголовок H1, цифры преимуществ */
+  --color-lead: #43484f;         /* подзаголовок героя */
+  --color-muted: #66676d;        /* описания, телефон — контраст ≥ 4.5:1 (аудит A4) */
+  --color-eyebrow: #233146;      /* надзаголовок «Идеальное решение» */
+  --color-surface: #f1f1f5;      /* секция «Почему стоит обратиться» */
+  --color-surface-alt: #e8eaee;  /* секция «Колеровка онлайн» */
+  --color-footer: #2e2e2d;       /* фон подвала */
+  --color-white: #ffffff;
+  --color-line: #dcdcdc;         /* разделители колонок преимуществ */
+  --color-brown: #62381e;        /* CTA «Подробнее» (с тенью rgba .35) */
+  /* коричневый градиент активной страницы пагинации и отмеченного чекбокса */
+  --grad-brown: linear-gradient(135deg, #9a6647 0%, #7e5337 100%);
+  --grad-brown-hover: linear-gradient(135deg, #7e5337 0%, #62381e 100%);
+  --color-teal: #39757d;         /* CTA «Подобрать цвет» */
+  --color-badge: #fe701a;        /* бейдж счётчика корзины */
+  --color-border-btn: #a0a0a0;   /* контур кнопки «Заказать звонок» */
+  --color-btn-dark: #333333;     /* текст и контур светлых кнопок в покое */
+  --color-btn-border: #b9babf;   /* контур светлых кнопок в покое — серый */
+
+  /* ---------- Состояния наведения (единая система) ---------- */
+  --color-brown-dark: #4b2a14;
+  --color-teal-dark: #2c5f66;
+  --color-hover-bg: #f1f1f5;
+  --shadow-hover-brown: 0 6px 18px rgba(98, 56, 30, 0.3);
+  --shadow-hover-teal: 0 6px 18px rgba(57, 117, 125, 0.3);
+  --shadow-hover-outline: 0 4px 14px rgba(37, 51, 70, 0.18);
+  --shadow-hover-card: 0 8px 24px rgba(37, 51, 70, 0.12);
+  /* фокус полей: коричневая рамка + лёгкая тень */
+  --shadow-focus-field: 0 0 0 2px rgba(98, 56, 30, 0.12),
+    0 4px 12px rgba(98, 56, 30, 0.16);
+  --ease-ui: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Шрифты ---------- */
+  --font-main: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-aux: "Open Sans", var(--font-main);
+  /* Номера 01–09: в макете цифры набраны антиквой Times (высота знака 30px
+     при кегле 45.83px); Tinos — метрический клон Times с кириллицей. */
+  --font-num: "Tinos", "Times New Roman", Times, Georgia, serif;
+  --font-digit: "Sovest", var(--font-main);  /* телефон, счётчик корзины, пагинация, поля телефона */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Типографика (clamp от макета 2560) ---------- */
+  --fs-h1: clamp(38px, 2.93vw, 75px);
+  --lh-h1: 1.27;
+  --fs-lead: clamp(17px, 1.04vw, 26.6px);
+  --fs-eyebrow: clamp(13px, 0.78vw, 20px);
+  --fs-section-title: clamp(24px, 1.25vw, 32px);
+  --fs-benefits-title: clamp(19px, 0.9vw, 23px);
+  --fs-num: clamp(30px, 1.79vw, 45.83px);
+  --fs-body: 15px;
+  --fs-small: 14px;
+  --fs-nav: 16px;
+  --fs-btn: clamp(13px, 0.575vw, 14.7px);
+  --fs-phone: clamp(16px, 0.78vw, 20px);
+
+  /* ---------- Сетка и отступы ---------- */
+  --container-pad: clamp(20px, 8.75vw, 224px); /* макет: 224px при 2560 */
+  /* снимок общего отступа: визуализатор расширяет контент у себя,
+     а крошки должны остаться на прежней линии */
+  --crumbs-pad: var(--container-pad);
+  --header-pad: clamp(20px, 2.5vw, 64px);      /* макет: 64px */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: clamp(32px, 2vw, 48px);
+  --radius-btn: 0;
+  --radius-sm: 2px;
+
+  /* ---------- Прочее ---------- */
+  --focus-ring: 2px solid var(--color-teal);
+  --focus-offset: 3px;
+  --header-z: 50;
+  --menu-z: 40;
+}
+
+/* ==== base.css ==== */
+/* ==========================================================================
+   base.css — базовая типографика, утилиты доступности, контейнер.
+   Mobile-first: база = узкий экран; крупные значения — в responsive.css.
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Полоса прокрутки зарезервирована всегда. Иначе на границе высоты окна
+     она появлялась и исчезала, а вместе с ней контент прыгал на её ширину
+     (15px) влево-вправо — это и читалось как «сайт дёргается». */
+  overflow-y: scroll;
+}
+
+/* По просьбе клиента сайт показывает макет так, как он выглядит при 90%
+   масштабе браузера: вся страница на 10% меньше. Уменьшаем только на
+   десктопе от 1440 по ширине окна; на ноутбуках и планшетах уже 1024–1439
+   вёрстка остаётся в масштабе 1:1, иначе всё становится слишком мелким.
+   Медиазапросы считают ширину без классической полосы прокрутки (15–20px),
+   поэтому порог 1420px — это окно 1440px. */
+@media (min-width: 1420px) {
+  html { zoom: 0.9; }
+}
+
+/* На мониторах от 2560px макет помещается и без уменьшения: возвращаем
+   масштаб 1:1, чтобы на больших экранах сайт не выглядел мелким.
+   Полосу прокрутки здесь больше не резервируем: при 1:1 она отнимала
+   15px ширины, контейнер выходил уже макетных 2560 и отличался от макета.
+   Если страница не влезает, подгонка по высоте (js/fit-height.js) ужимает
+   полотно — прокрутка не появляется. */
+@media (min-width: 2560px) {
+  html { zoom: 1; overflow-y: auto; }
+}
+
+/* От 2550px (здесь включается заморозка макета, см. ниже) полосу прокрутки
+   не показываем совсем. Иначе на окне ровно 2560 она занимала 15px, ширина
+   окна становилась 2545 — все медиазапросы min-width:2560 переставали
+   срабатывать, страница перестраивалась в «резиновый» вид, становилась
+   выше и полоса оставалась навсегда. На глаз это и есть «страница прыгает»:
+   главная вырастала на 20px из-за переноса в карточке «Почему стоит
+   обратиться». Прокрутка колесом, тачем и клавиатурой работает как обычно. */
+@media (min-width: 2550px) {
+  html { scrollbar-width: none; }
+}
+
+/* Индикатор прокрутки для окон от 2550px. Полосу прокрутки там приходится
+   скрывать (иначе она отнимает 15px, медиазапросы min-width:2560 перестают
+   срабатывать и страница «прыгает»), но на длинных страницах — корзина,
+   оформление, правовая — пользователь не видел, что страница вообще
+   прокручивается (замечание аудита F1). Тонкая полоса справа рисуется
+   поверх макета, места в раскладке не занимает и ширину не меняет.
+   Показывает её js/main.js только когда страница действительно длиннее окна. */
+.scroll-hint {
+  position: fixed;
+  right: 3px;
+  top: 12px;
+  width: 5px;
+  border-radius: 3px;
+  background: rgba(28, 28, 30, 0.28);
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.scroll-hint[data-visible] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { transition: none; }
+}
+
+/* Шире макета (2560) размеры страниц и шапки/подвала заморожены на макетных
+   (--u: 25.6px в страничных CSS и responsive.css), поэтому само полотно
+   центрируем: без этого блоки прижаты влево, а справа остаётся пустая
+   полоса шириной (окно − 2560). % здесь считается от ширины содержащего
+   блока — то есть от той же полосы, в которой лежит контент.
+
+   Заморозка включается с 2550px: на окне 2559 (экран 2560 без рамки) при
+   пропорциональных размерах макет получался на 1px выше окна, и полоса
+   прокрутки появлялась и исчезала, пересчитывая ширину. Допуск в 10px
+   отдаём замороженному макету — он на эти 10px просто чуть уже окна. */
+:root { --canvas-extra: 0px; }
+
+/* Макетная ширина полотна. Ниже 2560 html масштабирован на 0.9 (см. выше),
+   поэтому раскладка шире окна, и потолок 2560 CSS обрезал контейнер: на
+   мониторе 2560 в максимальном окне (2544 CSS) контейнер выходил 2304, а
+   поля — по 336–351px вместо макетных 224. На этом диапазоне считаем поля
+   прямо от окна: 8,75vw — это 8,75 % ширины окна в CSS-пикселях *до*
+   масштаба, а zoom 0.9 потом умножает и поле на экране вновь становится
+   8,75 % — делим на 0.9, чтобы получить ровно макетные 224 при 2560.
+   Потолок снимаем. Переменную используют .container, .coloring__inner и
+   .viz-main, чтобы полосы на всех страницах совпадали. */
+:root { --canvas-max: calc(2112px + 2 * var(--container-pad)); }
+@media (min-width: 1420px) and (max-width: 2559.98px) {
+  :root { --container-pad: calc(8.75vw / 0.9); --canvas-max: none; }
+}
+
+/* Фит-скрипт ужал полотно по высоте (zoom меньше «окно / 2560»): полотно
+   уже окна, и потолок 2560 опять оставлял полосы по бокам. В этом режиме
+   контейнер тоже заполняет окно, а поля — ровно 8,75 % окна на экране:
+   делим на фактический масштаб, который ставит js/fit-height.js.
+   Высота сжата, ширина как в макете. */
+:root { --fit-zoom: 1; }
+html.fit-fill {
+  --container-pad: calc(8.75vw / var(--fit-zoom, 1));
+  --canvas-max: none;
+  --canvas-extra: 0px;
+}
+
+/* Масштаб полотна выше 2560 задаёт js/fit-height.js (zoom > 1). vh при этом
+   считается от окна без масштаба, поэтому 100vh превращался в «окно × zoom»
+   и на весь экран появлялся пустой низ с прокруткой. Все размеры «в высоту
+   экрана» делим на этот масштаб; до него (и при zoom ≤ 1) переменная = 1. */
+:root { --wc-zoom: 1; }
+
+@media (min-width: 2560px) {
+  :root { --canvas-extra: max(0px, calc((100% - 2560px) / 2)); }
+}
+
+/* Демо-версия «масштаб 0.9 на экранах 1920px и шире» (?zoom=09).
+   Класс ставит js/zoom-mode.js до первой отрисовки; за счёт специфичности
+   он перебивает возврат к 1:1 от 2560px выше. */
+@media (min-width: 1920px) {
+  html.zoom-09 { zoom: 0.9; }
+}
+
+body {
+  font-family: var(--font-main);
+  font-weight: var(--fw-regular);
+  /* у семейств только реальные веса: жирность и курсив браузер не дорисовывает */
+  font-synthesis: none;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: #f0eff2;
+  /* Подвал прижимается к низу, если контента меньше высоты экрана */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh / var(--wc-zoom));
+  min-height: calc(100dvh / var(--wc-zoom));
+}
+
+main { flex: 1 0 auto; }
+
+/* Если страница короче экрана, остаток высоты забирает последний блок: его
+   фон доходит до подвала, а содержимое встаёт по центру блока, чтобы под ним
+   не оставалось пустой зоны. Иначе остаток достаётся body и между блоком и
+   подвалом видна полоса чужого фона. Класс ставим на body только там, где
+   последний блок — полноширинная секция со своим фоном.
+   Растяжка — часть того же десктопного механизма, что и масштаб 0.9:
+   работает только от 1440 по ширине окна (1420px без скроллбара) и не ниже,
+   иначе на ноутбуках и планшетах блоки растягивались бы без надобности. */
+@media (min-width: 1420px) {
+  body.page-grow main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.page-grow main > :last-child {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Открытая модалка или полноэкранное бургер-меню блокируют прокрутку
+   страницы; содержимое меню прокручивается внутри панели. */
+html.is-modal-open,
+html.is-modal-open body,
+html.is-menu-open,
+html.is-menu-open body {
+  overflow: hidden;
+}
+
+/* Плавную прокручиваемость отключаем при запросе пользователя */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+h1, h2, h3, h4 {
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Скринридер-ссылка к основному контенту */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-sm);
+  z-index: 100;
+  padding: 10px 18px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-radius: var(--radius-btn);
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible { top: var(--space-sm); }
+
+/* Скрыто визуально, доступно скринридеру */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Контейнер: при 2560 контент = 2112px (макетные поля 224px) */
+.container {
+  width: 100%;
+  max-width: var(--canvas-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Уведомления WooCommerce. В макете их нет: блок пуст и скрыт, пока всё
+   в порядке. Появляется только когда действие не удалось (оттенок не подошёл
+   товару, нет в наличии) — иначе ошибка добавления в корзину была не видна. */
+.wc-notices {
+  padding-top: clamp(12px, 0.94vw, 20px);
+}
+
+.wc-notices:empty {
+  display: none;
+}
+
+.wc-notices ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wc-notices .woocommerce-error,
+.wc-notices .woocommerce-message,
+.wc-notices .woocommerce-info {
+  margin: 0;
+  padding: clamp(10px, 0.63vw, 13px) clamp(14px, 0.94vw, 20px);
+  border-radius: 4px;
+  font-size: clamp(14px, 0.83vw, 16px);
+  line-height: 1.45;
+}
+
+.wc-notices .woocommerce-error {
+  background: #fdecec;
+  color: #9b2323;
+}
+
+/* Якорные заголовки не должны прятаться под фиксированными блоками */
+[id] { scroll-margin-top: 16px; }
+
+/* Числа в интерфейсе (цены, счётчики) — табличные цифры */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- Уважение к системной настройке «меньше движения» ----------
+   Плавная прокрутка по якорям и переходы на 0.25s — приятны, но при
+   вестибулярных расстройствах вызывают дискомфорт (WCAG 2.3.3). Настройка
+   ОС отключает и то, и другое; переходы становятся мгновенными. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==== layout.css ==== */
+/* ==========================================================================
+   layout.css — структурные сетки: шапка, подвал, секции главной (М10).
+   База — mobile-first; точная композиция макета (2560) — в responsive.css.
+   ========================================================================== */
+
+/* ---------- Шапка (п.3.1 ТЗ) ---------- */
+.site-header {
+  position: relative;
+  z-index: var(--header-z);
+  background: var(--color-white);
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding-block: 10px;
+  /* поля симметричные: в макете справа было 101 против 40 слева,
+     из-за чего шапка читалась смещённой влево */
+  padding-inline: clamp(20px, 1.56vw, 40px);
+}
+
+.logo {
+  display: inline-flex;
+  margin-right: auto;
+}
+.logo img { height: auto; }
+.logo:hover { text-decoration: none; }
+
+/* Основная навигация + контакты — сворачиваемый блок на узких экранах */
+.site-nav {
+  flex-basis: 100%;
+  display: none;
+  padding-block: var(--space-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.site-nav__list a,
+.site-nav__list a:visited {
+  display: block;
+  padding-block: 10px;
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-lead);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--ease-ui);
+}
+.site-nav__list a:hover,
+.site-nav__list a:active {
+  color: var(--color-brown);
+  text-decoration-color: var(--color-brown);
+  text-underline-offset: 6px;
+}
+
+.header__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.header__phone {
+  /* в макете Sovest Medium — файл передан заказчиком, см. FONTS.md */
+  font-family: var(--font-digit);
+  font-size: var(--fs-phone);
+  font-weight: var(--fw-medium);
+  /* макет: тёмно-серый #43484f, не навигационный синий */
+  color: #43484f;
+  white-space: nowrap;
+  transition: color var(--ease-ui), text-decoration-color var(--ease-ui);
+}
+.header__phone:hover {
+  color: var(--color-brown);
+  text-decoration: underline;
+  text-decoration-color: var(--color-brown);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* «Заказать звонок» в шапке: на hover — коричневая заливка и белый текст.
+   Составной селектор перекрывает общий .btn--outline:hover из components.css. */
+.btn--outline.header__cta:hover {
+  color: var(--color-white);
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-hover-brown);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.98vw, 25px);
+}
+/* В SVG только сам глиф: круглую подложку и её цвет задаём здесь.
+   Ховер — кроссфейд двух слоёв с одной длительностью: фирменная подложка
+   проявляется по opacity, белый глиф сменяет тёмный. Так все три иконки
+   (включая градиент MAX) подсвечиваются синхронно и равномерно. */
+.socials a {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: clamp(40px, 2.34vw, 60px);
+  height: clamp(40px, 2.34vw, 60px);
+  border-radius: 50%;
+  background: #f8f9fa;
+  transition: box-shadow var(--ease-ui);
+}
+.socials a:hover {
+  text-decoration: none;
+  box-shadow: var(--shadow-hover-card);
+}
+.socials a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--social-bg, transparent);
+  opacity: 0;
+  transition: opacity var(--ease-ui);
+}
+.socials a:hover::before { opacity: 1; }
+/* наведение: подложка в фирменном цвете, глиф белый */
+.socials a[aria-label="MAX"] {
+  --social-bg: linear-gradient(135deg, #4c8dff 0%, #6a4cff 55%, #9b5cff 100%);
+}
+.socials a[aria-label="Telegram"] { --social-bg: #2aabee; }
+.socials a[aria-label="WhatsApp"] { --social-bg: #27b837; }
+.socials__icon,
+.socials__icon::after {
+  -webkit-mask-image: var(--icon-mask);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: var(--icon-mask);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+.socials__icon {
+  position: relative;
+  display: block;
+  width: var(--icon-width, 50%);
+  aspect-ratio: var(--icon-ratio, 1);
+  background: var(--color-ink);
+  transition: background-color var(--ease-ui);
+}
+.socials__icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  opacity: 0;
+  transition: opacity var(--ease-ui);
+}
+.socials a:hover .socials__icon { background-color: transparent; }
+.socials a:hover .socials__icon::after { opacity: 1; }
+/* Размеры сняты с макета 2560: глифы 29/27/31 px при плашке 58 px */
+.socials__icon--whatsapp {
+  --icon-mask: url("../assets/icons/social-whatsapp.svg");
+  --icon-width: 53.3%;
+}
+.socials__icon--telegram {
+  --icon-mask: url("../assets/icons/social-telegram.svg");
+  --icon-width: 46.5%;
+  --icon-ratio: 201 / 169;
+  transform: translateX(-1px);
+}
+.socials__icon--max {
+  --icon-mask: url("../assets/icons/social-max.svg");
+  --icon-ratio: 764 / 760;
+}
+
+/* Корзина со счётчиком (п.3.1) */
+/* В SVG только тележка: круг, серую обводку и оранжевый бейдж рисуем сами */
+.cart {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  width: clamp(56px, 3.48vw, 89px);
+  height: clamp(56px, 3.48vw, 89px);
+  border-radius: 50%;
+  background: var(--color-white);
+  border: 2px solid #dfe3e7;
+  transition: transform 0.2s ease, border-color var(--ease-ui),
+    box-shadow var(--ease-ui);
+}
+.cart:hover {
+  transform: scale(1.05);
+  border-color: var(--color-brown);
+  box-shadow: 0 2px 4px rgba(37, 51, 70, 0.16);
+  text-decoration: none;
+}
+.cart__icon {
+  display: block;
+  width: 55%;
+  aspect-ratio: 267 / 228;
+  background: var(--color-ink);
+  -webkit-mask: url("../assets/icons/cart.svg") center / contain no-repeat;
+  mask: url("../assets/icons/cart.svg") center / contain no-repeat;
+  transform: translate(-2px, 1px) scaleX(1.13);
+}
+.cart__count {
+  font-family: var(--font-digit);  /* в макете Sovest, см. FONTS.md */
+  position: absolute;
+  z-index: 2;
+  /* бейдж 30×30 из 89 по макету; проценты считаются от padding-box
+     (85px без рамки), поэтому центр 72,5 / 25,5 от внешнего края */
+  top: 27.6%;
+  left: 82.9%;
+  display: grid;
+  place-items: center;
+  width: 35.3%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fe701a;
+  font-size: clamp(13px, 0.86vw, 22px);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  text-align: center;
+  color: var(--color-white);
+}
+
+/* Кнопка-бургер */
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+.burger__line {
+  display: block;
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.burger[aria-expanded="true"] .burger__line:nth-child(2) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] .burger__line:nth-child(3) { opacity: 0; }
+.burger[aria-expanded="true"] .burger__line:nth-child(4) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Герой «Для вашего интерьера» (М10, п.9.1) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* кроп макета: виден участок фото с 55-й строки (верхняя треть) */
+  object-position: center 25%;
+}
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  /* без flex-direction: column — банка и текст стоят в ряд на всех ширинах */
+  align-items: center;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  min-height: clamp(420px, 22.9vw, 587px);
+}
+.hero__copy {
+  order: 1;
+  max-width: 560px;
+  text-align: left;
+}
+/* В макете кнопка героя темнее общей коричневой CTA: #4d2c17 вместо
+   #62381e; hover уходит на шаг темнее, иначе разница с покоем не читается */
+.hero .btn--brown { background: #4d2c17; }
+.hero .btn--brown:hover { background: #3b2212; }
+/* стрелка героя в макете 52 px — крупнее базовых 42 */
+.hero .btn__arrow { width: clamp(28px, 2.031vw, 52px); }
+/* Обёртка банки: держит размеры/порядок в flex, а на полу рисует тень.
+   Тень вынесена в псевдоэлемент, т.к. у <img> псевдоэлементов нет. */
+.hero__product-wrapper {
+  order: 2;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: clamp(200px, 12.4vw, 317px);
+  line-height: 0;
+}
+/* Плоская тень на полу, смещённая влево-вниз: мягкий эллипс с наклоном.
+   z-index: 0 (картинка выше — z-index: 1) держит тень за банкой; -1 здесь
+   прятал её за фоном секции. */
+.hero__product-wrapper::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -45%;
+  bottom: 2%;
+  width: 110%;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(31, 41, 55, 0.25);
+  filter: blur(18px);
+  transform: rotate(-5deg);
+}
+.hero__product {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Секция «Колеровка онлайн» ---------- */
+.coloring {
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+.coloring__inner {
+  display: grid;
+  gap: var(--space-md);
+  max-width: var(--canvas-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  padding-block: clamp(32px, 3.4vw, 88px) clamp(28px, 2vw, 48px);
+}
+.coloring__copy { max-width: 420px; }
+.coloring__fan {
+  justify-self: center;
+  margin: 0;
+  max-width: 100%;
+}
+.coloring__fan img {
+  width: clamp(280px, 44.4vw, 1137px);
+  height: auto;
+}
+.coloring__photo {
+  margin: 0;
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+}
+.coloring__photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Секция «Почему стоит обратиться» ---------- */
+.benefits {
+  background: var(--color-surface);
+  padding-block: clamp(40px, 3.3vw, 85px) clamp(32px, 1.37vw, 35px);
+}
+.benefits__inner {
+  display: grid;
+  gap: var(--space-md);
+}
+.benefits__list {
+  display: grid;
+  gap: 0;
+}
+.benefits__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(12px, 1.2vw, 31px);
+  row-gap: var(--space-xs);
+  /* при растяжении карточки по высоте строки списка не растягивать
+     внутренние треки — иначе переносится высота строк (align-content) */
+  align-content: start;
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-line);
+}
+.benefits__item:first-child { border-top: none; padding-top: 0; }
+.benefits__num {
+  grid-area: 1 / 1;
+  font-family: var(--font-num);
+  font-variant-numeric: lining-nums;
+  font-size: var(--fs-num);
+  font-weight: var(--fw-medium);
+  line-height: 0.73;
+  white-space: nowrap;
+  color: var(--color-ink-deep);
+}
+.benefits__title {
+  grid-area: 1 / 2;
+  margin: 0;
+  font-size: clamp(15px, 0.645vw, 16.5px);
+  font-weight: var(--fw-bold);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  max-width: clamp(150px, 8.4vw, 215px);
+}
+.benefits__text {
+  grid-area: 2 / 2;
+  font-family: var(--font-aux);
+  font-size: clamp(14px, 0.664vw, 17px);
+  font-weight: var(--fw-semibold);
+  line-height: 1.375;
+  color: var(--color-muted);
+  max-width: clamp(200px, 10.9375vw, 280px);
+}
+
+/* ---------- Подвал (п.3.1 ТЗ) ---------- */
+.site-footer {
+  background: var(--color-footer);
+  color: var(--color-white);
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  padding-inline: var(--header-pad);
+}
+.footer__logo img { height: clamp(40px, 2vw, 52px); width: auto; }
+
+/* кнопка звонка в подвале: на hover — белая заливка и коричневый текст */
+.footer__cta:hover {
+  color: var(--color-brown);
+  background: var(--color-white);
+  border-color: var(--color-white);
+}
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  /* макет: сумма ссылок 581 + 4×86.75 = 928px ink */
+  gap: 8px clamp(16px, 3.39vw, 86.75px);
+}
+.footer__nav a {
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+  transition: color var(--ease-ui);
+}
+.footer__nav a:hover,
+.footer__copy:hover {
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+  text-underline-offset: 5px;
+}
+.footer__copy {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.footer__copy:hover { color: var(--color-white); }
+
+/* «Политика» и кнопка звонка — одна пара: на широкой вёрстке обе уезжают
+   вправо, на 1920 и ниже — на свою нижнюю строку подвала */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+
+/* Ссылки-тексты в подвале: высота строки мала для тач-таргета (мин. 44px).
+   На десктопе (≥1280) подвал рисуется по макету в u-модели — там правило
+   растянуло бы строку и сбило вертикальное центрирование. */
+@media (max-width: 1279.98px) {
+  .footer__copy,
+  .footer__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+
+/* Корзина: на мобильных уменьшаем, чтобы шапка не переносилась */
+@media (max-width: 767.98px) {
+  .cart { width: 52px; height: 52px; }
+  .cart__count { font-size: 12px; }
+  .header__inner { min-height: 64px; gap: 8px; }
+}
+
+/* Мобильное меню — полноэкранная панель, выезжает справа налево.
+   display не переключаем (иначе не анимируется): панель всегда в DOM,
+   спрятана через visibility + сдвиг за правый край. */
+@media (max-width: 1279.98px) {
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: var(--menu-z);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    /* верхний отступ — под шапку: панель лежит под ней, контент не заезжает */
+    padding: 96px 20px 32px;
+    background: var(--color-white);
+    border-top: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+                visibility 0s linear 0.38s;
+  }
+
+  .site-nav[data-open] {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+                visibility 0s;
+  }
+
+  /* Панель перекрывает экран целиком, поэтому содержимое шапки поднято
+     над ней: логотип, корзина и крестик остаются на своих местах */
+  .logo,
+  .burger,
+  .cart {
+    position: relative;
+    z-index: calc(var(--menu-z) + 1);
+  }
+
+  /* Пункты крупнее: в полноэкранном меню мелкий кегль теряется */
+  .site-nav__list { gap: 2px; }
+  .site-nav__list a {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    font-size: clamp(18px, 4.6vw, 22px);
+  }
+
+  .header__contacts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-top: auto;
+  }
+
+  .header__phone {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: clamp(18px, 4.6vw, 22px);
+  }
+
+  .header__cta {
+    min-height: 52px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Бургер — в правом краю шапки, корзина — сразу слева от него.
+     Порядок задаётся явно: в разметке бургер идёт до навигации. */
+  .burger { order: 3; }
+  .cart { order: 2; margin-left: 0; }
+}
+
+/* ==== components.css ==== */
+/* ==========================================================================
+   components.css — переиспользуемые компоненты:
+   кнопки, формы/модальное окно, текстовые атомы секций.
+   ========================================================================== */
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 51px);
+  padding: clamp(13px, 0.59vw, 15px) clamp(18px, 1.8vw, 46px);
+  font-family: inherit;
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-white);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  text-decoration: none;
+  transition: box-shadow var(--ease-ui), background-color var(--ease-ui),
+    border-color var(--ease-ui), color var(--ease-ui), filter var(--ease-ui);
+}
+.btn:hover { text-decoration: none; }
+.btn:active { filter: brightness(0.93); }
+
+.btn__arrow {
+  flex: none;
+  width: clamp(24px, 1.64vw, 42px);
+  height: auto;
+}
+
+/* Первичная CTA героя — коричневая; в макете заливка #62381e плоская,
+   без свечения вокруг кнопки */
+.btn--brown {
+  background: var(--color-brown);
+  font-size: clamp(15px, 0.78vw, 20px);
+  font-weight: var(--fw-regular);
+  gap: clamp(20px, 1.95vw, 50px);
+  padding-inline: clamp(18px, 1.37vw, 35px);
+  border-radius: 0;
+}
+.btn--brown:hover {
+  background: var(--color-brown-dark);
+  box-shadow: var(--shadow-hover-brown);
+}
+.btn--brown:focus-visible { outline-color: var(--color-brown); }
+
+/* Вторичная CTA — бирюзовая (макет: #39757d, без свечения) */
+.btn--teal {
+  background: var(--color-teal);
+  font-size: clamp(15px, 0.78vw, 20px);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+  gap: clamp(8px, 0.4vw, 10px);
+  padding-inline: clamp(18px, 1.1vw, 28px);
+}
+.btn--teal:hover {
+  background: var(--color-teal-dark);
+  box-shadow: var(--shadow-hover-teal);
+}
+.btn--teal:focus-visible { outline-color: var(--color-teal); }
+.btn--teal .btn__arrow { width: clamp(20px, 1.64vw, 42px); }
+
+/* Контурная кнопка («Заказать звонок», «Продолжить покупки», «В каталог»,
+   «Сбросить фильтр», «Настроить» в cookie-плашке): в покое тёмный текст и
+   серый контур, на hover — коричневая заливка и белый текст, как у первичных
+   CTA. Это единое состояние наведения для всех вторичных кнопок макета. */
+.btn--outline {
+  color: var(--color-btn-dark);
+  background: var(--color-white);
+  border-color: var(--color-btn-border);
+  border-width: 2px;
+  box-shadow: none;
+  padding-inline: clamp(20px, 1.68vw, 43px);
+}
+.btn--outline:hover {
+  color: var(--color-white);
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-hover-brown);
+}
+
+/* Контурная на тёмном (подвал) — в макете более узкий «дышащий» контур */
+.btn--ghost {
+  color: var(--color-white);
+  background: transparent;
+  border-color: var(--color-white);
+  box-shadow: none;
+  padding-inline: clamp(18px, 1.1vw, 28px);
+}
+/* На тёмном подвале тень не видна — на hover контурная кнопка
+   инвертируется: белая заливка и коричневый текст */
+.btn--ghost:hover {
+  color: var(--color-brown);
+  background: var(--color-white);
+  border-color: var(--color-white);
+  box-shadow: none;
+}
+
+/* ---------- Текстовые атомы героя ---------- */
+.hero__eyebrow {
+  margin: 0;
+  font-family: var(--font-aux);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+.hero__title {
+  margin: clamp(10px, 0.86vw, 22px) 0 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-h1);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink-deep);
+  max-width: 600px;
+}
+.hero__lead {
+  margin: clamp(16px, 1.25vw, 32px) 0 0;
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+  color: var(--color-lead);
+  max-width: 410px;
+}
+.hero .btn { margin-top: clamp(18px, 1.84vw, 47px); }
+
+/* ---------- Текстовые атомы секции колеровки ---------- */
+.coloring__title {
+  margin: 3px 0 clamp(12px, 1.05vw, 27px);
+  font-size: var(--fs-section-title);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  line-height: 0.6;
+  color: var(--color-ink);
+}
+.coloring__text {
+  margin: 0;
+  font-size: clamp(15px, 0.742vw, 19px);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  color: var(--color-muted);
+  max-width: 420px;
+}
+.coloring .btn { margin-top: clamp(16px, 1.05vw, 27px); }
+
+/* Веер — декоративный (aria-hidden). На 1280–1920 он сдвинут отрицательным
+   margin-left и накрывал правую половину кнопки «Подобрать цвет»: клик уходил
+   в прозрачные пиксели PNG, кнопка не нажималась. */
+.coloring__fan { pointer-events: none; }
+
+/* ---------- Заголовок секции преимуществ ---------- */
+.benefits__heading {
+  margin: 0;
+  font-size: var(--fs-benefits-title);
+  line-height: 1.45;
+  /* в макете набрано в два веса: «к профессионалам» жирнее остального текста */
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  max-width: 590px;
+}
+.benefits__heading-accent { font-weight: var(--fw-semibold); }
+
+/* ---------- Модальное окно «Заказать звонок» (М25) ---------- */
+.modal {
+  width: min(440px, calc(100vw - 32px));
+  padding: clamp(24px, 3vw, 40px);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(6, 30, 63, 0.28);
+  color: var(--color-ink);
+}
+.modal::backdrop { background: rgba(6, 30, 63, 0.55); }
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.modal__title { margin: 0; font-size: 22px; }
+.modal__close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-muted);
+  border-radius: var(--radius-btn);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.modal__close:hover { color: var(--color-ink); background: var(--color-surface); }
+
+.modal__text {
+  margin: 0 0 var(--space-md);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* Поля формы */
+.field { display: grid; gap: 6px; margin-bottom: var(--space-sm); }
+/* display у .field перебивал атрибут hidden: у ИП поле «КПП *» оставалось
+   на экране (замечание 98). */
+.field[hidden] { display: none; }
+.field label { font-size: var(--fs-small); font-weight: var(--fw-medium); }
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  /* кегль задают страницы (.field__input): этот селектор на элемент
+     перебивал бы их clamp'ы и держал 16px на всех ширинах */
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-btn);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field input:hover { border-color: #b9b9c0; }
+.field input:user-invalid { border-color: #c0392b; }
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-focus-field);
+}
+
+.modal .btn { width: 100%; margin-top: var(--space-xs); }
+.modal__note {
+  margin-top: var(--space-sm);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+/* ---------- Валидация форм (js/validation.js) ---------- */
+
+/* Текст ошибки под полем: .field и .sampler-qty — колонки,
+   .callback-field — flex-строка, поэтому переносим ошибку на свою строку */
+.field__error {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(12px, 0.63vw, 15px);
+  line-height: 1.35;
+  font-weight: var(--fw-medium);
+  color: #c0392b;
+}
+
+.callback-field { flex-wrap: wrap; }
+
+.callback-field .field__error {
+  flex: 0 0 100%;
+  margin-top: 6px;
+}
+
+/* Красная рамка невалидного поля — для всех типов контролов */
+.field__input[aria-invalid="true"],
+.field__select[aria-invalid="true"],
+.callback-field input[aria-invalid="true"] {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 1px rgba(192, 57, 43, 0.18);
+}
+
+/* Счётчик количества: рамка у обёртки .qty, у самого input рамки нет */
+.qty:has(.qty__input[aria-invalid="true"]) {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 1px rgba(192, 57, 43, 0.18);
+}
+
+/* Промокод в корзине (js/cart.js) */
+.promo__input[aria-invalid="true"] {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 1px rgba(192, 57, 43, 0.18);
+}
+
+.promo__error {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(12px, 0.63vw, 15px);
+  line-height: 1.35;
+  font-weight: var(--fw-medium);
+  color: #c0392b;
+}
+
+.form-success {
+  margin: clamp(10px, 0.8vw, 16px) 0 0;
+  font-size: clamp(13px, 0.73vw, 18px);
+  line-height: 1.45;
+  font-weight: var(--fw-medium);
+  color: #2e6b4f;
+}
+
+/* --- Хлебные крошки: единый вид на всех страницах ---
+   Две разметки (.crumbs простым текстом и .breadcrumbs списком) должны
+   выглядеть одинаково: 13–15px, обычный вес, светлый разделитель,
+   текущая страница — серо-синяя и полужирная. */
+
+/* Одна и та же точка на всех страницах (запрос Заказчика 05.12.2026):
+   строка крошек не должна «прыгать» при переходе между страницами.
+   Левое поле — как у общего контейнера, верхний отступ — этот.
+   Страничные CSS берут его вместо своих значений (padding-top у полосы
+   или top у абсолютных крошек-оверлеев). */
+:root { --crumbs-top: clamp(24px, 1.56vw, 40px); }
+
+/* Список крошек (.breadcrumbs__list) и текстовые крошки (.crumbs) должны
+   давать одинаковый зазор вокруг разделителя «>»: 0.5em с каждой стороны.
+   Текстовые крошки тоже раскладываем флексом: пробелы и переносы строк
+   в разметке перестают влиять на зазор, иначе с одной стороны «>» было
+   0.5em, а с другой 0.5em + пробел. */
+.breadcrumbs__list,
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+/* разделитель — обычный элемент, зазор даёт gap */
+.crumbs__sep { margin: 0; }
+
+.crumbs,
+.breadcrumbs {
+  font-size: clamp(13px, 0.59vw, 15px);
+  line-height: 1.4;
+  font-weight: var(--fw-regular);
+  letter-spacing: normal;
+  word-spacing: normal;
+  /* цвет уходит на разделители — это текстовые узлы между ссылками */
+  color: #66676d;
+}
+
+.crumbs a,
+.breadcrumbs a {
+  /* Было #9c9da2 — контраст 2.4–2.6:1, ниже порога 4.5:1 (аудит A4). */
+  color: #66676d;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.crumbs a:hover,
+.breadcrumbs a:hover { color: var(--color-brown); }
+
+.crumbs [aria-current],
+.breadcrumbs [aria-current] {
+  color: #54575b;
+  font-weight: 600;
+}
+
+/* Крошки внутренних страниц (ТЗ 3.1): лежат в верхнем отступе полосы или
+   сцены, поэтому макетная композиция не сдвигается. Позицию задаёт CSS
+   страницы; на узких экранах крошки встают в поток. */
+.crumbs--overlay {
+  position: absolute;
+  z-index: 3;
+}
+
+/* ==== responsive.css ==== */
+/* ==========================================================================
+   responsive.css — адаптив (п.3.3 ТЗ).
+   Проверяемые ширины: 360 / 390 / 768 / 1024 / 1440 / 1920 / 2560.
+   Mobile-first: база — узкий экран, далее min-width запросы вверх.
+   Fluid-величины (clamp) уже привязаны к макету 2560 (1:2560).
+   ========================================================================== */
+
+/* ---------- Герой: кадр фона ----------
+   Больше 1833 — прижат к нижнему краю (макетная посадка снизу): при
+   html{zoom:.9} кадр по высоте больше полосы, и центр-кроп срезал ножки
+   кресла уже на 1920. 1833 и ниже — min-height 420px выше расчётной
+   (22.9vw), кроп съезжает и в кадр попадает белая полоса фотографии:
+   поднимаем кадр на 30px. */
+@media (min-width: 1834px) {
+  .hero__bg { object-position: bottom; }
+}
+
+@media (max-width: 1833px) {
+  .hero__bg { object-position: 0 -30px; }
+}
+
+/* 1440 и ниже — кадр прижат к правому краю и поднят на 60px.
+   object-position работает только при cover: с fill картинка растягивается
+   по коробке и позиция игнорируется, поэтому fill здесь не годится. */
+@media (max-width: 1440px) {
+  .hero__bg {
+    object-fit: cover;
+    object-position: right -60px;
+  }
+}
+
+/* 1280 и ниже — кадр сдвинут влево на 360px и поднят на 60px */
+@media (max-width: 1280px) {
+  .hero__bg { object-position: -360px -60px; }
+}
+
+/* ---------- Герой на планшете: одна колонка на всю высоту экрана ----------
+   до 1024 герой занимает экран целиком за вычетом шапки: банка прижата
+   влево, копирайт — вправо (space-between), текст чуть поднят.
+   Фиксированный min-height 420px тут уже не работает — на узком экране
+   он обрезал банку (overflow: hidden у .hero). */
+@media (max-width: 1024px) {
+  .hero__inner {
+    /* реальная высота шапки: 76px (лого 52 + поля) до 768, ниже — 72px.
+       Считаем от неё, а не от «макетных» 72: иначе герой на 4px выше экрана */
+    --header-h: 76px;
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100dvh - var(--header-h));
+    justify-content: space-between;
+    padding-block: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 32px);
+  }
+  .hero__product-wrapper { width: 30vw; }
+  .hero__copy {
+    max-width: min(100%, 34ch);
+    /* поднимаем копирайт: по центру экрана он читается ниже линии банки */
+    transform: translateY(-70px);
+  }
+  .hero__bg { display: none; }
+}
+
+/* Телефоны: банка держит свою ширину (30vw — та же доля, что на планшете,
+   иначе на границе 768/769 ширина прыгала бы с 230 на 200) */
+@media (max-width: 768px) {
+  .hero__product-wrapper {
+    width: 30vw;
+    min-width: 0;
+    /* не ужимаем: с flex-shrink: 1 на 541–768 банка съезжала до ~107px,
+       место забирает копирайт (у него min-width: 0) */
+    flex-shrink: 0;
+  }
+  .hero__copy { min-width: 0; }
+}
+
+/* ниже 768 корзина уменьшена до 52px — шапка становится 72px */
+@media (max-width: 767.98px) {
+  .hero__inner { --header-h: 72px; }
+}
+
+/* Узкие телефоны: логотип ужимается, иначе шапка переносится на вторую
+   строку (186px лого + корзина + бургер не влезают в 320) */
+@media (max-width: 360px) {
+  .logo img { width: clamp(140px, 44vw, 186px); height: auto; }
+}
+
+/* Узкие телефоны: банку скрываем, копирайт и текст по центру */
+@media (max-width: 540px) {
+  .hero__inner {
+    /* На телефоне в герое нет ни фото, ни банки — остаётся только текст.
+       Первый экран при этом остаётся полноэкранным: секция занимает всю
+       высоту окна, текст по центру. Раньше высота считалась как
+       «100dvh − шапка» и блок читался как обрезанный. */
+    min-height: 100vh;
+    min-height: 100dvh;
+    gap: 16px;
+    justify-content: center;
+    padding-block: clamp(32px, 9vw, 64px);
+  }
+  .hero__product-wrapper { display: none; }
+  .hero__copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    margin-inline: auto;
+    text-align: center;
+    transform: none;
+  }
+  .hero__title { font-size: clamp(30px, 8vw, 38px); }
+}
+
+/* 340 и ниже: длинное слово заголовка шире оставшегося места */
+@media (max-width: 340px) {
+  .hero__title { font-size: 27px; }
+}
+
+/* ---------- 560 и ниже: боковые отступы контейнеров вдвое меньше ----------
+   Макетные 8.75vw на телефоне дают ≈49px при 560 — почти шестая часть строки
+   уходит в поля. Делим и vw, и минимумы ровно пополам: 24.5px при 560, 17px
+   при 390. Меньше не делаем — текст начинает липнуть к рамке.
+   Все страницы ходят по --container-pad, поэтому отдельных правил для
+   корзины/оформления/спасибо/карточки цвета больше не нужно. */
+@media (max-width: 560px) {
+  :root {
+    --container-pad: clamp(10px, 4.375vw, 112px);
+    /* шапка и подвал ходят по своей переменной — привязываем к контейнеру,
+       иначе логотип стоит на 20px, а контент на 17px и край «ломается» */
+    --header-pad: var(--container-pad);
+  }
+
+  /* шапка: у неё свои макетные поля (40 / 101), на телефоне это 20px —
+     выравниваем по контенту */
+  body .header__inner {
+    padding-left: var(--container-pad);
+    padding-right: var(--container-pad);
+  }
+}
+
+/* ---------- Планшет: две колонки там, где есть смысл ---------- */
+@media (min-width: 768px) {
+  /* Преимущества: сетка 2×2 с разделителями-линиями сверху */
+  .benefits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+  .benefits__item { border-top: 1px solid var(--color-line); padding-top: var(--space-md); }
+  .benefits__item:first-child { border-top: 1px solid var(--color-line); padding-top: var(--space-md); }
+  .benefits__item:nth-child(2) { border-top: 1px solid var(--color-line); padding-top: var(--space-md); }
+
+  /* Колеровка: копирайт + веер в ряд, фото ниже */
+  .coloring__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .coloring__photo { grid-column: 1 / -1; }
+
+  /* Подвал: строкой с переносами */
+  .footer__inner { justify-content: space-between; }
+}
+
+/* ---------- Более широкий планшет/малый десктоп ----------
+   с 1025: ровно на 1024 работает компактный герой (см. блок ≤1024 выше) */
+@media (min-width: 1025px) {
+  /* Абзац «Колеровки» набирается от ширины полотна без нижнего порога 15px:
+     на 1440–2199 он делал строку шире колонки, и перенос уезжал с макета. */
+  .coloring__text { font-size: clamp(13.5px, 0.742vw, 19px); }
+
+  /* Герой: банка слева от копирайта (композиция макета) */
+  .hero__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: clamp(24px, 5.94vw, 152px);
+    padding-block-start: clamp(40px, 2.97vw, 76px);
+    padding-block-end: clamp(24px, 1.7vw, 43px);
+  }
+  .hero__product-wrapper {
+    order: 0;
+    flex: none;
+    margin-left: clamp(0px, 4.65vw, 119px);
+  }
+  .hero__copy {
+    order: 1;
+    flex: none;
+    width: clamp(320px, 21.9vw, 560px);
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Колеровка: три колонки, фото у правого края экрана (как в макете).
+     Как в PSD, веер и фото выходят за пределы контентной зоны секции —
+     компенсируем отрицательными полями, оставаясь в потоке. */
+  .coloring__inner {
+    grid-template-columns: minmax(300px, 16.4vw) minmax(0, 1fr) clamp(320px, 40.5vw, 1038px);
+    align-items: start;
+    column-gap: 0;
+    padding-right: 0;
+    padding-block: clamp(40px, 3.44vw, 88px) clamp(32px, 1.37vw, 35px);
+  }
+  /* Отрицательные поля снизу подрезаны: макетные vw-величины растут быстрее
+     паддинга секции (он в clamp), и на широких экранах веер уходил под нижний
+     край на 42px — обрезался вместе с основанием.
+     Фото садится по нижнему краю секции, а верхним полем снимает тот же
+     паддинг: в макете кадр начинается ровно от верхней границы секции,
+     и её высота равна высоте кадра. */
+  .coloring__photo {
+    grid-column: auto;
+    align-self: end;
+    border-radius: 0;
+    margin-top: calc(-1 * clamp(40px, 3.44vw, 88px));
+    margin-bottom: calc(-1 * clamp(32px, 1.37vw, 35px));
+  }
+  .coloring__fan {
+    /* Ширина веера: макетная доля, увеличенная на 5 %. От неё же считаются
+       прозрачная полоса в самом PNG (14 из 393 px по высоте = 1,2313 % ширины)
+       и компенсация роста margin-box, чтобы высоту секции по-прежнему задавало
+       фото, а не веер. */
+    --fan-w: calc(clamp(280px, 44.4vw, 1137px) * 1.05);
+    justify-self: start;
+    /* Веер прижат к нижней границе секции, как фото справа. Выравниваем по
+       низу грид-области и отрицательным нижним полем выходим за её нижнюю
+       границу: паддинг секции + прозрачная полоса PNG. В сумме видимый низ
+       веера попадает ровно на границу секции. */
+    align-self: end;
+    width: max-content;
+    max-width: none;
+    margin-left: -10.22vw;
+    margin-top: calc(-4.06vw + 10px - var(--fan-w) * 0.017286);
+    /* последняя скобка — компенсация того, что фото теперь снимает сверху
+       ровно паддинг секции: без неё веер поднимался на эту величину и
+       обрезался верхним краем секции */
+    margin-bottom: calc(-1 * (clamp(32px, 1.37vw, 35px) + var(--fan-w) * 0.012313
+      + clamp(40px, 3.44vw, 88px) - 2.93vw));
+  }
+  .coloring__fan img {
+    width: var(--fan-w);
+    max-width: none;
+  }
+}
+
+/* Веер на узких десктопах: колонка текста занимает относительно больше места,
+   поэтому веер сдвигаем левее, чтобы зазор до текста оставался прежним.
+   Порядок важен: при ≤1440 побеждает -14vw. */
+@media (min-width: 1024px) and (max-width: 1600px) {
+  .coloring__fan { margin-left: -12vw; }
+}
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .coloring__fan { margin-left: -14vw; }
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .coloring__fan { margin-left: -16vw; }
+}
+@media (min-width: 1024px) and (max-width: 1160px) {
+  .coloring__fan { margin-left: -18vw; }
+}
+@media (min-width: 1024px) and (max-width: 1040px) {
+  .coloring__fan { margin-left: -20vw; }
+}
+
+/* 1024 и ниже: фото в «Колеровке» не показываем — на планшете и телефоне
+   секция идёт без него (веер остаётся) */
+@media (max-width: 1024px) {
+  .coloring__photo { display: none; }
+}
+
+/* Ровно 1024 — единственная ширина, где ещё работает трёхколоночная сетка:
+   без фото третью колонку убираем, иначе справа остаётся пустая полоса */
+@media (min-width: 1024px) and (max-width: 1024px) {
+  .coloring__inner {
+    grid-template-columns: minmax(300px, 16.4vw) minmax(0, 1fr);
+    padding-right: var(--container-pad);
+  }
+}
+
+/* ---------- Телефон и планшет: веер в одну строку с текстом ----------
+   До этой правки на ≤767 сетка была одноколоночной, и веер уезжал под
+   копирайт отдельной строкой. Теперь он стоит справа от текста:
+   заголовок идёт во всю ширину (в одну строку даже на 360), под ним
+   слева текст с кнопкой, справа — веер, выровненный по центру этого блока.
+   Раскладку даёт display: contents на .coloring__copy — дети становятся
+   грид-элементами и расставляются по строкам.
+   В <picture> для этого диапазона подключается компактный
+   coloring-fan-mobile.png (613×393): широкий макетный PNG в узкой колонке
+   выглядел бы обрезком. */
+@media (max-width: 768px) {
+  .coloring__inner {
+    grid-template-columns: minmax(0, 1fr) clamp(96px, 26vw, 220px);
+    column-gap: clamp(10px, 2vw, 24px);
+    row-gap: 0;
+    align-items: start;
+  }
+  .coloring__copy { display: contents; }
+  .coloring__title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    /* макетный line-height: 0.6 рассчитан на одну строку — при переносе
+       (узкие экраны) строки склеиваются */
+    line-height: 1.12;
+  }
+  /* текст и кнопка — один блок в левой колонке: кнопка идёт сразу за текстом,
+     а не через всю высоту веера */
+  .coloring__body {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .coloring__text { max-width: none; }
+  .coloring .btn {
+    /* в узкой колонке широкие боковые поля ломают строку «ПОДОБРАТЬ ЦВЕТ»;
+       кнопка может чуть выйти в зазор — под веером там пусто */
+    width: max-content;
+    max-width: none;
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .coloring__fan {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .coloring__fan img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* пропорции мобильного PNG: до загрузки бокс уже правильной высоты */
+    aspect-ratio: 613 / 393;
+  }
+}
+
+/* ---------- 560 и ниже: веер убираем совсем ----------
+   Блок стоит ПОСЛЕ правил ≤768 намеренно: при равной специфичности побеждает
+   последний, иначе двухколоночная сетка из блока выше перебила бы это.
+   На такой ширине под веер остаётся 90–120px — он читается как иконка и
+   только отнимает место у текста, поэтому секция идёт одной колонкой. */
+@media (max-width: 560px) {
+  .coloring__fan { display: none; }
+  .coloring__inner { grid-template-columns: minmax(0, 1fr); }
+  .coloring__body { grid-column: 1 / -1; }
+  .coloring .btn { width: auto; max-width: 100%; }
+}
+
+/* ---------- Десктоп: раскрываем навигацию вместо бургера ----------
+   Шапка и подвал считаются в «процентах полотна» (1cqw), как контент
+   страниц: 110 и 96 px при 2560. cqw считается от раскладки до html{zoom},
+   поэтому на экране это ровно 1% окна и не зависит от масштаба страницы:
+   при zoom .9 на 1920 шапка остаётся 0,75 макета (82.5), при fit-fill
+   подгонки по высоте — тоже (иначе логотип «скакал» от страницы к странице). */
+@media (min-width: 1280px) {
+  .burger { display: none; }
+
+  .site-header { container-type: inline-size; --u: 1cqw; }
+
+  .header__inner {
+    flex-wrap: nowrap;
+    gap: 0;
+    height: calc(4.296875 * var(--u));
+    min-height: 0;
+    /* поля одинаковые на всех ширинах. В макете справа 99 против 60 слева,
+       но перекос читается как смещение, поэтому берём 60/60 везде. */
+    padding: 0 calc(2.34375 * var(--u));
+  }
+
+  .logo {
+    position: relative;
+    top: calc(-0.2421875 * var(--u));
+    align-self: center;
+    margin: 0 calc(7.03125 * var(--u)) 0 0;
+  }
+  .logo img { width: calc(7.8515625 * var(--u)); height: auto; }
+
+  .site-nav {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(3.125 * var(--u));
+  }
+  .site-nav__list a {
+    padding: 0;
+    font-size: calc(0.625 * var(--u));
+  }
+  .site-nav__list a:hover {
+    color: var(--color-brown);
+    text-decoration: underline;
+    text-decoration-color: var(--color-brown);
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
+  }
+
+  .header__contacts {
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+    border: none;
+    gap: calc(0.9765625 * var(--u));
+  }
+  .header__phone {
+    margin-right: calc(0.8984375 * var(--u));
+    font-size: calc(0.79296875 * var(--u));
+  }
+
+  .socials { gap: calc(0.9765625 * var(--u)); }
+  .socials a {
+    width: calc(2.34375 * var(--u));
+    height: calc(2.34375 * var(--u));
+  }
+
+  .header__cta {
+    width: calc(8.984375 * var(--u));
+    height: calc(1.9921875 * var(--u));
+    min-height: 0;
+    margin-left: calc(0.1171875 * var(--u));
+    padding: 0;
+    /* PSD: подпись как в меню — ink 170 px внутри кнопки 230 px */
+    font-size: calc(0.625 * var(--u));
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .cart {
+    flex: none;
+    margin-left: calc(2.5390625 * var(--u));
+    width: calc(3.4765625 * var(--u));
+    height: calc(3.4765625 * var(--u));
+  }
+
+  /* --- Подвал: 96 px, меню с ink 440, «Политика» и кнопка справа --- */
+  .site-footer { container-type: inline-size; --u: 1cqw; }
+
+  .footer__inner {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    height: calc(3.75 * var(--u));
+    min-height: 0;
+    /* поля одинаковые на всех ширинах (в макете было 60/199) */
+    padding: 0 calc(2.34375 * var(--u));
+  }
+  .footer__logo img { width: calc(7.7734375 * var(--u)); height: auto; }
+  .footer__nav {
+    flex-wrap: nowrap;
+    margin-left: calc(7.03125 * var(--u));
+    margin-bottom: 0;
+    gap: calc(3.359375 * var(--u));
+  }
+  .footer__nav a {
+    display: inline;
+    min-height: 0;
+    font-size: calc(0.625 * var(--u));
+  }
+  .footer__bottom {
+    flex: none;
+    flex-wrap: nowrap;
+    margin-left: auto;
+    gap: calc(1.171875 * var(--u));
+  }
+  .footer__copy {
+    margin-left: 0;
+    font-size: calc(0.59375 * var(--u));
+    letter-spacing: 0.04em;
+  }
+  /* в макете подпись подвала ровно как в шапке — ink 170×12 в такой же
+     кнопке 230×51; прежние 13px делали её мельче шапочной */
+  .footer__cta {
+    flex: none;
+    width: calc(8.984375 * var(--u));
+    height: calc(1.9921875 * var(--u));
+    min-height: 0;
+    padding: 0;
+    font-size: calc(0.625 * var(--u));
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 1280–1919: шапка в одну строку ----------
+   Правила «сжатия» удалены: с 2026-11-10 шапка считается от полотна
+   (см. блок min-width:1280 выше) и сама ужимается ровно как макет. */
+
+
+/* Макетные переносы строк в описаниях — только на десктопе (как в PSD),
+   на узких экранах абзацы переносятся свободно */
+.d-br { display: none; }
+
+/* ---------- Полный дизайн-макет: преимущества в 4 колонки с
+             вертикальными разделителями (как в PSD) ---------- */
+/* 1440–1919: преимущества в 2×2 — макетные 4 колонки здесь дают
+   столбики по ~200px и слипшиеся заголовки */
+@media (min-width: 1280px) and (max-width: 1919px) {
+  .d-br { display: inline; }
+  .benefits__inner { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .benefits__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    row-gap: 32px;
+  }
+  .benefits__title { max-width: none; }
+  .benefits__text { max-width: none; }
+}
+
+/* Полная макетная композиция — только на широких экранах */
+@media (min-width: 1920px) {
+  .d-br { display: inline; }
+
+  .benefits__inner {
+    grid-template-columns: minmax(240px, 411px) minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+    /* поля одинаковые: .container даёт равные отступы на всех ширинах */
+  }
+  /* PSD-границы текста — tight-bbox: компенсируем ведущие браузера,
+     чтобы ink совпадал с макетом (y=1120/1121) */
+  .benefits__list { margin-top: -4px; }
+  .benefits__heading { max-width: 590px; margin-top: -6px; }
+  .benefits__num { width: clamp(36px, 1.72vw, 44px); margin-top: 8px; }
+  .benefits__list { grid-template-columns: 0.868fr repeat(3, minmax(0, 1fr)); column-gap: 0; }
+  /* секция короче на 4px: отступ описаний вниз (макет ink y=1179).
+     Сверху в макете ~35px до текста; 33px при 2560 дают ровно 1440 при 1:1. */
+  .benefits {
+    padding-top: clamp(20px, 1.3vw, 33.3px);
+    padding-bottom: clamp(28px, 1.21vw, 31px);
+  }
+
+  .benefits__item {
+    border-top: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-right: var(--space-md);
+    row-gap: calc(var(--space-xs) + 4px);
+  }
+  .benefits__item:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+  .benefits__item + .benefits__item {
+    border-top: none;
+    padding-top: 0;
+    padding-left: clamp(20px, 1.72vw, 44px);
+    /* разделитель как в макете: начинается на ink заголовка (y=1121),
+       высота строки карточки; фоном вместо border — без absolute */
+    border-left: none;
+    background: linear-gradient(var(--color-line), var(--color-line))
+      no-repeat left 6px / 2px calc(100% - 6px);
+  }
+  .benefits__title { max-width: clamp(150px, 8.4vw, 215px); }
+}
+
+/* ---------- Ширина макета 2560 ---------- */
+@media (min-width: 1920px) {
+  /* На очень широких экранах придерживаемся макетных пропорций */
+  .benefits__item { padding-right: clamp(24px, 1.8vw, 46px); }
+}
+
+/* ---------- 1280 и ниже: подвал собирается от левого края ----------
+   База для планшета и мобиля: две строки — сверху логотип и меню, снизу
+   «Политика» и кнопка звонка. На десктопе (≥1280) подвал считается от
+   полотна в u-модели, см. блок min-width:1280 выше. */
+@media (max-width: 1279.98px) {
+  .footer__inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 4px;
+  }
+  .footer__nav,
+  .footer__copy,
+  .footer__cta { margin-left: 0; }
+
+  /* своя строка на всю ширину + выравнивание по левому краю */
+  .footer__bottom {
+    flex: 1 1 100%;
+    margin-left: 0;
+    gap: clamp(12px, 2vw, 32px);
+  }
+  /* длинная «Политика» сжимается, а не выдавливает кнопку на новую строку */
+  .footer__copy {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+/* ---------- 1024–1279: подвал в одну строку ----------
+   Вместо переноса «Политики» и кнопки на вторую строку сжимаем зазоры,
+   кегль и поля кнопки. «Политика» при нехватке места переносится внутри
+   своей ссылки, но остаётся в общем ряду с логотипом и меню. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .footer__inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-height: 80px;
+    padding-block: 0;
+    gap: clamp(10px, 1vw, 20px);
+  }
+  .footer__nav {
+    flex-wrap: nowrap;
+    margin-left: clamp(8px, 1.25vw, 24px);
+    margin-bottom: 6px;
+    gap: 8px clamp(8px, 0.84vw, 16px);
+  }
+  .footer__nav a {
+    font-size: clamp(12px, 0.73vw, 14px);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .footer__bottom {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 0.84vw, 16px);
+  }
+  .footer__copy {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-left: 0;
+    font-size: clamp(12px, 0.68vw, 13px);
+  }
+  .footer__cta {
+    flex: none;
+    padding: 12px clamp(12px, 1.1vw, 21px);
+    font-size: clamp(12px, 0.73vw, 14px);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+}
+
+/* совсем узко: «Политика» занимает строку целиком, кнопка уходит под неё */
+@media (max-width: 560px) {
+  .footer__copy { flex: 1 1 100%; }
+}
+
+/* ==========================================================================
+   Адаптив: системные правила для всех экранов (п.3.3 ТЗ).
+   Брейкпоинты: 1920 / 1440 / 1280 / 1024 / 768 / 540.
+   Ниже — не композиция конкретного макета, а общие требования к мобильной
+   версии: тач-таргеты, минимальный кегль, читаемость и поведение оверлеев.
+   ========================================================================== */
+
+/* Закрытый <dialog> не занимает места: display:grid в .mcard перебивает
+   пользовательский стиль браузера (иначе окно видно в потоке страницы) */
+dialog.mcard:not([open]) { display: none; }
+
+/* --- Минимальный кегль: подписи не должны мельче 12px --- */
+.legal-hero__eyebrow,
+.error-page__eyebrow,
+.callback-form__eyebrow,
+.callback-form__note,
+.sampler-benefit,
+.sampler-notice p,
+.viz-swatch__label {
+  font-size: max(12px, 1em);
+}
+
+/* --- Тач-таргеты: минимальная зона нажатия 44px (WCAG 2.5.5) --- */
+
+/* крестики окон */
+.mcard__close,
+.invoice-card__close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.mcard__close svg,
+.invoice-card__close svg { width: 24px; height: 24px; }
+
+/* навигационные «назад» */
+.cart-back,
+.sampler-back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.viz-help {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* кнопки-иконки в строках */
+.tip__btn,
+.cart-item__del {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+/* сортировка (кастомный дропдаун) и пагинация */
+.sort__trigger { min-height: 44px; padding-block: 10px; }
+.sort__option { min-height: 44px; display: flex; align-items: center; }
+.pagination__item {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* табы цвета */
+.c-tabs__item { display: inline-flex; align-items: center; }
+
+/* кнопки-ссылки в карточках партнёров */
+.buy-card__link { min-height: 44px; }
+
+/* iOS Safari зумит страницу при фокусе поля с кеглем меньше 16px.
+   Порог нужен только тач-устройствам: при обычном сужении окна на десктопе
+   поля должны следовать макетным clamp'ам (19px на 2560 → 14px на узких). */
+@media (max-width: 1024px) and (pointer: coarse) {
+  .field input.field__input,
+  .field textarea.field__input,
+  .promo .promo__input,
+  .callback-form .callback-field input,
+  .mcard .callback-field input {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* --- Заголовки преимуществ: не режем по max-width на узких экранах --- */
+@media (max-width: 1024px) {
+  .benefits__title { max-width: none; }
+  .benefits__text { max-width: none; }
+}
+
+/* --- Подсказка «?» не должна уезжать за экран --- */
+@media (max-width: 768px) {
+  .tip__pop {
+    top: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    transform: none;
+    width: min(280px, calc(100vw - 40px));
+  }
+}
+
+/* --- Формы на мобильных: один столбец и удобные кнопки --- */
+@media (max-width: 540px) {
+  .form-row,
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .checkout-actions .btn,
+  .payment-actions .btn,
+  .invoice-actions .btn,
+  .cart-summary .btn { width: 100%; }
+}
+
+/* --- Шире макета: шапка и подвал живут в том же полотне, что и контент.
+   Замороженные 25,6px оставляем только для полотна ровно в 2560 без
+   подгонки по высоте: там это те же макетные 110/96px. Когда подгонка
+   ужала полотно (html.fit-fill, у каждой страницы свой zoom 0,88–1,01),
+   шапка считается в процентах полотна (--u: 1cqw из блока выше) — иначе
+   25,6px умножались на zoom страницы, и логотип с левым полем «скакали»
+   от слайда к слайду при неизменных полях контента. --- */
+@media (min-width: 2560px) {
+  html:not(.fit-fill) .site-header,
+  html:not(.fit-fill) .site-footer { --u: 25.6px; }
+
+  /* Поля одинаковые и на макетном полотне: слева и справа по 60px.
+     --canvas-extra центрирует содержимое на экранах шире 2560. */
+  html:not(.fit-fill) .header__inner,
+  html:not(.fit-fill) .footer__inner {
+    padding-left: calc(2.34375 * var(--u) + var(--canvas-extra));
+    padding-right: calc(2.34375 * var(--u) + var(--canvas-extra));
+  }
+}
+
+/* ==== modals.css ==== */
+/* ==========================================================================
+   modals.css — модальные окна (п.3.4 ТЗ): М23 «Товар добавлен»,
+   М06 «Пробник», М25 «Заказать звонок», М17 «Результат отправки формы»,
+   М20 «Cookie-настройки».
+   Размеры сняты с PSD: окно М23 — 916×677, фон #f7f6fa, радиус 10.
+   ========================================================================== */
+
+/* --- Демо-подложка страниц-витрин модальных окон --- */
+
+.mcard-demo {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh / var(--wc-zoom, 1));
+  padding: clamp(16px, 2vw, 40px);
+  background: #e7e9ee;
+}
+
+/* --- Каркас окна --- */
+
+.mcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 916px;
+  padding: clamp(24px, 5vw, 68px) clamp(16px, 4.37vw, 40px)
+    clamp(24px, 3.5vw, 48px);
+  border-radius: 10px;
+  background: #f7f6fa;
+  box-shadow: 0 24px 64px rgba(23, 30, 49, 0.16);
+}
+
+.mcard__close {
+  position: absolute;
+  z-index: 3; /* фото-панель .callback-photo тоже positioned — иначе перекрывает */
+  top: clamp(8px, 1.4vw, 16px);
+  right: clamp(8px, 1.9vw, 22px);
+  display: grid;
+  place-items: center;
+  /* зона нажатия 44×44 (WCAG 2.5.5), иконка внутри — 24px */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #252b37;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.mcard__close:hover { color: #62381e; }
+
+.mcard__close svg { width: 24px; height: 24px; }
+
+.mcard__title {
+  margin: 0;
+  /* макет окна 916×677: заголовок 29.4px Bold (ширина строки 668,
+     высота знака 26–27), без добавочного трекинга */
+  font-size: clamp(16px, 1.48vw, 29.4px);
+  line-height: 1.15;
+  font-weight: var(--fw-bold, 700);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  color: #252b37;
+}
+
+.mcard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(24px, 7vw, 110px);
+  margin-top: clamp(24px, 3.9vw, 60px);
+}
+
+/* М23: кнопки макета 280×56, подпись 16px; размеры не тянем через vw —
+   окно фиксированное 916px, иначе на 1920 кнопки выходили на четверть короче */
+.mcard__actions .btn {
+  min-width: 280px;
+  min-height: 56px;
+  padding-inline: 20px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  font-weight: var(--fw-medium);
+}
+
+/* контурная «Продолжить покупку»: в макете заливка окна и серый текст */
+.mcard__actions .btn--outline {
+  color: #4c4b51;
+  background: transparent;
+  font-weight: var(--fw-medium);
+}
+
+/* --- М23 «Товар добавлен в корзину» --- */
+
+.mcard-add__image {
+  width: clamp(120px, 12.4vw, 198px);
+  height: auto;
+  margin-top: clamp(20px, 3.26vw, 50px);
+}
+
+.mcard-add__name {
+  margin: clamp(20px, 3.46vw, 53px) 0 0;
+  /* макет: подпись 20.6px Medium (штрих 2–3px, ширина 462) —
+     прежние 25px/600 были заметно толще и шире */
+  font-size: clamp(14px, 1.56vw, 20.6px);
+  line-height: 1.2;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #233146;
+}
+
+/* --- М23 «Товар добавлен» как <dialog>: окно 916×677 --- */
+
+dialog.mcard-add {
+  width: min(916px, 94vw);
+  max-width: min(916px, 94vw);
+  max-height: calc(92dvh / var(--wc-zoom, 1));
+  margin: auto;
+  overflow-y: auto;
+  border: 0;
+  background: #f7f6fa;
+  box-shadow: 0 30px 80px rgba(23, 30, 49, 0.28);
+}
+
+dialog.mcard-add::backdrop { background: rgba(23, 30, 49, 0.45); }
+
+/* фокус при открытии — на самом окне, обводка контейнера не нужна */
+dialog.mcard-add:focus,
+dialog.mcard-add:focus-visible { outline: none; }
+
+/* --- Адаптив --- */
+
+@media (max-width: 768px) {
+  .mcard { border-radius: 8px; }
+  .mcard__actions { flex-direction: column; width: 100%; }
+  .mcard__actions .btn { width: 100%; min-width: 0; }
+}
+
+/* --- М25 «Заказать звонок»: окно 1691×986, фото слева, форма справа --- */
+
+.mcard-callback {
+  display: grid;
+  grid-template-columns: minmax(0, 914fr) minmax(0, 777fr);
+  align-items: stretch;
+  max-width: 1691px;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.callback-photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(24px, 4.15vw, 108px) clamp(16px, 3.79vw, 97px)
+    clamp(24px, 3vw, 76px);
+  background: #eef0f2 url("../assets/img/callback-bg.jpg") center / cover no-repeat;
+}
+
+.callback-photo__logo {
+  display: block;
+  width: clamp(120px, 11.6vw, 192px);
+  height: auto;
+}
+
+.callback-photo__rule {
+  width: clamp(32px, 1.99vw, 51px);
+  height: 2px;
+  margin: clamp(20px, 2.03vw, 52px) 0 0;
+  background: #787d8c;
+  border: 0;
+}
+
+.callback-photo__slogan {
+  margin: clamp(12px, 1.56vw, 40px) 0 0;
+  font-size: clamp(12px, 0.82vw, 21px);
+  line-height: 1.4;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #787d8c;
+}
+
+.callback-form {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 5.12vw, 131px) clamp(16px, 2.11vw, 54px)
+    clamp(24px, 3.9vw, 100px) clamp(16px, 1.68vw, 43px);
+  background: #f8f8fa;
+}
+
+.callback-form__eyebrow {
+  margin: 0;
+  font-size: clamp(12px, 0.82vw, 21px);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a4f5b;
+}
+
+.callback-form__title {
+  margin: clamp(8px, 1.09vw, 28px) 0 0;
+  font-size: clamp(24px, 2.95vw, 75.6px);
+  line-height: 1.19;
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #233146;
+}
+
+.callback-form__text {
+  max-width: 24em;
+  margin: clamp(10px, 0.8vw, 20.5px) 0 0;
+  font-size: clamp(13px, 0.94vw, 24px);
+  line-height: 1.31;
+  font-weight: var(--fw-medium);
+  color: #4a4f5b;
+}
+
+.callback-form__break { display: none; }
+
+@media (min-width: 1025px) {
+  .callback-form__break { display: inline; }
+}
+
+.callback-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: clamp(12px, 0.82vw, 21px);
+}
+
+.callback-field + .callback-field { margin-top: clamp(10px, 1.4vw, 36px); }
+
+.callback-field svg,
+.callback-field__icon {
+  position: absolute;
+  left: clamp(12px, 1.02vw, 26px);
+  width: clamp(18px, 1.25vw, 32px);
+  height: auto;
+  color: #252b37;
+  pointer-events: none;
+}
+
+.callback-field input {
+  width: 100%;
+  height: clamp(48px, 3.28vw, 84px);
+  padding: 0 clamp(12px, 1.02vw, 26px) 0 clamp(44px, 3.16vw, 81px);
+  font-family: inherit;
+  font-size: clamp(14px, 0.94vw, 24px);
+  font-weight: var(--fw-medium);
+  color: #233146;
+  background: #fff;
+  border: 1px solid #dcdde1;
+  border-radius: 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* В макете номер набран Sovest Bold, но у Sovest есть только Medium */
+.callback-field input[type="tel"] { font-family: var(--font-digit); }
+
+.callback-field input::placeholder { color: #9fa5b3; }
+.callback-field input:hover { border-color: #b9b9c0; }
+.callback-field input:focus-visible {
+  outline: none;
+  border-color: var(--color-brown);
+  box-shadow: var(--shadow-focus-field);
+}
+
+.callback-form .btn {
+  width: 100%;
+  min-height: clamp(48px, 2.73vw, 70px);
+  margin-top: clamp(14px, 1.8vw, 46px);
+  font-size: clamp(15px, 0.98vw, 25px);
+  letter-spacing: 0;
+  gap: clamp(8px, 0.86vw, 22px);
+}
+
+/* в макете у стрелки формы голова 12×14 при общей длине 66; у залитого
+   глифа пропорции 11:15, поэтому по чернилам головы берём 56 px */
+.callback-form .btn__arrow { width: clamp(30px, 2.1875vw, 56px); }
+
+.callback-form__note {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.7vw, 18px);
+  margin: clamp(10px, 1.4vw, 36px) 0 0;
+  font-size: max(12px, clamp(10px, 0.66vw, 17px));
+  font-weight: var(--fw-medium);
+  color: #9fa5b3;
+  white-space: nowrap;
+}
+
+.callback-form__note svg {
+  width: clamp(14px, 0.86vw, 22px);
+  height: auto;
+  flex: none;
+  color: #555b5a;
+}
+
+@media (max-width: 1024px) {
+  .callback-form__note { white-space: normal; align-items: flex-start; }
+  .callback-form__note svg { margin-top: 2px; }
+  .mcard-callback { grid-template-columns: minmax(0, 1fr); }
+  .callback-photo { min-height: clamp(160px, 30vw, 260px); }
+  .callback-photo__slogan { display: none; }
+}
+
+@media (max-width: 768px) {
+  .callback-photo__logo { width: 120px; }
+}
+
+/* --- М17 «Результат отправки формы»: то же окно, правая часть — успех --- */
+
+.mcard-result .callback-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(24px, 5.3vw, 152px) clamp(16px, 1.95vw, 50px)
+    clamp(24px, 3vw, 80px) clamp(16px, 4.3vw, 110px);
+  text-align: center;
+  background: #f8f8fa;
+}
+
+.callback-result__icon {
+  display: grid;
+  place-items: center;
+  width: clamp(80px, 9.1vw, 187px);
+  height: clamp(80px, 9.1vw, 187px);
+  border-radius: 50%;
+  background: #e2f2e3;
+}
+
+.callback-result__icon svg {
+  width: 46%;
+  height: auto;
+  color: #39757d;
+}
+
+.callback-result__title {
+  margin: clamp(16px, 3.66vw, 75px) 0 0;
+  font-size: clamp(34px, 4.69vw, 96px);
+  line-height: 1.05;
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #233146;
+}
+
+.callback-result__text {
+  max-width: 18em;
+  margin: clamp(10px, 1.27vw, 26px) 0 0;
+  font-size: clamp(15px, 1.35vw, 34.5px);
+  line-height: 1.5;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  text-align: left;
+  color: #4a4f5b;
+}
+
+@media (max-width: 1024px) {
+  .mcard-result .callback-result { padding-block: clamp(32px, 6vw, 64px); }
+  .callback-result__text { max-width: 26ch; }
+}
+
+/* --- М20 «Cookie-уведомление»: панель 2364×245 --- */
+
+.cookie-demo {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100dvh / var(--wc-zoom, 1));
+  padding: clamp(16px, 1.17vw, 30px);
+  background: #dfe1e5;
+}
+
+.cookie-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(90px, 10.2vw, 261px) minmax(0, 1fr) auto clamp(0px, 8.2vw, 210px);
+  gap: clamp(16px, 1.09vw, 28px);
+  align-items: start;
+  width: 100%;
+  padding: clamp(14px, 1.17vw, 30px) clamp(16px, 1.56vw, 40px)
+    clamp(6px, 0.63vw, 16px) clamp(12px, 1.29vw, 33px);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(23, 30, 49, 0.12);
+  overflow: hidden;
+}
+
+.cookie-bar__img {
+  width: 100%;
+  height: auto;
+  margin-top: clamp(-6px, -0.24vw, 0px);
+}
+
+.cookie-bar__title {
+  margin: 0;
+  font-size: clamp(16px, 0.94vw, 24px);
+  line-height: 1.2;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #282932;
+}
+
+.cookie-bar__text {
+  max-width: clamp(320px, 26vw, 667px);
+  margin: clamp(6px, 0.47vw, 12px) 0 0;
+  font-size: clamp(12px, 0.7vw, 18px);
+  line-height: 1.35;
+  font-weight: var(--fw-medium);
+  color: #6e6f75;
+}
+
+.cookie-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 0.86vw, 22px);
+  margin-top: clamp(8px, 0.78vw, 20px);
+  font-size: clamp(12px, 0.7vw, 18px);
+  font-weight: var(--fw-medium);
+  color: #4c4d51;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+/* подчёркивание на hover — рамкой только под текстом, не под стрелкой */
+.cookie-bar__label {
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--ease-ui);
+}
+
+.cookie-bar__link {
+  width: fit-content;
+  align-self: start;
+  transition: color var(--ease-ui);
+}
+
+.cookie-bar__link:hover { color: var(--color-brown-dark); text-decoration: none; }
+.cookie-bar__link:hover .cookie-bar__label { border-bottom-color: var(--color-brown-dark); }
+.cookie-bar__link svg { width: clamp(16px, 1.02vw, 26px); height: auto; }
+
+.cookie-bar__actions {
+  display: grid;
+  gap: clamp(6px, 0.47vw, 12px);
+  align-self: center;
+}
+
+.cookie-bar__actions .btn {
+  width: clamp(180px, 16.6vw, 427px);
+  min-height: clamp(44px, 3.05vw, 78px);
+  font-size: clamp(12px, 0.7vw, 18px);
+  letter-spacing: 0.1em;
+  padding-inline: clamp(12px, 0.78vw, 20px);
+  border-radius: 0;
+}
+
+/* ветка «липнет» к правому нижнему углу плашки и обрезается её скруглением */
+.cookie-bar__leaf {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(120px, 8.2vw, 210px);
+  height: auto;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 1280px) {
+  /* 2 колонки: картинка + текст; кнопки — отдельной строкой на всю ширину */
+  .cookie-bar {
+    grid-template-columns: clamp(70px, 12vw, 120px) minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .cookie-bar__actions {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+
+  .cookie-bar__actions .btn { width: 100%; min-width: 0; }
+  .cookie-bar__leaf { display: none; }
+}
+
+@media (max-width: 540px) {
+  /* на узких экранах линия под текстом видна сразу (серым), на hover — коричневая */
+  .cookie-bar__label {
+    border-bottom-color: #c9cace;
+  }
+
+  .cookie-bar__link svg { display: none; }
+
+  .cookie-bar { grid-template-columns: minmax(0, 1fr); }
+  .cookie-bar__img { width: 80px; }
+  .cookie-bar__actions { grid-auto-flow: row; }
+  .cookie-bar__actions .btn { width: 100%; min-width: 0; }
+}
+
+
+/* --- Диалог «Заказать звонок» как <dialog> (шапка, подвал, CTA) --- */
+
+dialog.mcard-callback {
+  width: min(1691px, 96vw);
+  max-width: min(1691px, 96vw);
+  max-height: calc(92dvh / var(--wc-zoom, 1));
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(23, 30, 49, 0.28);
+}
+
+dialog.mcard-callback::backdrop { background: rgba(23, 30, 49, 0.45); }
+
+@media (max-width: 1024px) {
+  dialog.mcard-callback { width: min(560px, 94vw); }
+}
+
+/* Демо-подложки модалок растянуты на весь экран. На ширинах с масштабом
+   0.9 (1440–2559) 100dvh ужимается вместе с зумом на 10% — компенсируем,
+   чтобы фон доходил до нижнего края. От 2560px масштаб уже 1:1, там та же
+   компенсация давала подложку 1600px вместо 1440 и лишнюю прокрутку. */
+@media (min-width: 1440px) and (max-width: 2559.98px) {
+  .mcard-demo,
+  .cookie-demo { min-height: calc(100dvh / 0.9); }
+}

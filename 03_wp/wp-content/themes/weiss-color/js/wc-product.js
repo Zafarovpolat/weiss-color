@@ -1,13 +1,28 @@
-// wc-product.js — выбор объёма на карточке товара: кнопки переключают
-// цену и вариант, который уйдёт в корзину (data-weiss-variation на кнопке).
-// При выбранном цвете цена включает доплату за колеровку (ТЗ 4.5).
+// wc-product.js — выбор фасовки на карточке товара.
+//
+// Кнопки разбиты по строкам: одна строка на атрибут (объём, покрытие).
+// Данные вариантов приходят отдельным JSON (script[data-weiss-variants]),
+// поэтому подпись кнопки — только значение своего атрибута, как в макете:
+// раньше объём и покрытие склеивались в одну подпись «0,8 л / Глянцевый»,
+// и кнопка выходила вдвое шире макетной (замечание клиента 09.12.2026).
 (() => {
   'use strict';
 
   const volumes = document.querySelector('[data-weiss-volumes]');
   if (!volumes) return;
 
-  const items = volumes.querySelectorAll('.p-volumes__item');
+  const dataEl = document.querySelector('[data-weiss-variants]');
+  let variants = [];
+  if (dataEl) {
+    try {
+      variants = JSON.parse(dataEl.textContent) || [];
+    } catch (error) {
+      variants = [];
+    }
+  }
+  if (!variants.length) return;
+
+  const buttons = Array.from(volumes.querySelectorAll('.p-volumes__item'));
   const priceEl = document.querySelector('[data-weiss-price]');
   const noteEl = document.querySelector('[data-weiss-price-note]');
   const boxEl = document.querySelector('[data-weiss-tint]');
@@ -45,14 +60,17 @@
   const noticeEl = document.querySelector('[data-weiss-variation-notice]');
   const heroImg = document.querySelector('.p-hero__can img');
 
-  const apply = (item) => {
-    const base = Number(item.getAttribute('data-price'));
-    const surcharge = item.getAttribute('data-surcharge');
-    const known = surcharge !== null && surcharge !== '';
-    const tinting = item.getAttribute('data-tinting') !== '0';
-    const inStock = item.getAttribute('data-stock') !== '0';
-    const sku = item.getAttribute('data-sku') || '';
-    const image = item.getAttribute('data-image');
+  /* Выбранные значения по атрибутам: { 'attribute_pa_obem': '0-8-l', … } */
+  const selected = Object.assign({}, variants[0].attrs);
+
+  const apply = (variant) => {
+    const base = Number(variant.price);
+    const surcharge = variant.surcharge;
+    const known = surcharge !== null && surcharge !== undefined;
+    const tinting = variant.tinting !== false;
+    const inStock = variant.stock !== false;
+    const sku = variant.sku || '';
+    const image = variant.image;
 
     if (priceEl) {
       priceEl.textContent = format(tinted && tinting && known ? base + Number(surcharge) : base);
@@ -76,6 +94,8 @@
     if (addBtn) {
       addBtn.disabled = !inStock;
       addBtn.textContent = inStock ? 'В корзину' : 'Нет в наличии';
+      addBtn.setAttribute('data-weiss-variation', variant.id);
+      addBtn.setAttribute('data-weiss-attributes', JSON.stringify(variant.attrs));
     }
 
     if (noticeEl) {
@@ -85,24 +105,58 @@
       noticeEl.textContent = problem;
       noticeEl.hidden = !problem;
     }
+
+    if (vizLink) {
+      const url = new URL(vizLink.getAttribute('data-weiss-viz-base'), window.location.href);
+      url.searchParams.set('weiss_variation', variant.id);
+      vizLink.href = url.toString();
+    }
+  };
+
+  /* Нажатое состояние: кнопка активна, если её значение выбрано. */
+  const syncButtons = () => {
+    buttons.forEach((button) => {
+      const attr = button.getAttribute('data-attr');
+      const value = button.getAttribute('data-value');
+      button.setAttribute('aria-pressed', String(selected[attr] === value));
+    });
+  };
+
+  /* Вариант по выбранным значениям. Если сочетания нет (например, у товара
+     не бывает «10 л + глянцевый»), берём ближайший с только что нажатым
+     значением и подтягиваем остальные атрибуты из него. */
+  const pick = (attr) => {
+    const pool = variants.filter((variant) => variant.attrs[attr] === selected[attr]);
+    const exact = pool.find((variant) => Object.keys(selected).every(
+      (key) => !selected[key] || variant.attrs[key] === selected[key]
+    ));
+    const chosen = exact || pool[0];
+    if (!chosen) return null;
+
+    Object.keys(chosen.attrs).forEach((key) => {
+      selected[key] = chosen.attrs[key];
+    });
+    return chosen;
   };
 
   volumes.addEventListener('click', (event) => {
-    const item = event.target.closest('.p-volumes__item');
-    if (!item) return;
+    const button = event.target.closest('.p-volumes__item');
+    if (!button || !volumes.contains(button)) return;
 
-    items.forEach((btn) => btn.setAttribute('aria-pressed', String(btn === item)));
+    const attr = button.getAttribute('data-attr');
+    if (!attr) return;
 
-    apply(item);
-    if (addBtn) {
-      addBtn.setAttribute('data-weiss-variation', item.getAttribute('data-variation'));
-      const attributes = item.getAttribute('data-weiss-attributes');
-      if (attributes) addBtn.setAttribute('data-weiss-attributes', attributes);
-    }
-    if (vizLink) {
-      const url = new URL(vizLink.getAttribute('data-weiss-viz-base'), window.location.href);
-      url.searchParams.set('weiss_variation', item.getAttribute('data-variation'));
-      vizLink.href = url.toString();
-    }
+    selected[attr] = button.getAttribute('data-value');
+
+    const variant = pick(attr);
+    if (!variant) return;
+
+    apply(variant);
+    syncButtons();
   });
+
+  /* Первое состояние — как отрисовал сервер: цена, картинка и артикул уже
+     первого варианта, здесь только синхронизируем нажатые кнопки, чтобы
+     разметка и JS не расходились. */
+  syncButtons();
 })();
