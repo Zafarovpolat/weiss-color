@@ -1035,15 +1035,32 @@ function weiss_product_color_group( $product_id ) {
  * и составы по дереву. Соответствие «поле Продукт → товар» фиксируется здесь
  * до согласования артикулов (ТЗ, п.5.5).
  */
+/**
+ * Группа продукта относится к лакам (а не к краскам). Одно правило на весь
+ * проект: экспорт и подбор совместимых товаров должны делить цвета
+ * одинаково, иначе выгрузка и карточка цвета разойдутся.
+ *
+ * strtolower() не переводит кириллицу: «Лаки» оставалось в верхнем
+ * регистре и считалось краской (замечание 67). Фильтры SQL ищут без учёта
+ * регистра — здесь так же.
+ */
+function weiss_color_is_wood( $color ) {
+	$group = mb_strtolower( (string) ( is_object( $color ) ? ( $color->product_group ?? '' ) : $color ), 'UTF-8' );
+
+	return false !== mb_strpos( $group, 'лаки' );
+}
+
 function weiss_color_products( $color ) {
-	/* strtolower() не переводит кириллицу: «Лаки» оставалось в верхнем
-	   регистре и считалось краской (замечание 67). Фильтры SQL ищут
-	   без учёта регистра — здесь так же. */
-	$group = mb_strtolower( (string) ( $color->product_group ?? '' ), 'UTF-8' );
-	$wood  = false !== mb_strpos( $group, 'лаки' );
+	$wood = weiss_color_is_wood( $color );
 
 	$groups = weiss_color_product_map();
 	$map    = $wood ? $groups['wood'] : $groups['paint'];
+
+	/* Объекты товаров переиспользуем: на странице оттенков функция
+	   вызывается для каждой строки, а экспорт зовёт её 24 196 раз. Без
+	   кэша это столько же раз по 13 конструкторов WC_Product (замечание
+	   аудита P3). */
+	static $products = array();
 
 	$items = array();
 	$seen  = array();
@@ -1052,7 +1069,10 @@ function weiss_color_products( $color ) {
 			if ( isset( $seen[ $id ] ) ) {
 				continue;
 			}
-			$product = wc_get_product( $id );
+			if ( ! array_key_exists( $id, $products ) ) {
+				$products[ $id ] = wc_get_product( $id );
+			}
+			$product = $products[ $id ];
 			if ( ! $product || 'publish' !== $product->get_status() ) {
 				continue;
 			}

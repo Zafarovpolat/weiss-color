@@ -116,10 +116,15 @@ add_action( 'admin_post_weiss_export', function () {
 /**
  * Текст покупателя не должен выполняться как формула при открытии CSV
  * в Excel (ТЗ 11.3). Значения с «=», «+», «-», «@» экранируем апострофом.
+ *
+ * «|» и «%» добавлены по замечанию аудита B3: Excel не считает их началом
+ * формулы, но LibreOffice в режиме «Calc A1» и часть конвертеров трактуют
+ * строку, начинающуюся с «|», как DDE-команду, а «%» — как числовой формат
+ * при импорте. Апостроф в начале ячейки делает значение текстом в обоих.
  */
 function weiss_export_cell( $value ) {
 	$value = (string) $value;
-	if ( '' !== $value && in_array( $value[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+	if ( '' !== $value && in_array( $value[0], array( '=', '+', '-', '@', '|', '%', "\t", "\r" ), true ) ) {
 		return "'" . $value;
 	}
 	return $value;
@@ -321,10 +326,21 @@ function weiss_export_colors( $out ) {
 	}
 
 	$written = 0;
+
+	/* Совместимые товары зависят только от группы продукта (краски или лаки),
+	   поэтому список имён собираем один раз на группу, а не для каждой из
+	   24 196 строк (замечание аудита P3). */
+	$compatible_cache = array();
+
 	foreach ( $rows as $color ) {
-		$compatible = array();
-		foreach ( weiss_color_products( $color ) as $item ) {
-			$compatible[] = $item['product']->get_name();
+		$group_key = weiss_color_is_wood( $color ) ? 'wood' : 'paint';
+
+		if ( ! isset( $compatible_cache[ $group_key ] ) ) {
+			$names = array();
+			foreach ( weiss_color_products( $color ) as $item ) {
+				$names[] = $item['product']->get_name();
+			}
+			$compatible_cache[ $group_key ] = implode( ', ', array_unique( $names ) );
 		}
 
 		weiss_export_csv_row( $out, array(
@@ -338,7 +354,7 @@ function weiss_export_colors( $out ) {
 			$color->product_group,
 			$color->active ? 'активен' : 'неполный/скрыт',
 			$color->note,
-			implode( ', ', array_unique( $compatible ) ),
+			$compatible_cache[ $group_key ],
 		) );
 		$written++;
 	}

@@ -207,6 +207,27 @@ function weiss_catalog_price_sql( $clauses, $query ) {
 	$var_stock = "NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pmsv
 		WHERE pmsv.post_id = pv.ID AND pmsv.meta_key = '_stock_status' AND pmsv.meta_value = 'outofstock' )";
 
+	/* Быстрая отсечка по индексированной таблице WooCommerce (замечание
+	   аудита P2). В wc_product_meta_lookup лежат min_price/max_price товара
+	   с учётом вариаций, и поиск идёт по первичному ключу — без сканирования
+	   postmeta с «meta_value + 0», которое индекс не использует.
+	   Условие необходимое: если цена варианта попала в диапазон, то она
+	   лежит между min_price и max_price. Значит правильные товары не
+	   отсекаются, а неподходящие отбрасываются до дорогих подзапросов.
+	   Товар без строки в таблице (ещё не пересчитан) пропускаем к полной
+	   проверке — иначе он молча выпал бы из выдачи. */
+	$lookup_lo = $min > 0 ? $min : 0;
+	$lookup_hi = $max > 0 ? $max : 999999999;
+	$lookup    = $wpdb->prepare(
+		"( EXISTS ( SELECT 1 FROM {$wpdb->prefix}wc_product_meta_lookup wlm
+			WHERE wlm.product_id = {$wpdb->posts}.ID
+			AND wlm.max_price >= %f AND wlm.min_price <= %f )
+		  OR NOT EXISTS ( SELECT 1 FROM {$wpdb->prefix}wc_product_meta_lookup wln
+			WHERE wln.product_id = {$wpdb->posts}.ID ) )",
+		$lookup_lo,
+		$lookup_hi
+	);
+
 	/* У товара с вариантами диапазон проверяем только по доступным вариантам:
 	   собственная _price родителя может остаться от прежнего набора. */
 	$own = "NOT EXISTS ( SELECT 1 FROM {$wpdb->posts} pvo
@@ -221,7 +242,7 @@ function weiss_catalog_price_sql( $clauses, $query ) {
 		WHERE pv.post_parent = {$wpdb->posts}.ID AND pv.post_type = 'product_variation'
 		AND pv.post_status = 'publish' AND pmp.meta_value <> '' AND {$range_v} AND {$var_stock} )";
 
-	$clauses['where'] .= " AND ( {$own} OR {$variations} )";
+	$clauses['where'] .= " AND ( {$own} OR {$variations} ) AND {$lookup}";
 
 	return $clauses;
 }

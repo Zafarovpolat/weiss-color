@@ -13,8 +13,33 @@ function weiss_file_version( $rel ) {
 	return file_exists( $path ) ? (string) filemtime( $path ) : WEISS_VERSION;
 }
 
-function weiss_enqueue_assets() {
-	$base = array( 'reset', 'variables', 'base', 'layout', 'components', 'responsive', 'modals' );
+/**
+ * Базовые стили одним файлом, если сборка свежая (замечание аудита P1).
+ *
+ * Семь отдельных <link> блокируют отрисовку так же, как один, но семь
+ * запросов дороже семи по одному. css/base.bundle.css собирается скриптом
+ * build-css.py; тема сверяет время сборки со временем самого свежего
+ * исходника и подключает бандл, только если он не старше. Забыли собрать —
+ * молча грузятся отдельные файлы, вёрстка не ломается.
+ *
+ * @return string Хэндл последнего подключённого файла (зависимость экранных).
+ */
+function weiss_enqueue_base_styles() {
+	$base   = array( 'reset', 'variables', 'base', 'layout', 'components', 'responsive', 'modals' );
+	$bundle = WEISS_DIR . '/css/base.bundle.css';
+
+	$newest = 0;
+	foreach ( $base as $name ) {
+		$path = WEISS_DIR . '/css/' . $name . '.css';
+		if ( file_exists( $path ) ) {
+			$newest = max( $newest, (int) filemtime( $path ) );
+		}
+	}
+
+	if ( file_exists( $bundle ) && (int) filemtime( $bundle ) >= $newest ) {
+		wp_enqueue_style( 'weiss-base', WEISS_URI . '/css/base.bundle.css', array(), (string) max( $newest, (int) filemtime( $bundle ) ) );
+		return 'weiss-base';
+	}
 
 	$prev = false;
 	foreach ( $base as $name ) {
@@ -22,6 +47,12 @@ function weiss_enqueue_assets() {
 		wp_enqueue_style( $handle, WEISS_URI . '/css/' . $name . '.css', $prev ? array( $prev ) : array(), weiss_file_version( 'css/' . $name . '.css' ) );
 		$prev = $handle;
 	}
+
+	return $prev;
+}
+
+function weiss_enqueue_assets() {
+	$prev = weiss_enqueue_base_styles();
 
 	$screen = weiss_screen();
 	$extra  = array(

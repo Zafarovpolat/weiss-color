@@ -97,6 +97,22 @@ class Weiss_Gateway_Sberbank extends WC_Payment_Gateway {
 				),
 				'description' => 'Коды taxType для 5 %, 7 % и 22 % банк назначает отдельно: до ответа банка чек с этими ставками не передаётся. Код задаётся фильтром weiss_sber_tax_type_codes.',
 			),
+			'callback_info' => array(
+				'title'       => 'Адрес уведомлений',
+				'type'        => 'title',
+				'description' => 'Этот адрес укажите в личном кабинете Сбербанка как адрес для уведомлений: <code>'
+					. esc_html( weiss_sber_callback_url() ) . '</code><br>'
+					. 'В адресе есть секретный ключ: без него уведомление отклоняется, не доходя до банка. '
+					. 'Ключ создаётся автоматически и хранится в опции <code>weiss_sber_callback_token</code>. '
+					. 'При смене ключа адрес в кабинете Сбербанка нужно обновить.',
+			),
+			'callback_ips' => array(
+				'title'       => 'IP-адреса Сбербанка',
+				'type'        => 'text',
+				'default'     => '',
+				'description' => 'Необязательно. Список через запятую: уведомления с других адресов отклоняются. '
+					. 'Пустое поле — проверка по IP выключена (защита работает по секретному ключу в адресе).',
+			),
 		);
 	}
 
@@ -435,6 +451,77 @@ function weiss_card_gateway( $gateways = null ) {
 	return null;
 }
 
+/**
+ * Секретный ключ в адресе уведомления банка (замечание аудита B6).
+ *
+ * Уведомление Сбербанка не подписано, а статус в нём всё равно
+ * перепроверяется запросом к банку — подделать оплату нельзя. Но каждый
+ * запрос на этот адрес стоит магазину двух тяжёлых поисков заказа и
+ * исходящего HTTP с таймаутом 30 с, поэтому посторонние запросы надо
+ * отсекать до обращения к банку.
+ *
+ * Ключ создаётся один раз и живёт в опции weiss_sber_callback_token.
+ * Адрес с ключом показывается в настройках шлюза: его и нужно указать в
+ * личном кабинете Сбербанка.
+ */
+function weiss_sber_callback_token() {
+	$token = (string) get_option( 'weiss_sber_callback_token', '' );
+
+	if ( '' === $token ) {
+		$token = wp_generate_password( 32, false, false );
+		update_option( 'weiss_sber_callback_token', $token, false );
+	}
+
+	return $token;
+}
+
+function weiss_sber_callback_url() {
+	return add_query_arg(
+		array(
+			'wc-api' => 'weiss_sberbank',
+			'token'  => weiss_sber_callback_token(),
+		),
+		home_url( '/' )
+	);
+}
+
+/**
+ * Можно ли доверять входящему уведомлению. Порядок проверок: IP (если
+ * список заполнен), затем секретный ключ. Обе проверки дешёвые и не
+ * обращаются к банку.
+ */
+function weiss_sber_callback_allowed( $gateway ) {
+	$allowed = true;
+
+	$list = (string) $gateway->get_option( 'callback_ips', '' );
+	if ( '' !== trim( $list ) ) {
+		$ips = array_filter( array_map( 'trim', explode( ',', $list ) ) );
+		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		if ( ! in_array( $ip, $ips, true ) ) {
+			$allowed = false;
+		}
+	}
+
+	if ( $allowed && apply_filters( 'weiss_sber_callback_require_token', true ) ) {
+		$sent = isset( $_REQUEST['token'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['token'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$allowed = '' !== $sent && hash_equals( weiss_sber_callback_token(), $sent );
+	}
+
+	if ( ! $allowed ) {
+		/* Одна запись в час: перебор адреса не должен забивать журнал. */
+		if ( ! get_transient( 'weiss_sber_reject_log' ) ) {
+			set_transient( 'weiss_sber_reject_log', 1, HOUR_IN_SECONDS );
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				error_log( 'Weiss Color: отклонено уведомление Сбербанка без верного ключа или с чужого IP.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+			}
+		}
+		do_action( 'weiss_sber_callback_rejected' );
+	}
+
+	return $allowed;
+}
+
 /** Уведомление банка: статус подтверждается отдельным запросом к Сбербанку. */
 add_action( 'woocommerce_api_weiss_sberbank', function () {
 	/* Банк присылает уведомление POST, но при проверке из панели бывает GET:
@@ -444,6 +531,14 @@ add_action( 'woocommerce_api_weiss_sberbank', function () {
 	if ( '' === $bank_order_id ) {
 		status_header( 400 );
 		exit( 'mdOrder is required' );
+	}
+
+	$gateway = new Weiss_Gateway_Sberbank();
+
+	/* Посторонний запрос отсекаем до поиска заказа и до запроса в банк. */
+	if ( ! weiss_sber_callback_allowed( $gateway ) ) {
+		status_header( 403 );
+		exit( 'forbidden' );
 	}
 
 	$orders = wc_get_orders( array(
@@ -473,7 +568,6 @@ add_action( 'woocommerce_api_weiss_sberbank', function () {
 		exit( 'order not found' );
 	}
 
-	$gateway = new Weiss_Gateway_Sberbank();
 	$gateway->sync_order_status( $orders[0], $bank_order_id );
 
 	status_header( 200 );

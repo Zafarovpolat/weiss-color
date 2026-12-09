@@ -338,12 +338,13 @@
   letter-spacing: normal;
   word-spacing: normal;
   /* цвет уходит на разделители — это текстовые узлы между ссылками */
-  color: #95969b;
+  color: #66676d;
 }
 
 .crumbs a,
 .breadcrumbs a {
-  color: #9c9da2;
+  /* Было #9c9da2 — контраст 2.4–2.6:1, ниже порога 4.5:1 (аудит A4). */
+  color: #66676d;
   text-decoration: none;
   transition: color 0.2s ease;
 }

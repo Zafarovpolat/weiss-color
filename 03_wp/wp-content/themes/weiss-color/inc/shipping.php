@@ -273,10 +273,18 @@ add_action( 'woocommerce_checkout_create_order', function ( $order, $data ) {
 		$cost = 0;
 	}
 
+	/* Позиции доставки проставляет отдельный хук по пакетам — см.
+	   woocommerce_checkout_create_order_shipping_item ниже. Если заказ
+	   переиспользован из сессии и позиции в нём уже есть, повторяем то же
+	   правило: полная стоимость у первого пакета, у остальных ноль. */
+	$position = 0;
 	foreach ( $order->get_items( 'shipping' ) as $item ) {
-		$item->set_total( $cost );
-		$item->set_name( $quote ? 'Курьерская доставка — расчёт после оформления' : 'Курьерская доставка' );
+		$item->set_total( 0 === $position ? $cost : 0 );
+		$item->set_name( 0 === $position
+			? ( $quote ? 'Курьерская доставка — расчёт после оформления' : 'Курьерская доставка' )
+			: 'Доставка — дополнительный пакет' );
 		$item->save();
+		$position++;
 	}
 
 	$order->update_meta_data( '_weiss_delivery_region', $region );
@@ -289,10 +297,51 @@ add_action( 'woocommerce_checkout_create_order', function ( $order, $data ) {
 }, 5, 2 );
 
 /**
+ * Стоимость позиции доставки — по пакету, а не всем сразу (замечание
+ * аудита S2). Тарифная таблица задана на заказ, а не на пакет, поэтому
+ * полная стоимость ставится первому пакету, а дополнительные идут с нулём:
+ * раньше цикл по всем позициям проставлял каждому пакету полный тариф и
+ * при мультискладе/СДЭК итог заказа удваивался.
+ *
+ * Когда появится тарификация по пакетам (СДЭК), здесь считается стоимость
+ * каждого пакета отдельно — точка расширения одна.
+ */
+add_action( 'woocommerce_checkout_create_order_shipping_item', function ( $item, $package_key, $package, $order ) {
+	if ( ! weiss_uses_region_tariff( $item->get_method_id() ) ) {
+		return;
+	}
+
+	if ( 0 !== (int) $package_key ) {
+		$item->set_total( 0 );
+		$item->set_name( 'Доставка — дополнительный пакет' );
+		return;
+	}
+
+	$region = isset( $package['destination']['state'] ) ? wc_clean( (string) $package['destination']['state'] ) : '';
+	$tariff = weiss_delivery_tariff( $region );
+	$quote  = null === $tariff['cost'];
+	$cost   = $quote ? 0 : (float) $tariff['cost'];
+
+	$goods = WC()->cart ? (float) WC()->cart->get_subtotal() - (float) WC()->cart->get_discount_total() : 0;
+	if ( ! $quote && $tariff['free_from'] && $goods >= $tariff['free_from'] ) {
+		$cost = 0;
+	}
+
+	$item->set_total( $cost );
+	$item->set_name( $quote ? 'Курьерская доставка — расчёт после оформления' : 'Курьерская доставка' );
+}, 10, 4 );
+
+/**
  * «Оплата после расчёта доставки»: платёжный способ для заявки. Он не
  * показывается в обычном оформлении, а в заявке заменяет карту и счёт:
  * оплата открывается ссылкой после того, как менеджер впишет стоимость.
+ *
+ * Класс объявлен под class_exists (замечание аудита S1): если плагин
+ * принесёт своё Weiss_Gateway_Quote, тема не упадёт с фатальной ошибкой
+ * «cannot redeclare class».
  */
+if ( ! class_exists( 'Weiss_Gateway_Quote' ) ) {
+
 class Weiss_Gateway_Quote extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = 'weiss_quote';
@@ -301,11 +350,33 @@ class Weiss_Gateway_Quote extends WC_Payment_Gateway {
 		$this->has_fields         = false;
 		$this->supports           = array( 'products' );
 
+		$this->init_form_fields();
 		$this->init_settings();
 		$this->title   = $this->get_option( 'title', 'Оплата после расчёта доставки' );
 		$this->enabled = $this->get_option( 'enabled', 'yes' );
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+	}
+
+	/**
+	 * Поля настроек: без них в админке нельзя было снять галочку
+	 * «Включить» — способ включался жёстко (замечание аудита S1).
+	 * Значение по умолчанию прежнее — «включён».
+	 */
+	public function init_form_fields() {
+		$this->form_fields = array(
+			'enabled' => array(
+				'title'   => 'Включить',
+				'type'    => 'checkbox',
+				'label'   => 'Использовать «Оплату после расчёта доставки» для заявок',
+				'default' => 'yes',
+			),
+			'title'   => array(
+				'title'   => 'Название способа',
+				'type'    => 'text',
+				'default' => 'Оплата после расчёта доставки',
+			),
+		);
 	}
 
 	public function process_payment( $order_id ) {
@@ -319,6 +390,8 @@ class Weiss_Gateway_Quote extends WC_Payment_Gateway {
 			'redirect' => $order->get_checkout_order_received_url(),
 		);
 	}
+}
+
 }
 
 add_filter( 'woocommerce_payment_gateways', function ( $gateways ) {
@@ -424,6 +497,79 @@ add_filter( 'woocommerce_cancel_unpaid_order', function ( $cancel, $order ) {
 }, 10, 2 );
 
 /**
+ * Срок жизни неоплаченного счёта и заявки — 30 дней, после чего заказ
+ * отменяется ежедневной задачей. Без этого фильтр выше оставлял счета и
+ * заявки «вечными»: база копила незакрытые заказы (замечание аудита S3).
+ * Срок меняется фильтром weiss_stale_order_days.
+ */
+function weiss_stale_order_days() {
+	return max( 1, (int) apply_filters( 'weiss_stale_order_days', 30 ) );
+}
+
+/**
+ * Отмена просроченных неоплаченных заказов: счета (bacs) и заявки, по
+ * которым уже отправлена ссылка на оплату. Заказы с картой не трогаем —
+ * там своя логика статусов и подтверждение банка.
+ */
+function weiss_cancel_stale_orders() {
+	if ( ! function_exists( 'wc_get_orders' ) ) {
+		return 0;
+	}
+
+	$days   = weiss_stale_order_days();
+	$before = wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+	$limit  = (int) apply_filters( 'weiss_stale_orders_per_run', 100 );
+
+	/* Отбор по способу оплаты делаем в PHP: под HPOS способ лежит в колонке
+	   wc_orders.payment_method, а не в мете, и meta_query по _payment_method
+	   там ничего не находит. */
+	$orders = wc_get_orders( array(
+		'limit'        => $limit,
+		'status'       => array( 'pending', 'on-hold' ),
+		'type'         => 'shop_order',
+		'date_created' => '<' . $before,
+		'orderby'      => 'date',
+		'order'        => 'ASC',
+	) );
+
+	$cancelled = 0;
+	foreach ( $orders as $order ) {
+		if ( ! $order instanceof WC_Order || $order->is_paid() ) {
+			continue;
+		}
+
+		$method = (string) $order->get_payment_method();
+		if ( ! in_array( $method, array( 'bacs', 'weiss_quote' ), true )
+			&& ! $order->get_meta( '_weiss_pay_link_sent' ) ) {
+			continue;
+		}
+
+		$order->update_status(
+			'cancelled',
+			sprintf( 'Заказ отменён автоматически: не оплачен %d дн. после оформления. Если оплата придёт, заказ нужно восстановить вручную.', $days )
+		);
+		$cancelled++;
+	}
+
+	return $cancelled;
+}
+
+add_action( 'weiss_cleanup_stale_orders', 'weiss_cancel_stale_orders' );
+
+/** Задача ставится при активации темы и восстанавливается, если пропала. */
+function weiss_schedule_cleanup() {
+	if ( ! wp_next_scheduled( 'weiss_cleanup_stale_orders' ) ) {
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'weiss_cleanup_stale_orders' );
+	}
+}
+add_action( 'after_switch_theme', 'weiss_schedule_cleanup' );
+add_action( 'init', 'weiss_schedule_cleanup', 20 );
+
+add_action( 'switch_theme', function () {
+	wp_clear_scheduled_hook( 'weiss_cleanup_stale_orders' );
+} );
+
+/**
  * Колонка «Доставка» в списке заказов: менеджер сразу видит заявки на
  * расчёт и регион с точной стоимостью (ТЗ 7.4–7.5).
  */
@@ -466,7 +612,8 @@ add_action( 'manage_shop_order_posts_custom_column', function ( $column, $post_i
 	}
 }, 10, 2 );
 
-/** Таблица тарифов: «WooCommerce → Тарифы доставки». */add_action( 'admin_menu', function () {
+/** Таблица тарифов: «WooCommerce → Тарифы доставки». */
+add_action( 'admin_menu', function () {
 	add_submenu_page(
 		'woocommerce',
 		'Тарифы доставки',
@@ -543,11 +690,13 @@ function weiss_delivery_admin_page() {
 }
 
 add_action( 'admin_init', function () {
-	register_setting( 'weiss_delivery', 'weiss_delivery_tariffs', array(
-		'type'              => 'string',
-		'sanitize_callback' => 'sanitize_textarea_field',
-		'default'           => weiss_delivery_tariffs_default(),
-	) );
+	/* Опция только читается темой: форма сохраняется своим обработчиком
+	   admin_post_weiss_delivery_save, options.php не участвует. Поэтому
+	   register_setting здесь не нужен (замечание аудита S4) — остаётся
+	   регистрация значения по умолчанию для get_option(). */
+	if ( false === get_option( 'weiss_delivery_tariffs', false ) ) {
+		add_option( 'weiss_delivery_tariffs', weiss_delivery_tariffs_default() );
+	}
 } );
 
 /**

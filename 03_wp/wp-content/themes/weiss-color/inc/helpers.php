@@ -265,11 +265,56 @@ function weiss_product_card_image( $product ) {
 	return '<img src="' . esc_url( $src[0] ) . '"' . $srcset . ' width="137" height="200" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 }
 
-/** Количество товаров в корзине (0, если WooCommerce не активен). */function weiss_cart_count() {
+/** Количество товаров в корзине (0, если WooCommerce не активен). */
+function weiss_cart_count() {
 	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return 0;
 	}
 	return (int) WC()->cart->get_cart_contents_count();
+}
+
+/**
+ * Характеристики позиции для корзины и оформления: «Объём 3 л».
+ *
+ * WooCommerce хранит в $item['variation'] слаги («3-l», «glyancevyy»),
+ * а ключи — с префиксом attribute_. Прежний разбор по имени атрибута
+ * не срабатывал и печатал в корзине «pa_obem 3-l» (найдено 09.12.2026).
+ * Здесь имя берётся через wc_attribute_label(), значение — как название
+ * термина, с откатом на исходный слаг.
+ *
+ * @param array       $item   Позиция корзины ($cart_item).
+ * @param WC_Product  $parent Родительский товар (для имени атрибута).
+ * @return string[]
+ */
+function weiss_item_specs( $item, $parent = null ) {
+	$specs = array();
+
+	foreach ( (array) ( isset( $item['variation'] ) ? $item['variation'] : array() ) as $attr => $value ) {
+		if ( '' === $value ) {
+			continue;
+		}
+
+		$tax   = urldecode( str_replace( 'attribute_', '', $attr ) );
+		$label = wc_attribute_label( $tax, $parent );
+
+		if ( ! $label || $label === $tax ) {
+			if ( $parent ) {
+				foreach ( $parent->get_attributes() as $key => $attribute ) {
+					if ( urldecode( $key ) === $tax ) {
+						$label = $attribute->get_name();
+						break;
+					}
+				}
+			}
+		}
+
+		$term        = taxonomy_exists( $tax ) ? get_term_by( 'slug', $value, $tax ) : null;
+		$value_label = $term ? $term->name : $value;
+
+		$specs[] = trim( $label . ' ' . $value_label );
+	}
+
+	return $specs;
 }
 
 /** Число в денежном виде макета: 3 500 (пробел как разделитель тысяч).

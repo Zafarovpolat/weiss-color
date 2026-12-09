@@ -42,6 +42,16 @@ function weiss_cdek_rate_needs_office( $rate ) {
 	return 'official_cdek' === $rate->get_method_id() && in_array( (int) ( $meta[\Cdek\MetaKeys::TARIFF_MODE] ?? 0 ), \Cdek\Model\Tariff::listOfficeDeliveryModes(), true );
 }
 
+/**
+ * В оформлении остаются только тарифы СДЭК и самовывоз.
+ *
+ * Порядок фильтров важен и держится на приоритетах: shipping.php (prio 20)
+ * проставляет стоимость flat_rate из таблицы регионов, этот фильтр (prio 30)
+ * затем выбрасывает flat_rate из списка. При выключенной интеграции второй
+ * фильтр не работает и таблица регионов остаётся в силе. Если поменять
+ * приоритеты местами, стоимость посчитается уже после отбрасывания тарифа —
+ * не переносите эти два хука (замечание аудита C1).
+ */
 add_filter( 'woocommerce_package_rates', function ( $rates ) {
 	if ( weiss_cdek_checkout_enabled() ) {
 		return array_filter( $rates, static function ( $rate ) {

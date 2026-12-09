@@ -73,7 +73,8 @@
   margin-top: clamp(12px, 0.7vw, 18px);
   font-size: clamp(16px, 0.82vw, 21px);
   font-weight: 500;
-  color: #8f8f92;
+  /* Было #8f8f92 — контраст 3.04:1 (аудит A4). */
+  color: #66676d;
   background: none;
   border: 0;
   cursor: pointer;
@@ -150,7 +151,8 @@
   margin-top: clamp(10px, 0.94vw, 24px);
   font-size: 20px;
   line-height: 1.18;
-  color: #a0a1a5;
+  /* Было #a0a1a5 — контраст 2.43:1 (аудит A4). */
+  color: var(--color-muted);
 }
 
 .viz-product__price {
