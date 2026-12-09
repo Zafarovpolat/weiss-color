@@ -122,8 +122,9 @@ main {
 .p-volumes__item {
   min-width: calc(4.375 * var(--u));
   height: calc(1.9921875 * var(--u));
-  /* в макете подпись стоит выше центра кнопки на 3px */
-  padding: 0 0 calc(0.234375 * var(--u));
+  /* в макете подпись стоит выше центра кнопки на 3px; по бокам — воздух,
+     иначе «Глянцевый» и «Матовый» упираются в рамку (замечание 09.12) */
+  padding: 0 calc(0.75 * var(--u)) calc(0.234375 * var(--u));
   border: calc(0.078125 * var(--u)) solid #d2d2d2;
   background: transparent;
   color: #000000;

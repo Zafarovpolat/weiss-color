@@ -46,29 +46,26 @@ HERO_QUALITY = 90
 CARD_FILL = 0.95
 CARD_BASELINE = 0.975
 
-# Заполнение кадра на странице товара: банка вписывается в кадр так, чтобы
-# её бóльшая сторона занимала эту долю. Коэффициент растёт с объёмом.
+# Заполнение кадра на странице товара.
 #
-# Почему не «по площади»: кадр героя портретный (326:480), а вёдра 2,75 и
-# 10 л на фото широкие (пропорция 1,1–1,2). При подгонке по площади они
-# упираются в ширину кадра и выходят МЕНЬШЕ, чем банка 0,8 л, — это и было
-# замечанием клиента «0,5 л больше, чем 0,8 и 3 л». Подгонка по кадру
-# держит порядок: чем больше объём, тем больше коэффициент, а форма банки
-# остаётся такой, какая она на фото.
-HERO_FILL_MIN, HERO_FILL_MAX = 0.92, 0.98
+# Кадр героя портретный (326:480), а банки на фото разной формы: 0,5 л —
+# широкая и низкая (пропорция 0,86–0,90), 0,8 л — высокая и узкая (0,65–0,72),
+# 3 л и вёдра — приземистые (0,95–1,23). Поэтому размер считается по площади
+# внутри одного товара: самая большая фасовка занимает максимум, который
+# пускает кадр, остальные — долю от неё (0,86…1,0). Иначе 3 л выходила
+# меньше 0,5 л — ровно то, на что указал клиент.
+HERO_STEP = 0.82
+# Банки с разницей пропорций больше этого считаем разными предметами
+# (канистра ~0,68 против ведра ~1,2) и в один порядок не ставим.
+ASPECT_TOL = 0.15
+HERO_MAX_W = 0.96
+HERO_MAX_H = 0.97
 HERO_BASELINE = 0.975
 
+# Ширина блока картинки в разметке — для печати размеров «как на экране».
+HERO_DISPLAY_W = 321
+
 ALPHA_MIN = 24
-
-
-def fill_fraction(volume):
-    """Доля кадра под банку: линейно по логарифму объёма (0,3 л → 10 л)."""
-    if volume is None:
-        volume = 0.8
-    lo, hi = math.log(0.3), math.log(10.0)
-    t = (math.log(max(volume, 0.05)) - lo) / (hi - lo)
-    t = min(1.0, max(0.0, t))
-    return HERO_FILL_MIN + (HERO_FILL_MAX - HERO_FILL_MIN) * t
 
 
 def cut_out(src_path):
@@ -108,17 +105,66 @@ def make_card(jar, scale=1):
     return place(jar, (w, h), width, height, CARD_BASELINE)
 
 
-def make_hero(jar, volume):
-    """Страница товара: банка вписана в кадр, коэффициент растёт с объёмом."""
-    aspect = jar.width / jar.height
-    k = fill_fraction(volume)
-    fit_w, fit_h = k * HERO_W, k * HERO_H
-    if fit_w / fit_h > aspect:
-        height = fit_h
-        width = height * aspect
-    else:
-        width = fit_w
+def hero_plan(entries):
+    """Размеры банок на странице товара для одного товара.
+
+    Подгонка «по кадру» не годится: у одного товара банки на фото разной
+    формы (0,5 л — широкая и низкая, 0,8 л — высокая и узкая, 3 л —
+    приземистая). При одинаковом заполнении кадра 3 л выходила МЕНЬШЕ
+    0,5 л по площади — это и было замечанием «3 л меньше, чем 0,5 л».
+
+    Выравниваем порядок только между банками похожей формы (разница
+    пропорций до ASPECT_TOL): идём от старшей фасовки вниз, каждая
+    следующая — не больше HERO_STEP от предыдущей. Канистра и ведро в
+    одну цепочку не попадают: это разные предметы, и сравнивать их по
+    площади в одном кадре бессмысленно.
+    """
+    ranked = sorted(entries, key=lambda e: e["aspect"])
+    groups, current = [], []
+    for item in ranked:
+        if current and item["aspect"] - current[0]["aspect"] > ASPECT_TOL:
+            groups.append(current)
+            current = []
+        current.append(item)
+    if current:
+        groups.append(current)
+
+    for group in groups:
+        ceiling = None
+        for item in sorted(group, key=lambda e: e["volume"], reverse=True):
+            area = max_area(item["aspect"])
+            if ceiling is not None:
+                area = min(area, ceiling * HERO_STEP)
+            item["area"] = area
+            ceiling = area
+
+    return entries
+
+
+def max_area(aspect):
+    """Наибольшая площадь банки, которая влезает в кадр при её пропорции."""
+    box_w = HERO_MAX_W * HERO_W
+    box_h = HERO_MAX_H * HERO_H
+    if aspect > box_w / box_h:
+        width = box_w
         height = width / aspect
+    else:
+        height = box_h
+        width = height * aspect
+    return (width * height) / (HERO_W * HERO_H)
+
+
+def make_hero(jar, area):
+    """Страница товара: площадь банки задана планом, форма своя."""
+    aspect = jar.width / jar.height
+    height = math.sqrt(area * HERO_W * HERO_H / aspect)
+    width = height * aspect
+    if width > HERO_MAX_W * HERO_W:
+        width = HERO_MAX_W * HERO_W
+        height = width / aspect
+    if height > HERO_MAX_H * HERO_H:
+        height = HERO_MAX_H * HERO_H
+        width = height * aspect
     return place(jar, (HERO_W, HERO_H), width, height, HERO_BASELINE)
 
 
@@ -133,7 +179,8 @@ def main():
 
     os.makedirs(out_dir, exist_ok=True)
 
-    done, skipped = 0, []
+    # 1. Разбираем исходники и группируем по товару (префикс до первого «-»).
+    families, skipped = {}, []
     for name in sorted(os.listdir(src_dir)):
         if not name.lower().endswith(".png"):
             continue
@@ -146,30 +193,50 @@ def main():
             skipped.append((name, error))
             continue
 
-        stem = name[:-4]
-        volume = volumes[name]
-
-        make_card(jar, 1).save(os.path.join(out_dir, stem + "-card.png"), "PNG", optimize=True)
-        make_card(jar, CARD_SCALE).save(os.path.join(out_dir, stem + "-card-2x.png"), "PNG", optimize=True)
-        hero = make_hero(jar, volume)
-        hero.save(os.path.join(out_dir, stem + "-hero.webp"), "WEBP", quality=HERO_QUALITY, method=6)
-
-        alpha = hero.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0)
-        box = alpha.getbbox()
-        card = make_card(jar, 1)
-        cbox = card.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0).getbbox()
-        print(
-            "%-22s %5.2f л  превью %3.0f%% x %3.0f%%   страница %3.0f%% x %3.0f%%"
-            % (
-                name,
-                volume,
-                100 * (cbox[2] - cbox[0]) / CARD_W,
-                100 * (cbox[3] - cbox[1]) / CARD_H,
-                100 * (box[2] - box[0]) / HERO_W,
-                100 * (box[3] - box[1]) / HERO_H,
-            )
+        families.setdefault(name.split("-")[0], []).append(
+            {
+                "name": name,
+                "stem": name[:-4],
+                "jar": jar,
+                "volume": volumes[name],
+                "aspect": jar.width / jar.height,
+            }
         )
-        done += 1
+
+    # 2. План размеров на странице товара — внутри каждого товара.
+    for entries in families.values():
+        hero_plan(entries)
+
+    # 3. Рендер.
+    done = 0
+    for prefix in sorted(families, key=lambda p: (len(p), p)):
+        for item in sorted(families[prefix], key=lambda e: e["volume"]):
+            jar, stem, volume = item["jar"], item["stem"], item["volume"]
+
+            make_card(jar, 1).save(os.path.join(out_dir, stem + "-card.png"), "PNG", optimize=True)
+            make_card(jar, CARD_SCALE).save(os.path.join(out_dir, stem + "-card-2x.png"), "PNG", optimize=True)
+            hero = make_hero(jar, item["area"])
+            hero.save(os.path.join(out_dir, stem + "-hero.webp"), "WEBP", quality=HERO_QUALITY, method=6)
+
+            box = hero.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0).getbbox()
+            card = make_card(jar, 1)
+            cbox = card.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0).getbbox()
+            hw, hh = box[2] - box[0], box[3] - box[1]
+            print(
+                "%-4s %-18s %5.2f л  превью %3.0f%% x %3.0f%%   страница %3.0f%% x %3.0f%%  (%.0fx%.0f на экране)"
+                % (
+                    prefix,
+                    stem,
+                    volume,
+                    100 * (cbox[2] - cbox[0]) / CARD_W,
+                    100 * (cbox[3] - cbox[1]) / CARD_H,
+                    100 * hw / HERO_W,
+                    100 * hh / HERO_H,
+                    hw * HERO_DISPLAY_W / HERO_W,
+                    hh * HERO_DISPLAY_W / HERO_W,
+                )
+            )
+            done += 1
 
     print("\nготово: %d наборов по 3 файла" % done)
     for name, why in skipped:
