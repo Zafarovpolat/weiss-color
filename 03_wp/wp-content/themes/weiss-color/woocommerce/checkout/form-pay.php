@@ -72,7 +72,7 @@ $weiss_field         = function ( $key, $fallback = '' ) use ( $weiss_invoice_sa
 				?>
 				<li class="checkout-item">
 					<?php if ( $weiss_product ) : ?>
-						<?php echo wp_get_attachment_image( $weiss_product->get_image_id(), 'weiss-card', false, array( 'class' => 'checkout-item__img', 'alt' => $weiss_item->get_name(), 'width' => 68, 'height' => 100 ) ); ?>
+						<?php echo weiss_card_image_html( $weiss_product->get_image_id(), $weiss_item->get_name(), 'checkout-item__img', 68, 100, false ); ?>
 					<?php endif; ?>
 					<div>
 						<h3 class="checkout-item__name"><?php echo esc_html( $weiss_item->get_name() ); ?></h3>

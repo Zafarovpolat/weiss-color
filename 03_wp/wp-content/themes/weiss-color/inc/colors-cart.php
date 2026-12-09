@@ -81,7 +81,7 @@ function weiss_product_cart_target( $product, $variation_id = 0 ) {
 		'short'      => preg_replace( '/^acrilux\s+/iu', '', $product->get_name() ),
 		'desc'       => wp_strip_all_tags( $product->get_short_description() ),
 		'price'      => $price,
-		'image'      => wp_get_attachment_image_url( $product->get_image_id(), 'medium' ),
+		'image'      => weiss_image_variant( $product->get_image_id(), 'card2x' ) ?: wp_get_attachment_image_url( $product->get_image_id(), 'medium' ),
 		'url'        => get_permalink( $product->get_id() ),
 	);
 }

@@ -84,14 +84,15 @@ $weiss_is_empty    = empty( $weiss_items );
 					?>
 					<li class="cart-item" data-price="<?php echo esc_attr( $weiss_price ); ?>" data-cart-key="<?php echo esc_attr( $weiss_key ); ?>">
 						<?php
-						echo wp_get_attachment_image(
+						/* Превью 137×200 показывается в 68×100 — файл уже 2x,
+						   поэтому srcset не нужен. */
+						echo weiss_card_image_html(
 							$weiss_variation->get_image_id(),
-							'weiss-card',
-							false,
-							array(
-								'class' => 'cart-item__img',
-								'alt'   => $weiss_name,
-							)
+							$weiss_name,
+							'cart-item__img',
+							68,
+							100,
+							false
 						);
 						?>
 

@@ -154,10 +154,7 @@ foreach ( $weiss_items as $weiss_item ) {
 				),
 				get_permalink( $weiss_product->get_id() )
 			);
-			$weiss_image   = wp_get_attachment_image( $weiss_product->get_image_id(), 'medium', false, array(
-				'alt'     => $weiss_product->get_name(),
-				'loading' => 'lazy',
-			) );
+			$weiss_image   = weiss_card_image_large( $weiss_product->get_image_id(), $weiss_product->get_name(), 'c-product__img' );
 			$weiss_desc    = wp_strip_all_tags( $weiss_product->get_short_description() );
 
 			/* В макете бренд стоит первой строкой, тип краски — со второй. */

@@ -23,7 +23,7 @@ $weiss_cat  = ( ! is_wp_error( $weiss_cats ) && ! empty( $weiss_cats ) ) ? $weis
    доплата null — правила колеровки для неё не согласованы. */
 $weiss_variations = array();
 if ( $weiss_product->is_type( 'variable' ) ) {
-	$weiss_parent_image = wp_get_attachment_image_url( $weiss_product->get_image_id(), 'large' );
+	$weiss_parent_image = weiss_hero_image_url( $weiss_product->get_image_id() );
 	foreach ( $weiss_product->get_available_variations( 'objects' ) as $weiss_variation ) {
 		$weiss_tinting = get_post_meta( $weiss_variation->get_id(), '_weiss_tinting', true );
 
@@ -61,7 +61,7 @@ if ( $weiss_product->is_type( 'variable' ) ) {
 			'surcharge'  => weiss_tint_surcharge( $weiss_product->get_id(), $weiss_variation->get_id() ),
 			'sku'        => (string) $weiss_variation->get_sku(),
 			'stock'      => $weiss_variation->is_in_stock(),
-			'image'      => wp_get_attachment_image_url( $weiss_variation->get_image_id(), 'large' ) ?: $weiss_parent_image,
+			'image'      => weiss_hero_image_url( $weiss_variation->get_image_id() ) ?: $weiss_parent_image,
 			'tinting'    => 'no' !== $weiss_tinting,
 			'attributes' => array_filter( $weiss_variation->get_variation_attributes() ),
 			'labels'     => $weiss_attr_labels,
@@ -188,18 +188,30 @@ get_header();
 		<div class="p-hero__grid">
 			<figure class="p-hero__can">
 				<?php
-				echo wp_get_attachment_image(
-					$weiss_product->get_image_id(),
-					'large',
-					false,
-					array(
-						'width'         => 326,
-						'height'        => 480,
-						'alt'           => $weiss_product->get_name(),
-						'fetchpriority' => 'high',
-						'decoding'      => 'async',
-					)
-				);
+				/* Крупная картинка из набора -hero.webp: в макете банка
+				   занимает блок 326×480 почти целиком. */
+				$weiss_hero_src = weiss_hero_image_url( $weiss_product->get_image_id() );
+
+				if ( $weiss_hero_src ) :
+					?>
+					<img src="<?php echo esc_url( $weiss_hero_src ); ?>" width="326" height="480"
+						alt="<?php echo esc_attr( $weiss_product->get_name() ); ?>"
+						fetchpriority="high" decoding="async">
+					<?php
+				else :
+					echo wp_get_attachment_image(
+						$weiss_product->get_image_id(),
+						'large',
+						false,
+						array(
+							'width'         => 326,
+							'height'        => 480,
+							'alt'           => $weiss_product->get_name(),
+							'fetchpriority' => 'high',
+							'decoding'      => 'async',
+						)
+					);
+				endif;
 				?>
 			</figure>
 

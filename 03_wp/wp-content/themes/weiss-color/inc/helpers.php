@@ -243,8 +243,130 @@ function weiss_demo_product_url() {
 }
 
 /**
- * Картинка карточки каталога: в макете банка 136×200, файл отдаётся 2x
- * (274×400), поэтому width/height заданы по макету, а srcset — по retina.
+ * Производная картинка товара.
+ *
+ * Для одного и того же фото лежат два набора файлов рядом с исходником
+ * (см. normalize-images.py):
+ *   NAME-card.png      137×200  — превью каталога, обрезано вплотную;
+ *   NAME-card-2x.png   274×400  — то же для retina;
+ *   NAME-hero.webp     652×960  — страница товара, банка крупно.
+ *
+ * Отдельные файлы нужны потому, что в макете превью — это кадр 137×200
+ * с банкой почти во всю высоту, а на странице товара банка занимает
+ * блок 326×480. Один общий холст давал мелкую банку в обоих местах.
+ *
+ * @param int    $image_id ID вложения.
+ * @param string $variant  card | card2x | hero.
+ * @return string URL или пустая строка, если файла нет.
+ */
+function weiss_image_variant( $image_id, $variant ) {
+	static $cache = array();
+
+	$key = (int) $image_id . '|' . $variant;
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
+	$cache[ $key ] = '';
+
+	$suffix = array(
+		'card'   => '-card.png',
+		'card2x' => '-card-2x.png',
+		'hero'   => '-hero.webp',
+	);
+	if ( ! $image_id || ! isset( $suffix[ $variant ] ) ) {
+		return '';
+	}
+
+	$file = get_attached_file( $image_id );
+	if ( ! $file ) {
+		return '';
+	}
+
+	$path = preg_replace( '/\.[a-z0-9]+$/i', $suffix[ $variant ], $file );
+	if ( ! $path || ! file_exists( $path ) ) {
+		return '';
+	}
+
+	$uploads       = wp_get_upload_dir();
+	$cache[ $key ] = str_replace( $uploads['basedir'], $uploads['baseurl'], $path );
+
+	return $cache[ $key ];
+}
+
+/**
+ * <img> превью товара: сначала производная -card.png, иначе штатный
+ * размер weiss-card (жёсткий кадр 137×200 из общего холста).
+ */
+function weiss_card_image_html( $image_id, $alt, $class = '', $width = 137, $height = 200, $srcset = true ) {
+	$one = weiss_image_variant( $image_id, 'card' );
+	$two = $srcset ? weiss_image_variant( $image_id, 'card2x' ) : '';
+
+	if ( ! $one ) {
+		return wp_get_attachment_image(
+			$image_id,
+			'weiss-card',
+			false,
+			array(
+				'class'  => $class,
+				'alt'    => $alt,
+				'width'  => $width,
+				'height' => $height,
+			)
+		);
+	}
+
+	$srcset_attr = $two ? ' srcset="' . esc_url( $one ) . ' 1x, ' . esc_url( $two ) . ' 2x"' : '';
+
+	return sprintf(
+		'<img src="%s"%s width="%d" height="%d" alt="%s"%s loading="lazy" decoding="async">',
+		esc_url( $one ),
+		$srcset_attr,
+		(int) $width,
+		(int) $height,
+		esc_attr( $alt ),
+		$class ? ' class="' . esc_attr( $class ) . '"' : ''
+	);
+}
+
+/** URL крупной картинки для страницы товара. */
+function weiss_hero_image_url( $image_id ) {
+	$url = weiss_image_variant( $image_id, 'hero' );
+
+	return $url ? $url : wp_get_attachment_image_url( $image_id, 'large' );
+}
+
+/**
+ * Превью крупнее кадра 137×200 (визуализатор, подбор цвета):
+ * берём файл 2x как основной — он же и retina для 137×200.
+ */
+function weiss_card_image_large( $image_id, $alt, $class = '' ) {
+	$url = weiss_image_variant( $image_id, 'card2x' );
+
+	if ( ! $url ) {
+		return wp_get_attachment_image(
+			$image_id,
+			'medium',
+			false,
+			array(
+				'class'   => $class,
+				'alt'     => $alt,
+				'loading' => 'lazy',
+			)
+		);
+	}
+
+	return sprintf(
+		'<img class="%s" src="%s" width="274" height="400" alt="%s" loading="lazy" decoding="async">',
+		esc_attr( $class ),
+		esc_url( $url ),
+		esc_attr( $alt )
+	);
+}
+
+/**
+ * Картинка карточки каталога: в макете банка 135×190 в кадре 137×200,
+ * файл отдаётся 2x (274×400), поэтому width/height заданы по макету,
+ * а srcset — по retina.
  */
 function weiss_product_card_image( $product ) {
 	$image_id = $product->get_image_id();
@@ -254,15 +376,17 @@ function weiss_product_card_image( $product ) {
 		return '<img src="' . esc_url( wc_placeholder_img_src( 'weiss-card' ) ) . '" width="137" height="200" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 	}
 
-	$src  = wp_get_attachment_image_src( $image_id, 'weiss-card' );
-	$src2 = wp_get_attachment_image_src( $image_id, 'weiss-card-2x' );
+	$html = weiss_card_image_html( $image_id, $alt );
+	if ( $html ) {
+		return $html;
+	}
+
+	$src = wp_get_attachment_image_src( $image_id, 'weiss-card' );
 	if ( ! $src ) {
 		return '';
 	}
 
-	$srcset = $src2 ? ' srcset="' . esc_url( $src[0] ) . ' 1x, ' . esc_url( $src2[0] ) . ' 2x"' : '';
-
-	return '<img src="' . esc_url( $src[0] ) . '"' . $srcset . ' width="137" height="200" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+	return '<img src="' . esc_url( $src[0] ) . '" width="137" height="200" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 }
 
 /** Количество товаров в корзине (0, если WooCommerce не активен). */

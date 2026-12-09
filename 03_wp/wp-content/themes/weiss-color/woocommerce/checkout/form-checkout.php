@@ -321,16 +321,13 @@ if ( '' !== $weiss_notice_text || '' !== $weiss_success_text ) {
 				?>
 				<li class="checkout-item">
 					<?php
-					echo wp_get_attachment_image(
+					echo weiss_card_image_html(
 						$weiss_product->get_image_id(),
-						'weiss-card',
-						false,
-						array(
-							'class'  => 'checkout-item__img',
-							'alt'    => $weiss_name,
-							'width'  => 68,
-							'height' => 100,
-						)
+						$weiss_name,
+						'checkout-item__img',
+						68,
+						100,
+						false
 					);
 					?>
 					<div>

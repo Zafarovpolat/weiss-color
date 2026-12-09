@@ -1,103 +1,123 @@
 #!/usr/bin/env python3
-"""Приводит фото товаров к единому виду (замечания клиента 09.12.2026).
+"""Готовит два набора картинок товара из присланных исходников.
 
-Проблема: вырезанные банки присланы с разной «воздушной» рамкой — одна
-занимает 100 % кадра, другая 51 %. Карточка каталога жёстко кадрирует
-картинку в 137×200, поэтому в сетке банки выходили разного размера, а у
-широких кадров обрезались бока. На карточке товара высота картинки
-считалась от пропорций исходника, поэтому при смене объёма банка то
-росла, то уменьшалась (0,5 л выглядела крупнее 3 л).
+Зачем два набора (замечание клиента 09.12.2026, вторая итерация):
 
-Что делает скрипт:
-  1. обрезает прозрачные поля до содержимого (alpha > 24);
-  2. масштабирует банку так, чтобы её площадь зависела только от объёма
-     (таблица AREA), а не от исходного кадра;
-  3. ставит банку по центру холста 1096×1600 и прижимает низ к одной
-     базовой линии — все банки стоят «на одной полке»;
-  4. сохраняет PNG с прозрачным фоном.
+  * Превью каталога живёт в жёстком кадре 137×200 (2x — 274×400). В макете
+    банка занимает этот кадр почти целиком (135×190 при кадре 135×197),
+    поэтому превью должно быть обрезано вплотную к банке и выровнено по
+    общему низу — иначе сетка выглядит «разной тарой».
+  * Картинка внутренней страницы живёт в блоке 326×480 и должна быть
+    крупной: в макете банка 308×486, то есть почти во всю ширину блока.
+    Здесь же сохраняется разница по объёму: 0,5 л заметно меньше 3 л.
 
-Холст 1096×1600 — это ровно 137×200 × 8, поэтому жёсткое кадрирование
-weiss-card (137×200) и weiss-card-2x (274×400) ничего не отрезает.
+Один общий холст с большими полями не годится: в превью он даёт мелкую
+банку, а на странице товара — маленькую картинку в большом блоке.
 
 Запуск из корня репозитория:
-    python normalize-images.py <папка-с-исходниками> <папка-результат>
+    python normalize-images.py <папка-исходников> <папка-результат>
+
+На выходе для каждого исходника NAME.png:
+    NAME-card.png     137×200   (1x для превью)
+    NAME-card-2x.png  274×400   (2x для превью)
+    NAME-hero.webp    652×960   (страница товара, 2x от 326×480)
 
 Карта «файл → объём» лежит в image-volumes.json (снята с сайта).
 """
 
 import json
+import math
 import os
 import sys
 
 from PIL import Image
 
-# Холст: пропорция ровно 137:200, чтобы карточное кадрирование не резало.
-CANVAS_W, CANVAS_H = 1096, 1600
+# Превью: пропорция ровно 137:200.
+CARD_W, CARD_H = 137, 200
+CARD_SCALE = 2
 
-# Целевая площадь банки в долях холста, по объёму фасовки.
-# Значения подобраны так, чтобы 0,5 л < 0,8 л < 1,1 л < 2,75 л < 3 л < 10 л.
-AREA = {
-    0.3: 0.28,
-    0.5: 0.32,
-    0.8: 0.37,
-    1.1: 0.41,
-    2.75: 0.52,
-    3.0: 0.64,
-    10.0: 0.66,
-}
+# Внутренняя страница: пропорция блока в разметке — 326:480, файл в 2x.
+HERO_W, HERO_H = 652, 960
+# WebP: на странице товара PNG весил ~460 КБ, WebP q90 — ~40 КБ
+# без видимой разницы на мелком тексте этикетки.
+HERO_QUALITY = 90
 
-# Ограничения: широкие вёдра (10 л) упираются в ширину холста.
-MAX_W = 0.94
-MAX_H = 0.97
+# Доля кадра, которую занимает банка в превью. В макете — 0.96 по ширине.
+CARD_FILL = 0.95
+CARD_BASELINE = 0.975
 
-# Низ банки — на этой доле высоты холста. Одна линия для всех.
-BASELINE = 0.975
+# Площадь банки на странице товара в долях холста, по объёму.
+# Линейно по логарифму объёма между 0,3 л и 10 л: чем больше фасовка,
+# тем крупнее банка. Края подобраны так, чтобы 3 л уверенно перекрывала
+# 0,8 л, но 10 л не упиралась в границы холста.
+AREA_MIN, AREA_MAX = 0.62, 0.86
+HERO_MAX_W = 0.96
+HERO_MAX_H = 0.97
+HERO_BASELINE = 0.975
 
 ALPHA_MIN = 24
 
 
-def target_area(volume):
-    """Площадь цели по объёму: ближайший ключ таблицы."""
+def area_fraction(volume):
+    """Доля площади холста по объёму фасовки."""
     if volume is None:
-        return AREA[0.8]
-    key = min(AREA, key=lambda k: abs(k - volume))
-    return AREA[key]
+        volume = 0.8
+    lo, hi = math.log(0.3), math.log(10.0)
+    t = (math.log(max(volume, 0.05)) - lo) / (hi - lo)
+    t = min(1.0, max(0.0, t))
+    return AREA_MIN + (AREA_MAX - AREA_MIN) * t
 
 
-def normalize(src_path, volume):
+def cut_out(src_path):
+    """Обрезает прозрачные поля; возвращает (картинка, ошибка)."""
     image = Image.open(src_path).convert("RGBA")
-
     alpha = image.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0)
     bbox = alpha.getbbox()
     if not bbox:
         return None, "пустая картинка"
-
     jar = image.crop(bbox)
-    jw, jh = jar.size
-    if not jw or not jh:
+    if not jar.width or not jar.height:
         return None, "нулевой размер"
+    return jar, None
 
-    area = target_area(volume) * CANVAS_W * CANVAS_H
-    aspect = jw / jh
 
-    height = (area / aspect) ** 0.5
-    width = height * aspect
+def place(jar, canvas_size, width, height, baseline):
+    """Ставит банку по центру холста, низ — на базовой линии."""
+    canvas = Image.new("RGBA", canvas_size, (0, 0, 0, 0))
+    resized = jar.resize((max(1, round(width)), max(1, round(height))), Image.LANCZOS)
+    x = (canvas_size[0] - resized.width) // 2
+    y = round(baseline * canvas_size[1]) - resized.height
+    canvas.paste(resized, (x, max(0, y)), resized)
+    return canvas
 
-    if width > MAX_W * CANVAS_W:
-        width = MAX_W * CANVAS_W
-        height = width / aspect
-    if height > MAX_H * CANVAS_H:
-        height = MAX_H * CANVAS_H
+
+def make_card(jar, scale=1):
+    """Превью: банка вписана в кадр по большей стороне."""
+    w, h = CARD_W * scale, CARD_H * scale
+    aspect = jar.width / jar.height
+    fit_w, fit_h = CARD_FILL * w, CARD_FILL * h
+    if fit_w / fit_h > aspect:
+        height = fit_h
         width = height * aspect
+    else:
+        width = fit_w
+        height = width / aspect
+    return place(jar, (w, h), width, height, CARD_BASELINE)
 
-    jar = jar.resize((max(1, round(width)), max(1, round(height))), Image.LANCZOS)
 
-    canvas = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
-    x = (CANVAS_W - jar.width) // 2
-    y = round(BASELINE * CANVAS_H) - jar.height
-    canvas.paste(jar, (x, y), jar)
-
-    return canvas, None
+def make_hero(jar, volume):
+    """Страница товара: банка крупная, размер зависит от объёма."""
+    aspect = jar.width / jar.height
+    area = area_fraction(volume) * HERO_W * HERO_H
+    height = math.sqrt(area / aspect)
+    width = height * aspect
+    if width > HERO_MAX_W * HERO_W:
+        width = HERO_MAX_W * HERO_W
+        height = width / aspect
+    if height > HERO_MAX_H * HERO_H:
+        height = HERO_MAX_H * HERO_H
+        width = height * aspect
+    return place(jar, (HERO_W, HERO_H), width, height, HERO_BASELINE)
 
 
 def main():
@@ -119,17 +139,37 @@ def main():
             skipped.append((name, "нет в карте объёмов"))
             continue
 
-        result, error = normalize(os.path.join(src_dir, name), volumes[name])
+        jar, error = cut_out(os.path.join(src_dir, name))
         if error:
             skipped.append((name, error))
             continue
 
-        result.save(os.path.join(out_dir, name), "PNG", optimize=True)
-        fill = 100.0 * (result.split()[3].getbbox()[3] - result.split()[3].getbbox()[1]) / CANVAS_H
-        print("%-22s %4.1f л  высота банки %5.1f%%" % (name, volumes[name], fill))
+        stem = name[:-4]
+        volume = volumes[name]
+
+        make_card(jar, 1).save(os.path.join(out_dir, stem + "-card.png"), "PNG", optimize=True)
+        make_card(jar, CARD_SCALE).save(os.path.join(out_dir, stem + "-card-2x.png"), "PNG", optimize=True)
+        hero = make_hero(jar, volume)
+        hero.save(os.path.join(out_dir, stem + "-hero.webp"), "WEBP", quality=HERO_QUALITY, method=6)
+
+        alpha = hero.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0)
+        box = alpha.getbbox()
+        card = make_card(jar, 1)
+        cbox = card.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0).getbbox()
+        print(
+            "%-22s %5.2f л  превью %3.0f%% x %3.0f%%   страница %3.0f%% x %3.0f%%"
+            % (
+                name,
+                volume,
+                100 * (cbox[2] - cbox[0]) / CARD_W,
+                100 * (cbox[3] - cbox[1]) / CARD_H,
+                100 * (box[2] - box[0]) / HERO_W,
+                100 * (box[3] - box[1]) / HERO_H,
+            )
+        )
         done += 1
 
-    print("\nготово: %d файлов" % done)
+    print("\nготово: %d наборов по 3 файла" % done)
     for name, why in skipped:
         print("  пропущен %-22s %s" % (name, why))
 
