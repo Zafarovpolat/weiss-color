@@ -46,26 +46,29 @@ HERO_QUALITY = 90
 CARD_FILL = 0.95
 CARD_BASELINE = 0.975
 
-# Площадь банки на странице товара в долях холста, по объёму.
-# Линейно по логарифму объёма между 0,3 л и 10 л: чем больше фасовка,
-# тем крупнее банка. Края подобраны так, чтобы 3 л уверенно перекрывала
-# 0,8 л, но 10 л не упиралась в границы холста.
-AREA_MIN, AREA_MAX = 0.62, 0.86
-HERO_MAX_W = 0.96
-HERO_MAX_H = 0.97
+# Заполнение кадра на странице товара: банка вписывается в кадр так, чтобы
+# её бóльшая сторона занимала эту долю. Коэффициент растёт с объёмом.
+#
+# Почему не «по площади»: кадр героя портретный (326:480), а вёдра 2,75 и
+# 10 л на фото широкие (пропорция 1,1–1,2). При подгонке по площади они
+# упираются в ширину кадра и выходят МЕНЬШЕ, чем банка 0,8 л, — это и было
+# замечанием клиента «0,5 л больше, чем 0,8 и 3 л». Подгонка по кадру
+# держит порядок: чем больше объём, тем больше коэффициент, а форма банки
+# остаётся такой, какая она на фото.
+HERO_FILL_MIN, HERO_FILL_MAX = 0.92, 0.98
 HERO_BASELINE = 0.975
 
 ALPHA_MIN = 24
 
 
-def area_fraction(volume):
-    """Доля площади холста по объёму фасовки."""
+def fill_fraction(volume):
+    """Доля кадра под банку: линейно по логарифму объёма (0,3 л → 10 л)."""
     if volume is None:
         volume = 0.8
     lo, hi = math.log(0.3), math.log(10.0)
     t = (math.log(max(volume, 0.05)) - lo) / (hi - lo)
     t = min(1.0, max(0.0, t))
-    return AREA_MIN + (AREA_MAX - AREA_MIN) * t
+    return HERO_FILL_MIN + (HERO_FILL_MAX - HERO_FILL_MIN) * t
 
 
 def cut_out(src_path):
@@ -106,17 +109,16 @@ def make_card(jar, scale=1):
 
 
 def make_hero(jar, volume):
-    """Страница товара: банка крупная, размер зависит от объёма."""
+    """Страница товара: банка вписана в кадр, коэффициент растёт с объёмом."""
     aspect = jar.width / jar.height
-    area = area_fraction(volume) * HERO_W * HERO_H
-    height = math.sqrt(area / aspect)
-    width = height * aspect
-    if width > HERO_MAX_W * HERO_W:
-        width = HERO_MAX_W * HERO_W
-        height = width / aspect
-    if height > HERO_MAX_H * HERO_H:
-        height = HERO_MAX_H * HERO_H
+    k = fill_fraction(volume)
+    fit_w, fit_h = k * HERO_W, k * HERO_H
+    if fit_w / fit_h > aspect:
+        height = fit_h
         width = height * aspect
+    else:
+        width = fit_w
+        height = width / aspect
     return place(jar, (HERO_W, HERO_H), width, height, HERO_BASELINE)
 
 
