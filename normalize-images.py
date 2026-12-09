@@ -36,8 +36,19 @@ from PIL import Image
 CARD_W, CARD_H = 137, 200
 CARD_SCALE = 2
 
-# Внутренняя страница: пропорция блока в разметке — 326:480, файл в 2x.
-HERO_W, HERO_H = 652, 960
+# Внутренняя страница: файл высотой 960 (2x от блока 480).
+#
+# Ширина файла — своя у каждой банки: на экране картинка тянется по высоте
+# (`height: 480px; width: auto`), а ширина выходит из пропорций фото
+# (запрос 10.12.2026: «3 л до сих пор меньше — сделай высоту 100 %, а ширину
+# автоматически»). Раньше файл был жёстко 652×960, и приземистая 3 л упиралась
+# в 96 % ширины кадра: выше её не поднять, не обрезав.
+HERO_H = 960
+# Предел ширины — колонка картинки в разметке (548 px), с запасом 480.
+HERO_MAX_W = 960
+# По этой ширине считались прежние размеры; нужна, чтобы фасовки, кроме
+# старшей, остались того же размера, что и раньше.
+HERO_W_LEGACY = 652
 # WebP: на странице товара PNG весил ~460 КБ, WebP q90 — ~40 КБ
 # без видимой разницы на мелком тексте этикетки.
 HERO_QUALITY = 90
@@ -48,22 +59,20 @@ CARD_BASELINE = 0.975
 
 # Заполнение кадра на странице товара.
 #
-# Кадр героя портретный (326:480), а банки на фото разной формы: 0,5 л —
-# широкая и низкая (пропорция 0,86–0,90), 0,8 л — высокая и узкая (0,65–0,72),
-# 3 л и вёдра — приземистые (0,95–1,23). Поэтому размер считается по площади
-# внутри одного товара: самая большая фасовка занимает максимум, который
-# пускает кадр, остальные — долю от неё (0,86…1,0). Иначе 3 л выходила
-# меньше 0,5 л — ровно то, на что указал клиент.
+# Кадр героя портретный, а банки на фото разной формы: 0,5 л — широкая и
+# низкая (пропорция 0,86–0,90), 0,8 л — высокая и узкая (0,65–0,72),
+# 3 л и вёдра — приземистые (0,95–1,23). Старшая фасовка товара занимает
+# всю высоту кадра, остальные идут вниз шагом по площади — иначе 3 л
+# выходила меньше 0,5 л, ровно то, на что указал клиент.
 HERO_STEP = 0.82
 # Банки с разницей пропорций больше этого считаем разными предметами
 # (канистра ~0,68 против ведра ~1,2) и в один порядок не ставим.
 ASPECT_TOL = 0.15
-HERO_MAX_W = 0.96
-HERO_MAX_H = 0.97
+HERO_MAX_FILL = 0.96
 HERO_BASELINE = 0.975
 
-# Ширина блока картинки в разметке — для печати размеров «как на экране».
-HERO_DISPLAY_W = 321
+# Масштаб «как на экране»: файл 960 → блок 480.
+HERO_DISPLAY_SCALE = 0.5
 
 ALPHA_MIN = 24
 
@@ -108,16 +117,14 @@ def make_card(jar, scale=1):
 def hero_plan(entries):
     """Размеры банок на странице товара для одного товара.
 
-    Подгонка «по кадру» не годится: у одного товара банки на фото разной
-    формы (0,5 л — широкая и низкая, 0,8 л — высокая и узкая, 3 л —
-    приземистая). При одинаковом заполнении кадра 3 л выходила МЕНЬШЕ
-    0,5 л по площади — это и было замечанием «3 л меньше, чем 0,5 л».
+    Старшая фасовка занимает всю высоту кадра, остальные идут вниз шагом
+    по площади. Выравниваем порядок только между банками похожей формы
+    (разница пропорций до ASPECT_TOL): канистра и ведро в одну цепочку не
+    попадают, это разные предметы.
 
-    Выравниваем порядок только между банками похожей формы (разница
-    пропорций до ASPECT_TOL): идём от старшей фасовки вниз, каждая
-    следующая — не больше HERO_STEP от предыдущей. Канистра и ведро в
-    одну цепочку не попадают: это разные предметы, и сравнивать их по
-    площади в одном кадре бессмысленно.
+    Высота — ведущая величина: ширину не задаём, она выходит из пропорций
+    фото (запрос 10.12.2026). Поэтому приземистая 3 л может быть шире блока
+    и всё равно остаётся крупнее 0,5 л.
     """
     ranked = sorted(entries, key=lambda e: e["aspect"])
     groups, current = [], []
@@ -135,37 +142,51 @@ def hero_plan(entries):
             area = max_area(item["aspect"])
             if ceiling is not None:
                 area = min(area, ceiling * HERO_STEP)
-            item["area"] = area
+            item["height"] = area_to_height(area, item["aspect"])
             ceiling = area
+
+    # Старшая фасовка товара — во всю высоту кадра, какой бы формы она ни
+    # была. Ширина при этом выходит сама и ограничена только колонкой.
+    top = max(entries, key=lambda e: e["volume"])
+    top["height"] = max_height(top["aspect"])
 
     return entries
 
 
+def max_height(aspect):
+    """Высота банки во всю высоту кадра, но не шире колонки."""
+    return min(HERO_H * HERO_BASELINE, HERO_MAX_W / aspect)
+
+
 def max_area(aspect):
-    """Наибольшая площадь банки, которая влезает в кадр при её пропорции."""
-    box_w = HERO_MAX_W * HERO_W
-    box_h = HERO_MAX_H * HERO_H
+    """Наибольшая площадь банки, которая влезает в прежний кадр 652×960."""
+    box_w = HERO_MAX_FILL * HERO_W_LEGACY
+    box_h = HERO_H * HERO_BASELINE
     if aspect > box_w / box_h:
         width = box_w
         height = width / aspect
     else:
         height = box_h
         width = height * aspect
-    return (width * height) / (HERO_W * HERO_H)
+    return (width * height) / (HERO_W_LEGACY * HERO_H)
 
 
-def make_hero(jar, area):
-    """Страница товара: площадь банки задана планом, форма своя."""
+def area_to_height(area, aspect):
+    """Переводит площадь прежнего кадра в высоту банки."""
+    return math.sqrt(area * HERO_W_LEGACY * HERO_H / aspect)
+
+
+def make_hero(jar, height):
+    """Страница товара: высота задана планом, ширина — по пропорции фото.
+
+    Холст обрезан по ширине вплотную к банке: в разметке картинка тянется
+    по высоте, поэтому лишние поля по бокам только мешали бы — из-за них
+    3 л упиралась в край кадра.
+    """
     aspect = jar.width / jar.height
-    height = math.sqrt(area * HERO_W * HERO_H / aspect)
     width = height * aspect
-    if width > HERO_MAX_W * HERO_W:
-        width = HERO_MAX_W * HERO_W
-        height = width / aspect
-    if height > HERO_MAX_H * HERO_H:
-        height = HERO_MAX_H * HERO_H
-        width = height * aspect
-    return place(jar, (HERO_W, HERO_H), width, height, HERO_BASELINE)
+    canvas = (max(1, round(width)), HERO_H)
+    return place(jar, canvas, width, height, HERO_BASELINE)
 
 
 def main():
@@ -215,7 +236,7 @@ def main():
 
             make_card(jar, 1).save(os.path.join(out_dir, stem + "-card.png"), "PNG", optimize=True)
             make_card(jar, CARD_SCALE).save(os.path.join(out_dir, stem + "-card-2x.png"), "PNG", optimize=True)
-            hero = make_hero(jar, item["area"])
+            hero = make_hero(jar, item["height"])
             hero.save(os.path.join(out_dir, stem + "-hero.webp"), "WEBP", quality=HERO_QUALITY, method=6)
 
             box = hero.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0).getbbox()
@@ -223,17 +244,17 @@ def main():
             cbox = card.split()[3].point(lambda a: 255 if a > ALPHA_MIN else 0).getbbox()
             hw, hh = box[2] - box[0], box[3] - box[1]
             print(
-                "%-4s %-18s %5.2f л  превью %3.0f%% x %3.0f%%   страница %3.0f%% x %3.0f%%  (%.0fx%.0f на экране)"
+                "%-4s %-18s %5.2f л  превью %3.0f%% x %3.0f%%   страница файл %4dx%-4d (%.0fx%.0f на экране)"
                 % (
                     prefix,
                     stem,
                     volume,
                     100 * (cbox[2] - cbox[0]) / CARD_W,
                     100 * (cbox[3] - cbox[1]) / CARD_H,
-                    100 * hw / HERO_W,
-                    100 * hh / HERO_H,
-                    hw * HERO_DISPLAY_W / HERO_W,
-                    hh * HERO_DISPLAY_W / HERO_W,
+                    hero.width,
+                    hero.height,
+                    hw * HERO_DISPLAY_SCALE,
+                    hh * HERO_DISPLAY_SCALE,
                 )
             )
             done += 1

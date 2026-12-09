@@ -192,9 +192,19 @@ get_header();
 				   занимает блок 326×480 почти целиком. */
 				$weiss_hero_src = weiss_hero_image_url( $weiss_product->get_image_id() );
 
+				/* Файл обрезан вплотную к банке, поэтому ширина у каждой
+				   фасовки своя. Атрибуты берём из файла (делим на 2 — он в
+				   двойном разрешении), иначе до загрузки браузер закладывает
+				   ширину прежней банки и дёргает вёрстку. На экране картинка
+				   тянется по высоте — см. `.p-hero__can img`. */
+				$weiss_hero_size = weiss_image_variant_size( $weiss_product->get_image_id(), 'hero' );
+				$weiss_hero_w    = $weiss_hero_size ? max( 1, (int) round( $weiss_hero_size[0] / 2 ) ) : 326;
+				$weiss_hero_h    = $weiss_hero_size ? max( 1, (int) round( $weiss_hero_size[1] / 2 ) ) : 480;
+
 				if ( $weiss_hero_src ) :
 					?>
-					<img src="<?php echo esc_url( $weiss_hero_src ); ?>" width="326" height="480"
+					<img src="<?php echo esc_url( $weiss_hero_src ); ?>"
+						width="<?php echo esc_attr( $weiss_hero_w ); ?>" height="<?php echo esc_attr( $weiss_hero_h ); ?>"
 						alt="<?php echo esc_attr( $weiss_product->get_name() ); ?>"
 						fetchpriority="high" decoding="async">
 					<?php

@@ -88,6 +88,15 @@
       heroImg.removeAttribute('srcset');
       heroImg.removeAttribute('sizes');
       heroImg.src = image;
+      /* Ширина героя выводится из пропорций фото, а они у каждой фасовки
+         свои. Обновляем атрибуты после загрузки, иначе браузер до неё
+         закладывает ширину прежней банки. */
+      if (heroImg.decode) {
+        heroImg.decode().then(() => {
+          heroImg.width = Math.round(heroImg.naturalWidth / 2);
+          heroImg.height = Math.round(heroImg.naturalHeight / 2);
+        }).catch(() => {});
+      }
     }
 
     /* Товар не в наличии не продаётся (ТЗ 4.4): кнопка не должна выглядеть рабочей */

@@ -294,6 +294,50 @@ function weiss_image_variant( $image_id, $variant ) {
 }
 
 /**
+ * Размер производной картинки в пикселях: array( ширина, высота ).
+ *
+ * Нужен для атрибутов width/height у картинки товара: файл героя обрезан
+ * вплотную к банке и у каждой фасовки своя ширина, а в разметке картинка
+ * тянется по высоте. Без реальных пропорций браузер до загрузки закладывает
+ * ширину прежней фасовки и дёргает вёрстку.
+ */
+function weiss_image_variant_size( $image_id, $variant ) {
+	static $cache = array();
+
+	$key = (int) $image_id . '|' . $variant;
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
+	$cache[ $key ] = array();
+
+	$suffix = array(
+		'card'   => '-card.png',
+		'card2x' => '-card-2x.png',
+		'hero'   => '-hero.webp',
+	);
+	if ( ! $image_id || ! isset( $suffix[ $variant ] ) ) {
+		return $cache[ $key ];
+	}
+
+	$file = get_attached_file( $image_id );
+	if ( ! $file ) {
+		return $cache[ $key ];
+	}
+
+	$path = preg_replace( '/\.[a-z0-9]+$/i', $suffix[ $variant ], $file );
+	if ( ! $path || ! file_exists( $path ) ) {
+		return $cache[ $key ];
+	}
+
+	$size = @getimagesize( $path );
+	if ( $size ) {
+		$cache[ $key ] = array( (int) $size[0], (int) $size[1] );
+	}
+
+	return $cache[ $key ];
+}
+
+/**
  * <img> превью товара: сначала производная -card.png, иначе штатный
  * размер weiss-card (жёсткий кадр 137×200 из общего холста).
  */

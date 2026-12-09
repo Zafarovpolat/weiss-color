@@ -66,8 +66,11 @@ main {
 .p-hero__can img {
   position: relative;
   z-index: 1;
-  width: calc(12.734375 * var(--u));
-  height: auto;
+  /* Высота — ведущая: файл героя обрезан по ширине вплотную к банке, поэтому
+     ширина выходит из пропорций фото (запрос 10.12.2026: «3 л меньше — сделай
+     высоту 100 %, а ширину автоматически»). Блок в макете — 326×480. */
+  height: calc(18.75 * var(--u));
+  width: auto;
   /* в макете банка стоит на 6px правее центра колонки */
   margin-left: calc(0.4296875 * var(--u));
 }
@@ -440,7 +443,7 @@ main {
   }
 
   .p-hero__can img {
-    width: clamp(180px, 40vw, 300px);
+    height: clamp(258px, 57vw, 429px);
   }
 
   .p-hero__title {
@@ -589,7 +592,7 @@ main {
   }
 
   .p-hero__can img {
-    width: clamp(150px, 34vw, 220px);
+    height: clamp(215px, 49vw, 315px);
   }
 
   .p-hero__can::after {
