@@ -422,8 +422,81 @@ function weiss_card_image_large( $image_id, $alt, $class = '' ) {
  * файл отдаётся 2x (274×400), поэтому width/height заданы по макету,
  * а srcset — по retina.
  */
+/**
+ * Фото для превью каталога — средняя фасовка товара (0,8 / 1,1 л).
+ *
+ * Превью в сетке живёт в жёстком кадре 137×200. Приземистое ведро оставляет
+ * в нём половину высоты пустой, а канистра заполняет кадр целиком, поэтому
+ * карточки выглядят «разной тарой». Клиент 10.12.2026: в превью показывать
+ * только средний размер — ту фасовку, где фото длинное (0,8 л, в линейке
+ * 1,1/2,75/10 — 1,1 л).
+ *
+ * Ориентир — 0,9 л: у всех шести товаров ближайшая фасовка и есть «длинная»
+ * (0,8 л, а где её нет — 1,1 л). Пропорции самого выреза брать нельзя:
+ * в метаданных вложения лежит исходное фото с полями, а не банка.
+ */
+function weiss_card_source_id( $product ) {
+	static $cache = array();
+
+	$id = $product->get_id();
+	if ( isset( $cache[ $id ] ) ) {
+		return $cache[ $id ];
+	}
+
+	$cache[ $id ] = (int) $product->get_image_id();
+
+	if ( ! $product->is_type( 'variable' ) ) {
+		return $cache[ $id ];
+	}
+
+	$best = 0;
+	foreach ( $product->get_children() as $child_id ) {
+		$child = wc_get_product( $child_id );
+		if ( ! $child ) {
+			continue;
+		}
+
+		$image_id = (int) $child->get_image_id();
+		$volume   = weiss_variation_volume( $child );
+		if ( ! $image_id || $volume <= 0 ) {
+			continue;
+		}
+
+		$score = abs( log( $volume / 0.9 ) );
+		if ( ! $best || $score < $best ) {
+			$best         = $score;
+			$cache[ $id ] = $image_id;
+		}
+	}
+
+	return $cache[ $id ];
+}
+
+/**
+ * Объём фасовки в литрах из атрибута pa_obem («0,8 л» → 0.8).
+ * 0 — если атрибута нет или он не разобрался.
+ */
+function weiss_variation_volume( $variation ) {
+	foreach ( $variation->get_variation_attributes() as $key => $value ) {
+		if ( '' === $value || false === strpos( $key, 'obem' ) ) {
+			continue;
+		}
+
+		$tax  = urldecode( str_replace( 'attribute_', '', $key ) );
+		$term = taxonomy_exists( $tax ) ? get_term_by( 'slug', $value, $tax ) : null;
+		$raw  = $term ? $term->name : $value;
+
+		$num = preg_replace( '/[^0-9,.]/', '', str_replace( ' ', '', $raw ) );
+		$num = str_replace( ',', '.', $num );
+
+		return (float) $num;
+	}
+
+	return 0;
+}
+
 function weiss_product_card_image( $product ) {
-	$image_id = $product->get_image_id();
+	$image_id = weiss_card_source_id( $product );
 	$alt      = $product->get_name();
 
 	if ( ! $image_id ) {
