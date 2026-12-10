@@ -240,7 +240,14 @@ get_header();
 						$weiss_first_attrs = $weiss_variations[0]['attributes'];
 						?>
 						<?php foreach ( $weiss_attr_rows as $weiss_tax => $weiss_row ) : ?>
-							<div class="p-volumes__row" role="group" aria-label="<?php echo esc_attr( $weiss_row['title'] ); ?>">
+							<?php
+							/* Объём — столбиком (клиент 10.12.2026: кнопки стоят друг
+							   под другом в прототипе). Покрытие остаётся рядом: это
+							   переключатель из двух значений, в столбик он ломает
+							   композицию под narrow-колонкой. */
+							$weiss_row_class = 'p-volumes__row' . ( 'attribute_pa_obem' === $weiss_tax ? ' p-volumes__row--volume' : '' );
+							?>
+							<div class="<?php echo esc_attr( $weiss_row_class ); ?>" role="group" aria-label="<?php echo esc_attr( $weiss_row['title'] ); ?>">
 								<?php foreach ( $weiss_row['values'] as $weiss_slug => $weiss_value ) : ?>
 									<button class="p-volumes__item" type="button"
 										data-attr="<?php echo esc_attr( $weiss_tax ); ?>"
